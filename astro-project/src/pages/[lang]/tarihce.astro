@@ -2,115 +2,209 @@
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
-import { getSettings, getNavigation, getTimeline } from '../../lib/api';
+import { ArrowUpRight } from 'lucide-react';
+import { getAbout, getNavigation, getProducts, getProjects, getSettings, getTimeline } from '../../lib/api';
+import { aboutStory, featuredProductIds, storyProjectIds } from '../../data/aboutStory';
 
 export function getStaticPaths() {
-  return [
-    { params: { lang: 'tr' } },
-    { params: { lang: 'en' } },
-    { params: { lang: 'ar' } },
-  ];
+  return (['tr', 'en', 'ar'] as const).map((lang) => ({ params: { lang } }));
 }
 
 const { lang } = Astro.params;
-const langPrefix = lang === 'tr' ? '' : `/${lang}`;
+const content = aboutStory[lang];
+const prefix = lang === 'tr' ? '' : `/${lang}`;
+const [settings, navigation, about, projects, products, timeline] = await Promise.all([
+  getSettings(lang).catch(() => null),
+  getNavigation(lang).catch(() => null),
+  getAbout(lang).catch(() => null),
+  getProjects(undefined, undefined, lang).catch(() => []),
+  getProducts(undefined, lang).catch(() => []),
+  getTimeline(lang),
+]);
 
-const API_URL = 'https://bybossmimarlik.com/api';
-
-let settingsData = null;
-let navData = null;
-let timelineData = [];
-try {
-  settingsData = await getSettings(lang);
-  navData = await getNavigation(lang);
-  timelineData = await getTimeline(lang); // Timeline translates maybe? I didn't see timeline translations
-} catch (e) {}
+const milestones = storyProjectIds
+  .map((id, index) => ({
+    project: projects.find((project) => Number(project.id) === id),
+    summary: content.milestones[index],
+  }))
+  .filter(({ project }) => project && Number(project.year) > 0 && project.mainImage);
+const featuredProducts = featuredProductIds
+  .map((id) => products.find((product) => Number(product.id) === id))
+  .filter((product) => product?.mainImage);
+const showroomImages = (Array.isArray(about?.images) ? about.images : []).filter(Boolean);
+const cover = showroomImages[1] || showroomImages[0] || milestones[0]?.project?.mainImage;
+const visitImage = showroomImages[2] || showroomImages[0];
 ---
 
-<Layout 
-  title={lang === 'en' ? 'Our History' : (lang === 'ar' ? 'تاريخنا' : 'Tarihçemiz')} 
-  description={lang === 'en' ? 'The history and development process of By Boss Mimarlık Mobilya' : (lang === 'ar' ? 'تاريخ وعملية تطوير شركة By Boss Mimarlık Mobilya' : 'By Boss Mimarlık Mobilya firmasının tarihçesi ve gelişim süreci')}
-  footerScripts={settingsData?.footer?.scripts || ''}
-  logo={settingsData?.general?.logo || ''}
-  favicon={settingsData?.general?.favicon || ''}
+<Layout
+  title={content.title}
+  description={content.intro}
+  image={cover}
+  footerScripts={settings?.footer?.scripts || ''}
+  logo={settings?.general?.logo || ''}
+  favicon={settings?.general?.favicon || ''}
   lang={lang}
 >
+  <Navbar client:load data={settings} navData={navigation?.header} productsData={products} projectsData={projects} lang={lang} />
 
-  <main class="min-h-screen pt-24 pb-16 bg-transparent">
-    <Navbar client:load data={settingsData} navData={navData?.header} lang={lang} />
-
-    
-    <div class="container mx-auto px-6">
-      <div class="text-center mb-16">
-        <span class="inline-block px-4 py-2 border border-gold-500/30 text-gold-500 text-sm font-medium tracking-widest uppercase mb-6">
-          {lang === 'en' ? 'Our Story' : (lang === 'ar' ? 'قصتنا' : 'Hikayemiz')}
-        </span>
-        <h1 class="font-serif text-5xl md:text-6xl font-bold text-noir-950 mb-6">
-          {lang === 'en' ? 'His' : (lang === 'ar' ? 'تار' : 'Tarih')}<span class="gradient-text">{lang === 'en' ? 'tory' : (lang === 'ar' ? 'يخ' : 'çe')}</span>
-        </h1>
-        <p class="text-noir-700 text-lg max-w-2xl mx-auto">
-          {settingsData?.general?.tagline || (lang === 'en' ? 'We have been offering innovative solutions in architecture and custom furniture since 2012.' : (lang === 'ar' ? 'نحن نقدم حلولاً مبتكرة في مجال الهندسة المعمارية والأثاث المخصص منذ عام ٢٠١٢.' : "2012'den bu yana mimari tasarım ve özel mobilya üretiminde yenilikçi çözümler sunuyoruz."))}
-        </p>
+  <main class="about-page">
+    <section class="about-hero wrap" aria-labelledby="about-heading">
+      <div class="intro">
+        <h1 id="about-heading">{content.title}</h1>
+        <p class="headline">{content.headline}</p>
+        <p class="lead">{content.intro}</p>
+        <div class="actions">
+          <a class="primary" href={`${prefix}/#contact`}>{content.contactLink}<ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a class="secondary" href={`${prefix}/projeler/`}>{content.projectLink}<ArrowUpRight size={17} aria-hidden="true" /></a>
+        </div>
       </div>
+      {cover && (
+        <img class="hero-photo" src={cover} alt={showroomImages.length ? content.coverAlt : milestones[0]?.project?.name} fetchpriority="high" decoding="async" />
+      )}
+    </section>
 
-
-      <!-- Timeline -->
-      <div class="relative max-w-6xl mx-auto" id="timeline-root">
-        <div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-gold-500/50 to-transparent transform -translate-x-1/2 hidden md:block"></div>
-        
-        {(!timelineData || timelineData.length === 0) ? (
-          <div class="text-center py-20 text-noir-700 bg-white/80/50 rounded-2xl border border-noir-950/15 relative z-10">
-            <p class="text-xl">{lang === 'en' ? 'History content has not been added yet.' : (lang === 'ar' ? 'لم يتم إضافة محتوى التاريخ بعد.' : 'Henüz tarihçe içeriği eklenmemiş.')}</p>
-            <a href={`${langPrefix || '/'}`} class="text-gold-500 mt-4 inline-block hover:underline">{lang === 'en' ? 'Back to Home' : (lang === 'ar' ? 'العودة إلى الصفحة الرئيسية' : 'Ana Sayfaya Dön')}</a>
-          </div>
-        ) : (
-
-          timelineData.map((item, idx) => (
-            <div class="relative mb-24 md:mb-40 last:mb-0 group z-10">
-              <div class={`flex flex-col md:flex-row items-center ${idx % 2 === 0 ? '' : 'md:flex-row-reverse'} gap-8 md:gap-20`}>
-                
-                <!-- Content Side -->
-                <div class={`w-full md:w-1/2 ${idx % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                  <div class="inline-block px-4 py-2 bg-gold-500/10 border border-gold-500/20 rounded-full text-gold-500 font-bold text-lg mb-4">
-                    {item.year}
-                  </div>
-                  <h3 class="text-3xl md:text-4xl font-serif font-bold text-noir-950 mb-6 group-hover:text-gold-500 transition-colors">
-                    {item.title}
-                  </h3>
-                  <p class="text-noir-700 text-lg leading-relaxed font-light">
-                    {item.description}
-                  </p>
+    {milestones.length > 0 && (
+      <section id="tarihce" class="wrap story" aria-labelledby="story-heading">
+        <div class="section-intro">
+          <h2 id="story-heading">{content.history}</h2>
+          <p>{content.historyIntro}</p>
+        </div>
+        <ol class="story-grid">
+          {milestones.map(({ project, summary }) => project && (
+            <li>
+              <a class="project-card" href={`${prefix}/proje/${project.slug}/`}>
+                <time datetime={String(project.year)}>{project.year}</time>
+                <img src={project.mainImage} alt={project.name} loading="lazy" decoding="async" />
+                <div class="card-copy">
+                  <h3>{project.name}</h3>
+                  {project.location && <p>{project.location}</p>}
+                  <p class="summary">{summary}</p>
+                  <span class="card-link">{content.projectDetail}<ArrowUpRight size={16} aria-hidden="true" /></span>
                 </div>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
 
-                <!-- Indicator (Center Circle) -->
-                <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 items-center justify-center z-10">
-                    <div class="w-12 h-12 bg-transparent border-2 border-gold-500 rounded-full flex items-center justify-center group-hover:scale-125 group-hover:bg-gold-500 transition-all duration-500">
-                        <div class="w-3 h-3 bg-gold-500 rounded-full group-hover:bg-transparent"></div>
-                    </div>
+    <section class="work" aria-labelledby="work-heading">
+      <div class="wrap work-inner">
+        <h2 id="work-heading">{content.approach}</h2>
+        <ol class="work-grid">
+          {content.steps.map(([title, description]) => (
+            <li><h3>{title}</h3><p>{description}</p></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {featuredProducts.length > 0 && (
+      <section class="wrap products" aria-labelledby="featured-heading">
+        <h2 id="featured-heading">{content.products}</h2>
+        <ul class="product-grid">
+          {featuredProducts.map((product) => product && (
+            <li>
+              <a class="product-card" href={`${prefix}/urun/${product.slug}/`}>
+                <img src={product.mainImage} alt={product.name} loading="lazy" decoding="async" />
+                <div class="card-copy">
+                  <h3>{product.name}</h3>
+                  <span class="card-link">{content.productDetail}<ArrowUpRight size={16} aria-hidden="true" /></span>
                 </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
-                <!-- Image Side -->
-                <div class="w-full md:w-1/2">
-                  <div class="relative aspect-[16/10] overflow-hidden rounded-xl border border-noir-950/15 bg-white/80 group-hover:border-gold-500 transition-all duration-500 shadow-2xl">
-                    {item.image ? (
-                      <img src={item.image} alt={item.title} class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" />
-                    ) : (
-                      <div class="w-full h-full flex items-center justify-center font-serif text-gold-500/20 text-9xl">
-                        {item.year.substring(0, 2)}
-                      </div>
-                    )}
-                    <div class="absolute inset-0 bg-gradient-to-t from-noir-900 via-transparent to-transparent opacity-60"></div>
-                  </div>
-                </div>
-
+    {Array.isArray(timeline) && timeline.length > 0 && (
+      <section class="wrap archive" aria-labelledby="archive-heading">
+        <h2 id="archive-heading">{content.updates}</h2>
+        <ul>
+          {timeline.map((item) => (
+            <li>
+              {item.image && <img src={item.image} alt={item.title} loading="lazy" decoding="async" />}
+              <div>
+                {item.year && <span class="archive-year">{item.year}</span>}
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
               </div>
-            </div>
-          ))
-        )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="wrap visit" aria-labelledby="visit-heading">
+      {visitImage && <img src={visitImage} alt={content.visitAlt} loading="lazy" decoding="async" />}
+      <div class="visit-copy">
+        <h2 id="visit-heading">{content.visit}</h2>
+        <p>{content.visitText}</p>
+        <a class="primary" href={`${prefix}/#contact`}>{content.visitLink}<ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
-    </div>
-
-    <Footer client:visible data={settingsData} navData={navData?.footer} lang={lang} />
-
+    </section>
   </main>
+
+  <Footer client:visible data={settings} navData={navigation?.footer} lang={lang} />
 </Layout>
+
+<style>
+  .about-page { padding-block: 146px 5rem; color: #251f18; background: #f9f7f2; }
+  .wrap { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+  .about-hero { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  h1, h2, h3 { font-family: var(--font-serif), Georgia, serif; line-height: 1.15; }
+  h1 { font-size: clamp(2.8rem, 6.2vw, 5.7rem); font-weight: 700; letter-spacing: -.045em; }
+  :global([dir="rtl"]) h1 { letter-spacing: normal; }
+  h2 { font-size: clamp(1.9rem, 4vw, 3.15rem); font-weight: 700; }
+  h3 { font-size: 1.28rem; font-weight: 700; }
+  .headline { color: #715422; font-size: clamp(1.12rem, 2vw, 1.58rem); font-weight: 700; margin-top: .85rem; }
+  .lead, .section-intro p, .work li p, .archive p, .visit-copy p { color: #514638; font-size: 1.03rem; line-height: 1.75; margin-top: 1rem; }
+  .hero-photo { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: .65rem; }
+  .actions { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+  .primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .78rem 1.05rem; min-height: 44px; border-radius: .24rem; font-weight: 700; font-size: .88rem; }
+  .primary { color: #fffaf0; background: #392a1a; border: 1px solid #392a1a; }
+  .primary:hover { background: #584021; }
+  .secondary { color: #4c381f; border: 1px solid #a58551; }
+  .secondary:hover { background: #ede1cb; }
+  a:focus-visible { outline: 2px solid #825e21; outline-offset: 4px; }
+  .story, .products, .archive, .visit { margin-top: clamp(3.4rem, 7vw, 6.4rem); }
+  .section-intro { max-width: 44rem; margin-bottom: 1.8rem; }
+  .story-grid, .product-grid, .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding: 0; list-style: none; }
+  .story-grid { row-gap: 1.8rem; }
+  .project-card, .product-card { height: 100%; display: flex; flex-direction: column; background: #fffdfa; border: 1px solid #dfd3bf; border-radius: .5rem; overflow: hidden; }
+  .project-card:hover, .product-card:hover { border-color: #9b7540; }
+  .project-card time { padding: .65rem 1rem; border-bottom: 1px solid #dfd3bf; color: #664b21; font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .project-card img, .product-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #ece6db; }
+  .card-copy { padding: 1rem 1.05rem 1.1rem; display: flex; flex-direction: column; flex: 1; }
+  .card-copy p { margin: .55rem 0 0; font-size: .9rem; color: #655641; }
+  .card-copy .summary { margin-top: .6rem; line-height: 1.55; color: #514638; }
+  .card-link { padding-top: .85rem; margin-top: auto; display: inline-flex; align-items: center; gap: .35rem; color: #715422; font-size: .88rem; font-weight: 700; }
+  .work { margin-top: clamp(3.4rem, 7vw, 6.4rem); background: #eee6d7; }
+  .work-inner { padding-block: clamp(2.6rem, 5vw, 4.5rem); }
+  .work-grid, .product-grid, .archive ul { margin-top: 1.45rem; }
+  .work li { border-top: 2px solid #aa8a52; padding-top: .95rem; }
+  .work li p { margin-top: .45rem; }
+  .archive ul { display: grid; gap: .8rem; list-style: none; padding: 0; }
+  .archive li { display: flex; align-items: center; gap: 1.2rem; background: #fffdfa; padding: 1rem; border: 1px solid #dfd3bf; border-radius: .5rem; }
+  .archive img { width: min(100%, 10rem); aspect-ratio: 3 / 2; object-fit: cover; border-radius: .25rem; }
+  .archive-year { display: inline-block; color: #715422; font-weight: 700; margin-bottom: .35rem; }
+  .archive p { margin-top: .35rem; }
+  .visit { display: flex; align-items: center; gap: clamp(1.2rem, 5vw, 3.4rem); background: #eee6d7; border-radius: .55rem; overflow: hidden; }
+  .visit img { width: 41%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .visit-copy { padding: 1.5rem 1.55rem; }
+  .visit .primary { margin-top: 1.1rem; }
+  @media (max-width: 880px) {
+    .about-hero { grid-template-columns: 1fr; gap: 1.5rem; }
+    .hero-photo { aspect-ratio: 16 / 10; }
+    .story-grid, .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 570px) {
+    .about-page { padding-top: 112px; }
+    .wrap { width: calc(100% - 2rem); }
+    .story-grid, .product-grid, .work-grid { grid-template-columns: 1fr; }
+    .archive li { align-items: flex-start; flex-direction: column; }
+    .visit { align-items: stretch; flex-direction: column; gap: 0; }
+    .visit img { width: 100%; aspect-ratio: 16 / 10; }
+  }
+</style>

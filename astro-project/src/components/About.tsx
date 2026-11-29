@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { ArrowRight, ZoomIn } from 'lucide-react';
 import ImageLightbox from './ImageLightbox';
 
@@ -18,8 +18,6 @@ const defaultAbout = {
   ],
   imageDetails: []
 };
-
-const API_URL = 'https://bybossmimarlik.com/api';
 
 export default function About({ data: serverData, lang = 'tr' }: { data?: any, lang?: string }) {
   const suffix = lang === 'tr' ? '' : `_${lang}`;
@@ -72,7 +70,7 @@ export default function About({ data: serverData, lang = 'tr' }: { data?: any, l
                 className="aspect-[3/4] overflow-hidden rounded-sm group relative cursor-pointer"
                 onClick={() => openLightbox(0)}
               >
-                <img src={aboutData.images[0]} className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt={lightboxImages[0]?.alt || "Hakkımızda görseli"} title={lightboxImages[0]?.title} loading="lazy" />
+                <img src={aboutData.images[0]} className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" alt={lightboxImages[0]?.alt || "Hakkımızda görseli"} title={lightboxImages[0]?.title} loading="lazy" />
                 <div className="absolute inset-0 bg-gold-500/0 group-hover:bg-gold-500/10 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">
                   <div className="bg-white/80/80 backdrop-blur-md p-3 rounded-full border border-gold-500/30 metal-gold-ink">
                     <ZoomIn size={24} />
@@ -83,7 +81,7 @@ export default function About({ data: serverData, lang = 'tr' }: { data?: any, l
                 className="aspect-square overflow-hidden rounded-sm group relative cursor-pointer"
                 onClick={() => openLightbox(1)}
               >
-                <img src={aboutData.images[1]} className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt={lightboxImages[1]?.alt || "Deck sistemleri görseli"} title={lightboxImages[1]?.title} loading="lazy" />
+                <img src={aboutData.images[1]} className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" alt={lightboxImages[1]?.alt || "Deck sistemleri görseli"} title={lightboxImages[1]?.title} loading="lazy" />
                 <div className="absolute inset-0 bg-gold-500/0 group-hover:bg-gold-500/10 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">
                   <div className="bg-white/80/80 backdrop-blur-md p-3 rounded-full border border-gold-500/30 metal-gold-ink">
                     <ZoomIn size={24} />
@@ -96,7 +94,7 @@ export default function About({ data: serverData, lang = 'tr' }: { data?: any, l
                 className="aspect-square overflow-hidden rounded-sm group relative cursor-pointer"
                 onClick={() => openLightbox(2)}
               >
-                <img src={aboutData.images[2]} className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt={lightboxImages[2]?.alt || "Kurumsal hizmet görseli"} title={lightboxImages[2]?.title} loading="lazy" />
+                <img src={aboutData.images[2]} className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" alt={lightboxImages[2]?.alt || "Kurumsal hizmet görseli"} title={lightboxImages[2]?.title} loading="lazy" />
                 <div className="absolute inset-0 bg-gold-500/0 group-hover:bg-gold-500/10 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">
                   <div className="bg-white/80/80 backdrop-blur-md p-3 rounded-full border border-gold-500/30 metal-gold-ink">
                     <ZoomIn size={24} />
@@ -107,7 +105,7 @@ export default function About({ data: serverData, lang = 'tr' }: { data?: any, l
                 className="aspect-[3/4] overflow-hidden rounded-sm group relative cursor-pointer"
                 onClick={() => openLightbox(3)}
               >
-                <img src={aboutData.images[3]} className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt={lightboxImages[3]?.alt || "Montaj kalite görseli"} title={lightboxImages[3]?.title} loading="lazy" />
+                <img src={aboutData.images[3]} className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" alt={lightboxImages[3]?.alt || "Montaj kalite görseli"} title={lightboxImages[3]?.title} loading="lazy" />
                 <div className="absolute inset-0 bg-gold-500/0 group-hover:bg-gold-500/10 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">
                   <div className="bg-white/80/80 backdrop-blur-md p-3 rounded-full border border-gold-500/30 metal-gold-ink">
                     <ZoomIn size={24} />
@@ -140,7 +138,7 @@ export default function About({ data: serverData, lang = 'tr' }: { data?: any, l
             </div>
 
             <a 
-              href={`/${lang}/tarihce`}
+              href={lang === 'tr' ? '/tarihce/' : `/${lang}/tarihce/`}
               className="group relative z-[999] inline-flex items-center gap-4 px-10 py-4 bg-transparent border border-gold-500/30 overflow-hidden transition-all hover:border-gold-500 cursor-pointer pointer-events-auto"
             >
               <div className="absolute inset-0 bg-gold-500 translate-x-full group-hover:translate-x-0 transition-transform duration-500 -z-10"></div>
