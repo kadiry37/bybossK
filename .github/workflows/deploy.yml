@@ -65,16 +65,26 @@ jobs:
             **/github_webhook.log
             **/.ftp-deploy-sync-state.json
 
-      - name: Add hosts entry for API mapping
+      - name: Check production API before building
         run: |
-          echo "104.247.162.226 bybossmimarlik.com" | sudo tee -a /etc/hosts
+          for endpoint in products projects; do
+            curl --fail --silent --show-error --retry 2 --max-time 25 \
+              "https://bybossmimarlik.com/api/${endpoint}.php?lang=tr" |
+              jq -e 'type == "array" and length > 0' > /dev/null
+            echo "${endpoint} API returned records"
+          done
 
       - name: Build Astro
         run: npm run build
         env:
-          API_URL: ${{ secrets.API_URL }}
           NODE_ENV: production
-          NODE_TLS_REJECT_UNAUTHORIZED: '0'
+
+      - name: Verify generated catalogs
+        run: |
+          for lang in tr en ar; do
+            grep -q "href=\"/${lang}/urun/" "dist/${lang}/urunler/index.html"
+            grep -q "href=\"/${lang}/proje/" "dist/${lang}/projeler/index.html"
+          done
 
       - name: Remove placeholder pages
         run: |
