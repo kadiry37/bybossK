@@ -4,7 +4,7 @@ const groups: [string, string, string, string, string[]][] = [
     "İç Mekân Mobilyaları",
     "Indoor Furniture",
     "أثاث داخلي",
-    ["kitaplik-ve-raflar", "tv-uniteleri", "servis-koseleri", "duvar-aksesuarlari"]
+    ["koltuk-ve-oturma-gruplari", "konsol-ve-dresuarlar", "sehpalar", "kitaplik-ve-raflar", "tv-uniteleri", "servis-koseleri", "duvar-aksesuarlari"]
   ],
   [
     "ofis-ticari-mobilyalar",
@@ -61,5 +61,31 @@ export function getProjectGroups(lang: string) {
   return projectGroups.map(([id, tr, en, ar]) => ({
     id,
     label: lang === 'en' ? en : lang === 'ar' ? ar : tr,
+  }));
+}
+
+// Existing portfolio entries retain their category and URL. These groupings
+// give customers a second way to browse the projects within each category.
+const projectSubgroups: [string, string, string, string, string, number[]][] = [
+  ['architecture', 'kafe-ve-restoranlar', 'Kafe ve Restoranlar', 'Cafés & Restaurants', 'المقاهي والمطاعم',
+    [3, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 20, 30, 31, 33, 35, 36, 37, 40, 41]],
+  ['architecture', 'konut-ve-ic-mekan', 'Konut ve İç Mekân', 'Homes & Interiors', 'المساكن والتصميم الداخلي',
+    [4, 5, 9, 25]],
+  ['architecture', 'ofis-magaza-ve-egitim', 'Ofis, Mağaza ve Eğitim', 'Offices, Shops & Education', 'المكاتب والمتاجر والتعليم',
+    [16, 18, 19, 22, 23, 43]],
+  ['architecture', 'bahce-teras-ve-kaplama', 'Bahçe, Teras ve Kaplama', 'Gardens, Terraces & Cladding', 'الحدائق والتراسات والكسوات',
+    [1, 2, 24, 29, 32, 34, 38, 39, 42, 46]],
+  ['furniture', 'yemek-ve-oturum-alanlari', 'Yemek ve Oturum Alanları', 'Dining & Seating Areas', 'مساحات الطعام والجلوس',
+    [44, 45]],
+  ['furniture', 'ofis-mobilyasi-projeleri', 'Ofis Mobilyası Projeleri', 'Office Furniture Projects', 'مشاريع أثاث المكاتب',
+    [21]],
+];
+
+export function getProjectSubgroups(lang: string) {
+  return projectSubgroups.map(([parent, id, tr, en, ar, projectIds]) => ({
+    parent,
+    id,
+    label: lang === 'en' ? en : lang === 'ar' ? ar : tr,
+    projectIds,
   }));
 }

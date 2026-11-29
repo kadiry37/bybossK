@@ -2,15 +2,10 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { ArrowUpRight, Star } from 'lucide-react';
-import { getProjectGroups } from './catalogGroups';
-import { getProjects, type ProjectData } from '../lib/api';
-
-const defaultProjects: ProjectData[] = [];
-
+import { getProjectGroups, getProjectSubgroups } from './catalogGroups';
 
 export default function Projects({ data, lang = 'tr', isHomePage = false }: { data?: any[], lang?: string, isHomePage?: boolean }) {
   const projects: any[] = data || [];
-  const suffix = lang === 'tr' ? '' : `_${lang}`;
 
   const [activeCategory, setActiveCategory] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
@@ -26,11 +21,19 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
     ...getProjectGroups(lang).filter(({ id }) => id !== 'other' || projects.some((p) => (p.category || 'other') === id)),
   ];
 
+  const subgroups = getProjectSubgroups(lang);
+  const activeSubgroup = subgroups.find(({ id }) => id === activeCategory);
+  const parentCategory = activeSubgroup?.parent ?? activeCategory;
+  const visibleSubgroups = isHomePage ? [] : subgroups.filter(({ parent, projectIds }) => (
+    parent === parentCategory &&
+    projects.some((project) => project.category === parent && projectIds.includes(Number(project.id)))
+  ));
+
   useEffect(() => {
     if (!isHomePage) {
       const category = new URLSearchParams(window.location.search).get('kategori');
-      if (getProjectGroups(lang).some(({ id }) => id === category)) {
-        setActiveCategory(category!);
+      if (category && [...getProjectGroups(lang), ...getProjectSubgroups(lang)].some(({ id }) => id === category)) {
+        setActiveCategory(category);
       }
     }
   }, [isHomePage, lang]);
@@ -75,7 +78,10 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
   const filteredProjects =
     activeCategory === 'all'
       ? projects
-      : projects.filter((p) => (p.category || 'other') === activeCategory);
+      : projects.filter((project) => (
+          (project.category || 'other') === parentCategory &&
+          (!activeSubgroup || activeSubgroup.projectIds.includes(Number(project.id)))
+        ));
 
   // Reset page when category changes
   useEffect(() => {
@@ -118,13 +124,28 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
           </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
+        <div className="flex flex-wrap justify-center gap-4 mb-6">
           {categories.map((cat) => (
-            <button key={cat.id} aria-pressed={activeCategory === cat.id} onClick={() => setActiveCategory(cat.id)} className={`px-6 py-3 text-sm font-medium transition-all duration-300 border uppercase ${activeCategory === cat.id ? 'bg-gold-500 text-noir-900 border-gold-500' : 'bg-transparent text-noir-700 border-noir-950/15 hover:border-gold-500/50 hover:text-noir-950'}`}>
+            <button key={cat.id} aria-pressed={parentCategory === cat.id} onClick={() => setActiveCategory(cat.id)} className={`px-6 py-3 text-sm font-medium transition-all duration-300 border uppercase ${parentCategory === cat.id ? 'bg-gold-500 text-noir-900 border-gold-500' : 'bg-transparent text-noir-700 border-noir-950/15 hover:border-gold-500/50 hover:text-noir-950'}`}>
               {cat.label}
             </button>
           ))}
         </div>
+
+        {visibleSubgroups.length > 0 && (
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
+            {visibleSubgroups.map(({ id, label }) => (
+              <button
+                key={id}
+                aria-pressed={activeCategory === id}
+                onClick={() => setActiveCategory(id)}
+                className={`px-4 py-2 text-sm border transition-colors ${activeCategory === id ? 'bg-gold-100 text-noir-950 border-gold-500' : 'text-noir-700 border-noir-950/15 hover:border-gold-500/50'}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {displayItems.map((project, index) => (
