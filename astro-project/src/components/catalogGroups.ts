@@ -4,7 +4,7 @@ const groups: [string, string, string, string, string[]][] = [
     "İç Mekân Mobilyaları",
     "Indoor Furniture",
     "أثاث داخلي",
-    []
+    ["kitaplik-ve-raflar", "tv-uniteleri", "servis-koseleri", "duvar-aksesuarlari"]
   ],
   [
     "ofis-ticari-mobilyalar",
@@ -28,7 +28,7 @@ const groups: [string, string, string, string, string[]][] = [
     "Ahşap Yapılar ve Kaplamalar",
     "Timber Structures & Cladding",
     "منشآت وكسوات خشبية",
-    []
+    ["kompozit-zemin-kaplamalari"]
   ],
   [
     "montaj-aksesuarlar",
@@ -48,5 +48,18 @@ export function getCatalogGroups(lang: string) {
     slug,
     label: lang === 'en' ? en : lang === 'ar' ? ar : tr,
     categories: [slug, ...categories],
+  }));
+}
+
+const projectGroups = [
+  ['architecture', 'Mimari', 'Architecture', 'المشاريع المعمارية'],
+  ['furniture', 'Mobilya', 'Furniture', 'الأثاث'],
+  ['other', 'Diğer Uygulamalar', 'Other Projects', 'مشاريع أخرى'],
+];
+
+export function getProjectGroups(lang: string) {
+  return projectGroups.map(([id, tr, en, ar]) => ({
+    id,
+    label: lang === 'en' ? en : lang === 'ar' ? ar : tr,
   }));
 }

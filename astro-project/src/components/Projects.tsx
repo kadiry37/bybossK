@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { ArrowUpRight, Star } from 'lucide-react';
+import { getProjectGroups } from './catalogGroups';
 import { getProjects, type ProjectData } from '../lib/api';
 
 const defaultProjects: ProjectData[] = [];
@@ -21,10 +22,18 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
   const itemsPerPage = 6;
 
   const categories = [
-    { id: 'all', label: lang === 'en' ? 'All' : (lang === 'ar' ? 'الكل' : 'Tümü') },
-    { id: 'architecture', label: lang === 'en' ? 'Architecture' : (lang === 'ar' ? 'بنيان' : 'Mimari') },
-    { id: 'furniture', label: lang === 'en' ? 'Furniture' : (lang === 'ar' ? 'أثاث' : 'Mobilya') },
+    { id: 'all', label: lang === 'en' ? 'All' : lang === 'ar' ? 'الكل' : 'Tümü' },
+    ...getProjectGroups(lang).filter(({ id }) => id !== 'other' || projects.some((p) => (p.category || 'other') === id)),
   ];
+
+  useEffect(() => {
+    if (!isHomePage) {
+      const category = new URLSearchParams(window.location.search).get('kategori');
+      if (getProjectGroups(lang).some(({ id }) => id === category)) {
+        setActiveCategory(category!);
+      }
+    }
+  }, [isHomePage, lang]);
 
   // Pagination Scroll Effect
   useEffect(() => {
@@ -66,7 +75,7 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
   const filteredProjects =
     activeCategory === 'all'
       ? projects
-      : projects.filter((p) => p.category === activeCategory);
+      : projects.filter((p) => (p.category || 'other') === activeCategory);
 
   // Reset page when category changes
   useEffect(() => {
@@ -109,9 +118,9 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
           </p>
         </div>
 
-        <div className="flex justify-center gap-4 mb-12">
+        <div className="flex flex-wrap justify-center gap-4 mb-12">
           {categories.map((cat) => (
-            <button key={cat.id} onClick={() => setActiveCategory(cat.id)} className={`px-6 py-3 text-sm font-medium transition-all duration-300 border uppercase ${activeCategory === cat.id ? 'bg-gold-500 text-noir-900 border-gold-500' : 'bg-transparent text-noir-700 border-noir-950/15 hover:border-gold-500/50 hover:text-noir-950'}`}>
+            <button key={cat.id} aria-pressed={activeCategory === cat.id} onClick={() => setActiveCategory(cat.id)} className={`px-6 py-3 text-sm font-medium transition-all duration-300 border uppercase ${activeCategory === cat.id ? 'bg-gold-500 text-noir-900 border-gold-500' : 'bg-transparent text-noir-700 border-noir-950/15 hover:border-gold-500/50 hover:text-noir-950'}`}>
               {cat.label}
             </button>
           ))}

@@ -49,6 +49,11 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
 
   const catalogGroups = getCatalogGroups(lang);
   const selectedGroup = catalogGroups.find((group) => group.slug === activeCategory);
+  const parentGroup = selectedGroup ?? catalogGroups.find((group) => group.categories.includes(activeCategory));
+  const subcategories = (parentGroup?.categories.slice(1) ?? []).flatMap((slug) => {
+    const product = products.find((item) => item.category === slug);
+    return product ? [{ slug, label: product.categoryName || slug.replace(/-/g, ' ') }] : [];
+  });
 
   const query = searchTerm.trim().toLowerCase();
   const filteredProducts = products.filter((product) => {
@@ -110,12 +115,28 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
             <button 
               key={catSlug} 
               onClick={() => setActiveCategory(catSlug)} 
-              className={`px-6 py-2 text-sm font-medium transition-all duration-300 border uppercase ${activeCategory === catSlug ? 'bg-gold-500 text-noir-900 border-gold-500' : 'bg-transparent text-noir-700 border-noir-950/15'}`}
+              className={`px-6 py-2 text-sm font-medium transition-all duration-300 border uppercase ${parentGroup?.slug === catSlug ? 'bg-gold-500 text-noir-900 border-gold-500' : 'bg-transparent text-noir-700 border-noir-950/15'}`}
             >
               {label}
             </button>
           ))}
         </div>
+
+        {!isHomePage && parentGroup && subcategories.length > 0 && (
+          <div className="mb-8 flex flex-wrap justify-center gap-2">
+            {subcategories.map(({ slug, label }) => (
+              <button
+                key={slug}
+                type="button"
+                aria-pressed={activeCategory === slug}
+                onClick={() => setActiveCategory(activeCategory === slug ? parentGroup.slug : slug)}
+                className={`rounded border px-4 py-2 text-sm ${activeCategory === slug ? 'border-gold-500 bg-gold-500 text-noir-900' : 'border-noir-950/15 text-noir-700'}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
 
         {!isHomePage && (
           <label className="mx-auto mb-8 block max-w-lg text-noir-950">

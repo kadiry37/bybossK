@@ -1,6 +1,6 @@
 'use client';
 
-import { getCatalogGroups } from './catalogGroups';
+import { getCatalogGroups, getProjectGroups } from './catalogGroups';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronDown, ChevronRight, Phone, Mail, MapPin, Globe, ArrowUpRight } from 'lucide-react';
 import QuoteModal from './QuoteModal';
@@ -248,15 +248,17 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
       });
     }
 
-    if (isProjects && projectsData && projectsData.length > 0) {
-      return projectsData.map(p => ({
-        name: p.name,
-        label: p.name,
-        href: `${lp}/proje/${p.slug}/`,
-        url: `${lp}/proje/${p.slug}/`,
-        description: p.categoryName || (p.category === 'architecture' ? (currentLang === 'en' ? 'Architecture' : (currentLang === 'ar' ? 'معماري' : 'Mimari')) : (p.category === 'furniture' ? (currentLang === 'en' ? 'Furniture' : (currentLang === 'ar' ? 'أثاث' : 'Mobilya')) : p.category)) || '',
-        image: ensureFullUrl(p.mainImage || '')
-      }));
+    if (isProjects) {
+      return getProjectGroups(currentLang).flatMap(({ id, label }) => {
+        const projects = projectsData.filter((project) => (project.category || 'other') === id);
+        if (id === 'other' && projects.length === 0) return [];
+
+        const featured = projects.reduce<any>((newest, project) => (
+          project.mainImage && (!newest || Number(project.id) > Number(newest.id)) ? project : newest
+        ), undefined);
+        const href = `${lp}/projeler/?kategori=${id}`;
+        return [{ name: label, label, href, url: href, description: featured?.name || '', image: ensureFullUrl(featured?.mainImage || '') }];
+      });
     }
 
     return subitems && subitems.length > 0 ? subitems : undefined;
@@ -290,7 +292,10 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
           })) : undefined
         };
       })
-    : navLinks;
+    : navLinks.map((link) => ({
+        ...link,
+        dropdown: getEnhancedSubitems(link.name, link.dropdown, link.href),
+      }));
 
   const siteName = data?.general?.siteName || 'By Boss Mimarlık Mobilya';
   const [brandFirst, brandSecond] = splitBrandName(siteName);
