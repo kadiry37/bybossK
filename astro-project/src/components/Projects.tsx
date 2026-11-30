@@ -93,7 +93,7 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
     ? [
         ...filteredProjects.filter((project) => project.featured),
         ...filteredProjects.filter((project) => !project.featured),
-      ].slice(0, 9)
+      ].slice(0, 12)
     : filteredProjects.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   return (
@@ -152,7 +152,7 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
           </div>
         )}
 
-        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
+        <div className={`grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5 ${isHomePage ? 'xl:grid-cols-4' : ''}`}>
             {displayItems.map((project, index) => (
               <a 
                 href={`/${lang}/proje/${project.slug}`}
@@ -177,7 +177,7 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
                   </div>
                 </div>
 
-                <div className="p-4">
+                <div className="p-3 lg:p-4">
                   <div className="flex flex-wrap items-center gap-2 mb-2">
                     <span className="metal-gold-ink text-xs font-medium uppercase tracking-wider">{project.categoryName || project.category}</span>
                     <span className="text-noir-600">•</span>

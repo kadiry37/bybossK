@@ -83,7 +83,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
 
   return (
     <>
-    <section className="hero relative py-4 lg:py-6 overflow-hidden bg-transparent">
+    <section className="hero relative py-5 lg:py-7 overflow-hidden bg-transparent">
       <div className="h-bg absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div
           className="h-grid absolute inset-0 opacity-40"

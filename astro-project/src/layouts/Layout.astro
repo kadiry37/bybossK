@@ -398,6 +398,14 @@ const websiteSchema = {
     height: var(--nav-h);
   }
 
+  .home-main {
+    padding-top: var(--nav-h);
+  }
+
+  @media (min-width: 1024px) {
+    .home-main { padding-top: calc(var(--nav-h) + var(--top-h)); }
+  }
+
   /* Professional Header Slant for Logo */
   .nv .cx {
     display: flex;
@@ -412,8 +420,8 @@ const websiteSchema = {
     position: absolute;
     top: 0;
     left: -200px;
-    width: 580px;
-    height: 140px;
+    width: calc(200px + clamp(224px, 23vw, 288px));
+    height: 100%;
     background: linear-gradient(130deg, #100f0e 0%, #25211b 68%, #39352f 100%);
     /* Shallow professional slant */
     clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
@@ -427,8 +435,8 @@ const websiteSchema = {
     position: absolute;
     top: 0;
     left: -200px;
-    width: 585px;
-    height: 140px;
+    width: calc(205px + clamp(224px, 23vw, 288px));
+    height: 100%;
     background: linear-gradient(135deg, rgba(201,169,98,0.3) 0%, rgba(201,169,98,0) 100%);
     clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
     z-index: -1;
@@ -437,13 +445,9 @@ const websiteSchema = {
   }
 
   body.scrolled .nv .cx::before {
-    width: 540px;
     background: linear-gradient(130deg, #100f0e 0%, #25211b 68%, #39352f 100%);
   }
-  
-  body.scrolled .nv .cx::after {
-    width: 545px;
-  }
+
 
   /* Adjust logo text color for white background */
   .logo-ph {
@@ -454,41 +458,28 @@ const websiteSchema = {
   /* Logo */
   .logo {
     flex: 0 0 auto;
-    margin-right: auto;
+    margin-inline-end: auto;
     display: flex;
     align-items: center;
-    justify-content: center;
-    height: 120px;
-    width: 320px;
-    margin-left: -24px;
-    margin-top: 10px;
-    align-self: flex-start;
+    gap: 8px;
+    position: relative;
     z-index: 10;
   }
 
   .logo-w {
-    width: 100%;
-    height: 100%;
+    width: clamp(132px, 13.5vw, 190px);
+    height: calc(var(--nav-h) - 12px);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     border-radius: 8px;
-    transition: transform 0.3s ease;
-  }
-
-  .logo:hover .logo-w {
-    transform: scale(1.05);
   }
 
   .logo-w img {
-    width: auto;
+    width: 100%;
     height: 100%;
-    max-width: 90%;
     object-fit: contain;
-    object-position: center;
-    image-rendering: auto;
-    transform: translateZ(0);
   }
 
   .logo-ph {
@@ -515,8 +506,8 @@ const websiteSchema = {
     display: flex;
     align-items: center;
     justify-content: flex-end; /* Align menu to the right */
-    gap: 4px;
-    padding-right: 12px;
+    gap: 2px;
+    padding-inline: 14px 8px;
   }
 
   .ni {
@@ -527,7 +518,7 @@ const websiteSchema = {
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 8px 18px;
+    padding: 8px clamp(8px, 1vw, 16px);
     font-size: 14.5px; /* Increased font size */
     font-weight: 500;
     color: var(--txt-2);
@@ -570,11 +561,11 @@ const websiteSchema = {
   /* CTA */
   .cta-n {
     flex: 0 0 auto;
-    margin-left: 20px;
+    margin-inline-start: 12px;
     display: flex;
     align-items: center;
     gap: 7px;
-    padding: 9px 22px;
+    padding: 9px 14px;
     font-family: var(--fh);
     font-size: 13px;
     font-weight: 600;
@@ -927,7 +918,6 @@ const websiteSchema = {
   @media (max-width: 991px) {
     .tb { display: none !important; }
     #hd { position: fixed; background: var(--bg-glass); backdrop-filter: blur(20px); border-bottom: 1px solid var(--brd); }
-    .logo-w { height: 72px; }
     .logo-ph { font-size: 14px; }
   }
 
@@ -1098,27 +1088,14 @@ const websiteSchema = {
     .nv .cx::before {
         width: 340px;
         left: -140px;
-        height: 100px;
         clip-path: polygon(0 0, 96% 0, 84% 100%, 0 100%);
     }
     .nv .cx::after {
         width: 350px;
         left: -140px;
-        height: 100px;
         clip-path: polygon(0 0, 96% 0, 84% 100%, 0 100%);
     }
-    .logo-w {
-        height: 90px;
-        margin: 0; 
-    }
-    .logo {
-        height: 90px;
-        width: 180px;
-        margin-left: -24px;
-        margin-top: 5px;
-        justify-content: center;
-        padding-left: 0;
-    }
+    .logo-w { width: clamp(120px, 24vw, 162px); }
     .logo-ph {
         font-size: 16px !important;
     }
@@ -1128,23 +1105,18 @@ const websiteSchema = {
     .nv .cx::before {
         width: 280px;
         left: -120px;
-        height: 80px;
     }
     .nv .cx::after {
         width: 290px;
         left: -120px;
-        height: 80px;
     }
+    .nv .cx { padding-inline: 12px; column-gap: 4px; }
+    .logo { gap: 5px; }
     .logo-w {
-        height: 72px;
+      width: clamp(104px, 34vw, 138px);
+      height: calc(var(--nav-h) - 20px);
     }
-    .logo {
-        height: 72px;
-        width: 144px;
-        margin-left: -24px;
-        margin-top: 4px;
-        padding-left: 0;
-    }
+    .logo-year { padding-inline: 4px; }
     .logo-ph {
         font-size: 12px !important;
     }
@@ -1162,11 +1134,6 @@ const websiteSchema = {
     clip-path: polygon(8% 0, 100% 0, 100% 100%, 18% 100%);
   }
 
-  [dir="rtl"] .logo {
-    margin-right: 0;
-    margin-left: auto;
-  }
-
   @media (max-width: 1100px) {
     [dir="rtl"] .nv .cx::before {
         left: auto;
@@ -1176,14 +1143,6 @@ const websiteSchema = {
         left: auto;
         right: -140px;
     }
-    [dir="rtl"] .logo-w {
-        margin: 0;
-    }
-    [dir="rtl"] .logo {
-        margin-right: 0;
-        margin-left: auto;
-        justify-content: center;
-    }
   }
 
   @media (max-width: 480px) {
@@ -1192,12 +1151,6 @@ const websiteSchema = {
     }
     [dir="rtl"] .nv .cx::after {
         right: -120px;
-    }
-    [dir="rtl"] .logo-w {
-        margin: 0;
-    }
-    [dir="rtl"] .logo {
-        justify-content: center;
     }
   }
 
