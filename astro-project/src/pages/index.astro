@@ -69,7 +69,7 @@ const videoSchema = videoId && heroData?.videoUrl ? {
     )}
     {videoSchema && <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />}
   </Fragment>
-  <main class="min-h-screen overflow-x-hidden pt-[122px] lg:pt-[122px]">
+  <main class="home-main min-h-screen overflow-x-hidden">
     <Navbar client:load data={settingsData} navData={navData?.header} servicesData={servicesData} productsData={productsData} projectsData={projectsData} lang={lang} />
     <Hero client:visible data={heroData} settingsData={settingsData} lang={lang} />
     <Products client:visible data={productsData} lang={lang} isHomePage={true} settingsData={settingsData} />
