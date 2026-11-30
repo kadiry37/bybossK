@@ -59,8 +59,8 @@ export default function ProductView({ product, lang = 'tr' }: { product?: any, l
 
 
   return (
-    <div className="container mx-auto px-6 py-12" suppressHydrationWarning>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+    <div className="container mx-auto px-4 sm:px-6 py-8 lg:py-10" suppressHydrationWarning>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
         
         {/* Left Column: Images */}
         <div className="space-y-6">

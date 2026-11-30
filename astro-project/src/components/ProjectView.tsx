@@ -89,13 +89,13 @@ export default function ProjectView({ project, lang = 'tr' }: { project?: any, l
 
   return (
     <>
-      <div className="container mx-auto px-6 py-12 animate-fade-in">
-         <a href={`/${lang}/#projects`} className="inline-flex items-center gap-2 metal-gold-ink hover:text-noir-950 transition-colors mb-12 group">
+      <div className="container mx-auto px-4 sm:px-6 py-8 lg:py-10 animate-fade-in">
+         <a href={`/${lang}/#projects`} className="inline-flex items-center gap-2 metal-gold-ink hover:text-noir-950 transition-colors mb-7 group">
            <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
            <span>{lang === 'en' ? 'Back to All Projects' : (lang === 'ar' ? 'العودة إلى كافة المشاريع' : 'Tüm Projelere Dön')}</span>
          </a>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Left: Images & Details */}
           <div className="lg:col-span-7 space-y-8">
             <div 

@@ -112,13 +112,13 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
   ];
 
   return (
-    <footer className="relative z-40 bg-transparent pt-20 pb-28 md:pb-12 overflow-hidden font-sans">
+    <footer className="relative z-40 bg-transparent pt-12 pb-24 md:pb-10 overflow-hidden font-sans">
       {/* Decorative Background Elements */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/5 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-gold-500/5 rounded-full blur-[120px] translate-y-1/2 pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 mb-10">
           
           {/* Brand Info */}
           <div className="lg:col-span-4 space-y-8 min-h-[160px]">

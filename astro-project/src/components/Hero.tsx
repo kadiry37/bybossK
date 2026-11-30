@@ -83,7 +83,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
 
   return (
     <>
-    <section className="hero relative py-8 lg:py-12 overflow-hidden bg-transparent">
+    <section className="hero relative py-4 lg:py-6 overflow-hidden bg-transparent">
       <div className="h-bg absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div
           className="h-grid absolute inset-0 opacity-40"
@@ -107,11 +107,11 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-center">
+        <div className="grid lg:grid-cols-2 gap-4 lg:gap-7 items-center">
 
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1 max-w-2xl mx-auto lg:mx-0">
 
-            <div className="flex items-center gap-3 mb-5">
+            <div className="flex items-center gap-3 mb-3">
               <span className="h-px w-8 bg-gold-500/40 hidden lg:block"></span>
               <span className="metal-gold-ink text-[12px] font-bold tracking-[0.2em] uppercase bg-gold-500/10 px-4 py-1.5 rounded-full border border-gold-500/20">
                 {lang === 'en' ? 'Premium Design Solutions' : (lang === 'ar' ? 'تصاميم ممتازة' : 'Premium Tasarım Çözümleri')}
@@ -119,7 +119,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
             </div>
 
             <h1
-              className={`font-fh ${lang !== 'tr' ? 'text-3xl md:text-5xl xl:text-6xl' : 'text-3xl md:text-6xl xl:text-7xl'} font-bold leading-[1.02] mb-4 select-none tracking-tight uppercase`}
+              className={`font-fh ${lang !== 'tr' ? 'text-3xl md:text-4xl xl:text-5xl' : 'text-3xl md:text-5xl xl:text-6xl'} font-bold leading-[1.02] mb-4 select-none tracking-tight uppercase`}
             >
               <div className="metal-gold-ink">{brandFirst}</div>
               <div style={{
@@ -127,14 +127,14 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
               }}>{brandSecond}</div>
             </h1>
 
-            <p className="text-noir-700 text-lg md:text-xl font-fh font-light mb-7 max-w-lg">
+            <p className="text-noir-700 text-base md:text-lg font-fh font-normal mb-5 max-w-lg">
               {heroData.subtitle}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-5 w-full sm:w-auto relative z-30 lg:justify-start">
+            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto relative z-30 lg:justify-start">
               <a
                 href={heroData.buttonLink}
-                className="group relative overflow-hidden bg-gold-500 px-10 py-4.5 rounded-xl flex items-center justify-center gap-3 shadow-[0_20px_40px_-10px_rgba(195,150,60,0.3)] transition-all hover:-translate-y-1"
+                className="group relative overflow-hidden bg-gold-500 px-6 sm:px-8 py-3.5 rounded-xl flex items-center justify-center gap-3 shadow-[0_20px_40px_-10px_rgba(195,150,60,0.3)] transition-all hover:-translate-y-1"
               >
                 <span className="text-noir-950 font-bold uppercase text-sm tracking-wider relative z-10">
                    {heroData.buttonText}
@@ -156,7 +156,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-7 gap-y-4 md:gap-x-10 mt-9 pt-5 border-t border-noir-950/10 w-full justify-center lg:justify-start">
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-4 md:gap-x-8 mt-6 pt-4 border-t border-noir-950/10 w-full justify-center lg:justify-start">
               {heroData.stats.map((stat: any, idx: number) => (
                 <div key={idx} className="relative group cursor-default">
                   <div className="text-2xl md:text-3xl font-fh font-bold leading-none tabular-nums text-noir-950 group-hover:text-[var(--metal-gold-ink)] transition-colors">
@@ -172,11 +172,11 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
           </div>
 
           {/* 3D Cube */}
-          <div className="relative order-1 lg:order-2 flex items-center justify-center py-12">
+          <div className="relative order-1 lg:order-2 flex items-center justify-center py-8 md:py-11">
             <div className="cube-wrapper relative z-20" style={{ perspective: '2500px' }}>
-              <div className="hero-cube relative w-[240px] h-[240px] md:w-[360px] md:h-[360px] preserve-3d animate-rotate-cube">
+              <div className="hero-cube relative preserve-3d animate-rotate-cube">
                   <div className="cube-face cube-front absolute inset-0 border border-noir-950/10 bg-white/80 backdrop-blur-md flex flex-col overflow-hidden backdrop-blur-sm">
-                    <div className="flex-1 relative">
+                    <div className="flex-1 min-h-0 relative">
                       <img src={img0} alt={heroData.title} loading="lazy" width="440" height="440" className="w-full h-full object-cover opacity-100" />
                       <div className="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent opacity-60" />
                     </div>
@@ -186,7 +186,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                     </div>
                   </div>
                   <div className="cube-face cube-right absolute inset-0 border border-noir-950/10 bg-white/80 backdrop-blur-md flex flex-col overflow-hidden backdrop-blur-sm">
-                    <div className="flex-1 relative">
+                    <div className="flex-1 min-h-0 relative">
                       <img src={img1} alt={heroData.title} loading="lazy" width="440" height="440" className="w-full h-full object-cover opacity-100" />
                       <div className="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent opacity-60" />
                     </div>
@@ -196,8 +196,8 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                     </div>
                   </div>
                   <div className="cube-face cube-back absolute inset-0 border border-noir-950/10 bg-white/80 backdrop-blur-md flex flex-col overflow-hidden backdrop-blur-sm">
-                    <div className="flex-1 relative text-center flex flex-col items-center justify-center p-10">
-                      <div className="text-gold-500 font-bold text-6xl font-fh animate-pulse">
+                    <div className="flex-1 relative text-center flex flex-col items-center justify-center p-5 sm:p-7">
+                      <div className="text-gold-500 font-bold text-4xl md:text-5xl font-fh animate-pulse">
                         {heroData.stats[0]?.value || '500+'}
                       </div>
                       <div className="text-noir-700 text-[13px] mt-2 uppercase tracking-[0.2em] font-bold">
@@ -206,7 +206,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                     </div>
                   </div>
                   <div className="cube-face cube-left absolute inset-0 border border-noir-950/10 bg-white/80 backdrop-blur-md flex flex-col overflow-hidden backdrop-blur-sm">
-                    <div className="flex-1 relative">
+                    <div className="flex-1 min-h-0 relative">
                       <img src={img3} alt={heroData.title} loading="lazy" width="440" height="440" className="w-full h-full object-cover opacity-100" />
                       <div className="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent opacity-60" />
                     </div>
@@ -216,7 +216,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                     </div>
                   </div>
                   <div className="cube-face cube-top absolute inset-0 border border-noir-950/10 bg-white/80 backdrop-blur-md flex flex-col overflow-hidden backdrop-blur-sm">
-                    <div className="flex-1 relative">
+                    <div className="flex-1 min-h-0 relative">
                       <img src={img4} alt={heroData.title} loading="lazy" width="440" height="440" className="w-full h-full object-cover opacity-100" />
                       <div className="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent opacity-60" />
                     </div>
@@ -226,13 +226,13 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                     </div>
                   </div>
                   <div className="cube-face cube-bottom absolute inset-0 border border-noir-950/10 bg-white/80 backdrop-blur-md flex flex-col overflow-hidden backdrop-blur-sm">
-                    <div className="flex-1 relative flex flex-col items-center justify-center p-8">
+                    <div className="flex-1 relative flex flex-col items-center justify-center p-4 sm:p-6">
                       <div className="text-noir-950 font-bold text-[14px] font-fh uppercase tracking-wider mb-2">{lang === 'en' ? 'Contact Us' : (lang === 'ar' ? 'اتصل بنا' : 'Bize Ulaşın')}</div>
                       <div className="text-gold-500 text-lg font-bold">{phone}</div>
                     </div>
                   </div>
                 </div>
-              <div className="absolute bottom-[-60px] left-1/2 -translate-x-1/2 w-[220px] h-[60px] bg-gold-500/5 blur-[20px] rounded-[100%] pointer-events-none" />
+              <div className="absolute bottom-[-42px] left-1/2 -translate-x-1/2 w-[220px] h-[60px] bg-gold-500/5 blur-[20px] rounded-[100%] pointer-events-none" />
             </div>
           </div>
 
@@ -254,19 +254,23 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
         @keyframes rotateSlow { from{transform:rotateX(60deg) rotateZ(0deg)} to{transform:rotateX(60deg) rotateZ(360deg)} }
         .cube-face { backface-visibility: hidden; background: rgba(10,10,10,0.95); border: 1px solid rgba(255,255,255,0.1); }
         .cube-face img { image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; filter: contrast(1.1) saturate(1.1); transform: translateZ(0); }
-        .cube-front { transform: rotateY(0deg) translateZ(120px); }
-        .cube-back { transform: rotateY(180deg) translateZ(120px); }
-        .cube-right { transform: rotateY(90deg) translateZ(120px); }
-        .cube-left { transform: rotateY(-90deg) translateZ(120px); }
-        .cube-top { transform: rotateX(90deg) translateZ(120px); }
-        .cube-bottom { transform: rotateX(-90deg) translateZ(120px); }
-        @media (min-width:768px) {
-          .cube-front { transform: rotateY(0deg) translateZ(180px); }
-          .cube-back { transform: rotateY(180deg) translateZ(180px); }
-          .cube-right { transform: rotateY(90deg) translateZ(180px); }
-          .cube-left { transform: rotateY(-90deg) translateZ(180px); }
-          .cube-top { transform: rotateX(90deg) translateZ(180px); }
-          .cube-bottom { transform: rotateX(-90deg) translateZ(180px); }
+        .hero-cube {
+          --hero-cube-size: clamp(165px, 53vw, 208px);
+          --hero-cube-depth: calc(var(--hero-cube-size) / 2);
+          width: var(--hero-cube-size);
+          height: var(--hero-cube-size);
+        }
+        @media (min-width: 768px) {
+          .hero-cube { --hero-cube-size: 300px; }
+        }
+        .hero-cube .cube-front { transform: translateZ(var(--hero-cube-depth)); }
+        .hero-cube .cube-back { transform: rotateY(180deg) translateZ(var(--hero-cube-depth)); }
+        .hero-cube .cube-right { transform: rotateY(90deg) translateZ(var(--hero-cube-depth)); }
+        .hero-cube .cube-left { transform: rotateY(-90deg) translateZ(var(--hero-cube-depth)); }
+        .hero-cube .cube-top { transform: rotateX(90deg) translateZ(var(--hero-cube-depth)); }
+        .hero-cube .cube-bottom { transform: rotateX(-90deg) translateZ(var(--hero-cube-depth)); }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-cube.animate-rotate-cube { animation: none; }
         }
       `}</style>
     </section>

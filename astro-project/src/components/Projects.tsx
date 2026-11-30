@@ -89,10 +89,15 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
   }, [activeCategory]);
 
   const totalPages = Math.ceil(filteredProjects.length / itemsPerPage);
-  const displayItems = isHomePage ? filteredProjects.slice(0, 9) : filteredProjects.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+  const displayItems = isHomePage
+    ? [
+        ...filteredProjects.filter((project) => project.featured),
+        ...filteredProjects.filter((project) => !project.featured),
+      ].slice(0, 9)
+    : filteredProjects.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   return (
-    <section id="projects" ref={sectionRef} className="py-24 lg:py-32 bg-white/80 relative overflow-hidden min-h-[800px]">
+    <section id="projects" ref={sectionRef} className="py-10 lg:py-14 bg-white/80 relative overflow-hidden">
       <style>{`
         .project-title-el {
           opacity: 0;
@@ -112,11 +117,11 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
-        <div ref={titleRef} className={`text-center mb-16 ${isTitleVisible ? 'project-title-visible' : ''}`}>
-          <span className="project-title-el inline-block px-4 py-2 border border-gold-500/30 metal-gold-ink text-sm font-medium tracking-widest uppercase mb-6">
+        <div ref={titleRef} className={`text-center mb-8 ${isTitleVisible ? 'project-title-visible' : ''}`}>
+          <span className="project-title-el inline-block px-4 py-2 border border-gold-500/30 metal-gold-ink text-sm font-medium tracking-widest uppercase mb-3">
             {lang === 'en' ? 'Portfolio' : (lang === 'ar' ? 'محفظة' : 'Portfölyo')}
           </span>
-          <h2 className="project-title-el font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-noir-950 mb-6 uppercase">
+          <h2 className="project-title-el font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-noir-950 mb-6 uppercase">
             {isHomePage ? (lang === 'en' ? 'Featured' : (lang === 'ar' ? 'متميز' : 'Öne Çıkan')) : (lang === 'en' ? 'All' : (lang === 'ar' ? 'جميع' : 'Tüm'))} <span className="gradient-text">{lang === 'en' ? 'Projects' : (lang === 'ar' ? 'المشاريع' : 'Projeler')}</span>
           </h2>
           <p className="project-title-el text-noir-700 text-lg max-w-2xl mx-auto">
@@ -147,12 +152,12 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
             {displayItems.map((project, index) => (
               <a 
                 href={`/${lang}/proje/${project.slug}`}
                 key={`${project.id}-${index}`} 
-                className="group relative bg-white/80 overflow-hidden card-hover block flex flex-col h-full"
+                className="group relative bg-white/80 overflow-hidden card-hover rounded-xl flex flex-col h-full"
               >
                 {project.featured && (
                   <div className="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-gold-500 text-noir-900 text-xs font-semibold uppercase">
@@ -160,7 +165,7 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
                   </div>
                 )}
 
-                <div className="relative w-full aspect-[4/3] shrink-0 overflow-hidden">
+                <div className="relative w-full aspect-[16/10] shrink-0 overflow-hidden">
                   <img 
                     src={project.mainImage && project.mainImage.length > 5 ? project.mainImage : 'https://bybossmimarlik.com/uploads/placeholder.jpg'} 
                     alt={project.name} 
@@ -172,16 +177,16 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
                   </div>
                 </div>
 
-                <div className="p-6">
-                  <div className="flex items-center gap-2 mb-3">
+                <div className="p-4">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
                     <span className="metal-gold-ink text-xs font-medium uppercase tracking-wider">{project.categoryName || project.category}</span>
                     <span className="text-noir-600">•</span>
                     <span className="text-noir-600 text-xs">{project.year}</span>
                   </div>
-                  <h3 className="font-serif text-xl font-bold text-noir-950 mb-2 group-hover:text-gold-700 transition-colors">
+                  <h3 className="font-serif text-lg font-bold text-noir-950 mb-2 group-hover:text-gold-700 transition-colors">
                     {project.name}
                   </h3>
-                  <p className="text-noir-700 text-sm line-clamp-2 mb-4">{project.description}</p>
+                  <p className="text-noir-700 text-sm line-clamp-2 mb-1">{project.description}</p>
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
               </a>
@@ -189,7 +194,7 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
         </div>
 
         {isHomePage && (
-          <div className="text-center mt-16">
+          <div className="text-center mt-8">
             <a href={`/${lang}/projeler`} className="inline-flex items-center gap-2 px-10 py-4 border border-gold-500 metal-gold-ink hover:bg-gold-500 hover:text-noir-900 transition-all duration-300 font-bold uppercase tracking-widest rounded-xl shadow-lg">
               {lang === 'en' ? 'View All Projects' : (lang === 'ar' ? 'عرض جميع المنتجات' : 'Tüm Projeleri Görüntüle')} <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -197,7 +202,7 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
         )}
 
         {!isHomePage && totalPages > 1 && (
-          <div className="flex justify-center items-center gap-2 mt-16">
+          <div className="flex flex-wrap justify-center items-center gap-2 mt-8">
             <button
               onClick={() => { setCurrentPage(p => Math.max(1, p - 1)); setShouldScroll(true); }}
               disabled={currentPage === 1}
@@ -205,7 +210,7 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
             >
               {lang === 'en' ? 'Previous' : (lang === 'ar' ? 'السابق' : 'Önceki')}
             </button>
-            <div className="flex gap-1">
+            <div className="flex flex-wrap justify-center gap-1">
               {Array.from({ length: totalPages }).map((_, i) => (
                 <button
                   key={i}

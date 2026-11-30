@@ -53,7 +53,7 @@ export default function About({ data: serverData, lang = 'tr' }: { data?: any, l
   });
 
   return (
-    <section id="about" className="py-24 lg:py-40 bg-white/80 relative overflow-hidden min-h-[800px]">
+    <section id="about" className="py-12 lg:py-16 bg-white/80 relative overflow-hidden">
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <div className="absolute inset-0" style={{ backgroundImage: `radial-gradient(circle at 2px 2px, #c9a962 1px, transparent 0)`, backgroundSize: '60px 60px' }} />
       </div>

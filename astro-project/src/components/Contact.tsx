@@ -103,13 +103,13 @@ export default function Contact({ data: serverData, lang = 'tr' }: { data?: any,
     : (lang === 'en' ? 'An error occurred or CAPTCHA failed. Please try again.' : (lang === 'ar' ? 'حدث خطأ أو فشل التحقق. يرجى المحاولة مرة أخرى.' : 'Bir hata oluştu veya CAPTCHA başarısız. Lütfen tekrar deneyin.'));
 
   return (
-    <section id="contact" className="relative py-24 lg:py-32 bg-white/80 overflow-hidden">
+    <section id="contact" className="relative py-12 lg:py-16 bg-white/80 overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gold-500/5 blur-[120px] -z-10"></div>
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gold-500/5 blur-[120px] -z-10"></div>
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16 lg:mb-24">
+        <div className="text-center mb-8 lg:mb-12">
           <span
             className="inline-block px-4 py-2 border border-gold-500/30 metal-gold-ink text-xs font-medium tracking-widest uppercase mb-6 rounded-full bg-gold-500/5"
           >
@@ -123,7 +123,7 @@ export default function Contact({ data: serverData, lang = 'tr' }: { data?: any,
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* İletişim Bilgileri ve Form */}
           <div className="lg:col-span-5 space-y-12">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6">
@@ -222,7 +222,7 @@ export default function Contact({ data: serverData, lang = 'tr' }: { data?: any,
            </div>
 
           {/* Harita */}
-          <div className="lg:col-span-7 h-[600px] lg:h-auto min-h-[500px">
+          <div className="lg:col-span-7 h-[380px] lg:h-auto lg:min-h-[460px">
             <div className="w-full h-full rounded-3xl overflow-hidden border border-noir-950/15 shadow-2xl relative">
               <iframe
                 src={mapSrc}

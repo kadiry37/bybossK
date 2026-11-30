@@ -88,7 +88,7 @@ export default function Services({ data, lang = 'tr', isHomePage = false }: { da
   }
 
   return (
-    <section id="services" className="scroll-mt-28 py-16 lg:py-24 bg-transparent relative overflow-hidden">
+    <section id="services" className="scroll-mt-28 py-12 lg:py-16 bg-transparent relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-px gold-line" />
       <div className="absolute top-1/4 -left-32 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl" />
       <div className="absolute bottom-1/4 -right-32 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl" />

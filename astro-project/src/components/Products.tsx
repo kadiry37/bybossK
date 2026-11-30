@@ -1,9 +1,8 @@
 'use client';
 
 import { getCatalogGroups } from './catalogGroups';
-import { useState, useRef, useEffect } from 'react';
-import { ArrowUpRight, Star } from 'lucide-react';
-import { getProducts } from '../lib/api';
+import { useState, useEffect } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function Products({ data, lang = 'tr', isHomePage = false, settingsData }: { data?: any[], lang?: string, isHomePage?: boolean, settingsData?: any }) {
   const products: any[] = data || [];
@@ -72,17 +71,17 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
 
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
   
-  // If home page, only show the first 6 products (no pagination)
-  const displayItems = isHomePage ? filteredProducts.slice(0, 9) : filteredProducts.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+  const firstItem = isHomePage ? 0 : (currentPage - 1) * itemsPerPage;
+  const displayItems = filteredProducts.slice(firstItem, firstItem + itemsPerPage);
 
   return (
-    <section id="products" className="py-24 lg:py-32 bg-white/80 relative overflow-hidden min-h-[1200px]" suppressHydrationWarning>
+    <section id="products" className="py-10 lg:py-14 bg-white/80 relative overflow-hidden" suppressHydrationWarning>
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
-          <span className="inline-block px-4 py-2 border border-gold-500/30 metal-gold-ink text-sm font-medium tracking-widest uppercase mb-6">
+        <div className="text-center mb-7 lg:mb-9">
+          <span className="inline-block px-4 py-2 border border-gold-500/30 metal-gold-ink text-sm font-medium tracking-widest uppercase mb-3">
             {lang === 'en' ? 'Our Products' : (lang === 'ar' ? 'منتجاتنا' : 'Ürünlerimiz')}
           </span>
-          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-noir-950 mb-6 uppercase">
+          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-noir-950 mb-3 uppercase">
             {isHomePage ? (
               lang === 'ar' ? (
                 <><span className="gradient-text">منتجاتنا</span> المميزة</>
@@ -104,7 +103,7 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
           </p>
         </div>
 
-        <div className="flex justify-center gap-4 mb-12 flex-wrap">
+        <div className="flex justify-center gap-2 mb-6 flex-wrap">
           <button 
             onClick={() => setActiveCategory('all')} 
             className={`px-6 py-2 text-sm font-medium transition-all duration-300 border uppercase ${activeCategory === 'all' ? 'bg-gold-500 text-noir-900 border-gold-500' : 'bg-transparent text-noir-700 border-noir-950/15'}`}
@@ -150,7 +149,7 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
           </label>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-5">
             {displayItems.map((product, index) => {
               const isLCP = index < 2; // İlk 2 ürün LCP için kritik (mobil/tablet)
               const cleanName = (product[`name${suffix}`] || product.name || 'Ürün').trim().replace(/[\r\n\u200B]/g, ' ');
@@ -162,7 +161,7 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
                 <a 
                   href={`/${lang}/urun/${product.slug}/`}
                   key={`${product.id}-${index}`} 
-                  className="card-hover bg-white/80 border border-noir-950/15 p-6 relative flex flex-col h-full group cursor-pointer block"
+                  className="card-hover bg-white/80 border border-noir-950/15 p-3 lg:p-4 rounded-xl relative flex flex-col h-full group cursor-pointer"
                 >
                   {product.stock_status === 'in_stock' && (
                     <span className="absolute top-4 right-4 bg-green-500/10 border border-green-500/20 text-green-400 text-[10px] px-2 py-1 uppercase tracking-widest font-bold z-20">
@@ -170,12 +169,12 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
                     </span>
                   )}
                   
-                  <div className="relative w-full aspect-[4/3] shrink-0 mb-6 overflow-hidden bg-white/80 border border-noir-950/15">
+                  <div className="relative w-full aspect-[16/10] shrink-0 mb-3 overflow-hidden rounded-lg bg-white/80 border border-noir-950/15">
                     <img 
                       src={product.mainImage && product.mainImage.length > 5 ? product.mainImage : 'https://bybossmimarlik.com/uploads/placeholder.jpg'} 
                       alt={cleanName}
                       width="600"
-                      height="450"
+                      height="375"
                       className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ${(!product.mainImage || product.mainImage.length < 5) ? 'opacity-20 grayscale' : ''}`}
                       loading={(isLCP || index < 1) ? "eager" : "lazy"}
                       fetchPriority={(isLCP || index < 1) ? "high" : "low"}
@@ -192,14 +191,14 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
                   <div className="metal-gold-ink text-[10px] mb-2 uppercase tracking-widest font-black">
                     {catLabel}
                   </div>
-                  <h3 className="text-xl font-bold text-noir-950 mb-2 leading-tight group-hover:text-gold-700 transition-colors">
+                  <h3 className="text-base lg:text-lg font-bold text-noir-950 mb-2 leading-tight group-hover:text-gold-700 transition-colors">
                     {cleanName}
                   </h3>
-                  <div className="text-noir-700 text-sm mb-6 line-clamp-2 flex-grow">
+                  <div className="text-noir-700 text-sm mb-3 line-clamp-2 flex-grow">
                     {shortDesc}
                   </div>
                   
-                  <div className="flex justify-between items-center mt-auto border-t border-noir-950/10 pt-5">
+                  <div className="flex flex-wrap justify-between items-center gap-2 mt-auto border-t border-noir-950/10 pt-3">
                     <span className="text-xl font-bold text-noir-950 flex flex-col">
                       {priceSafe ? (
                         <>
@@ -216,7 +215,7 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
                       )}
                     </span>
                     <div 
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-gold-500/10 metal-gold-ink group-hover:bg-gold-500 group-hover:text-noir-900 transition-all rounded-lg text-xs font-bold uppercase tracking-wider"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-gold-500/10 metal-gold-ink group-hover:bg-gold-500 group-hover:text-noir-900 transition-all rounded-lg text-xs font-bold uppercase tracking-wider"
                     >
                       {lang === 'en' ? 'Details' : (lang === 'ar' ? 'تفاصيل' : 'İncele')}
                       <ArrowUpRight size={14} />
@@ -226,7 +225,7 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
               );
             })}
           {filteredProducts.length === 0 && products.length > 0 && (
-            <div className="col-span-full py-20 text-center border border-dashed border-noir-950/10 rounded-3xl">
+            <div className="col-span-full py-10 text-center border border-dashed border-noir-950/10 rounded-3xl">
                <p className="text-noir-700">{lang === 'en' ? 'No products found in this category.' : (lang === 'ar' ? 'لم يتم العثور على منتجات في هذه الفئة.' : 'Bu kategoride henüz ürün bulunamadı.')}</p>
             </div>
           )}
@@ -234,7 +233,7 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
 
         {/* Pagination Controls - ONLY ON PRODUCT PAGE */}
         {!isHomePage && totalPages > 1 && (
-          <div className="flex justify-center items-center gap-2 mt-16">
+          <div className="flex flex-wrap justify-center items-center gap-2 mt-8">
             {/* ... pagination buttons ... */}
             <button
               onClick={() => {
@@ -247,7 +246,7 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
               {lang === 'en' ? 'Previous' : (lang === 'ar' ? 'السابق' : 'Önceki')}
             </button>
             
-            <div className="flex gap-1">
+            <div className="flex flex-wrap justify-center gap-1">
               {Array.from({ length: totalPages }).map((_, i) => (
                 <button
                   key={i}
@@ -281,7 +280,7 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
 
         {/* View All Button - ONLY ON HOME PAGE */}
         {isHomePage && (
-          <div className="flex justify-center mt-16">
+          <div className="flex justify-center mt-8">
             <a 
               href={`/${lang}/urunler/`}
               className="px-10 py-4 bg-transparent border border-gold-500 metal-gold-ink font-bold uppercase tracking-widest hover:bg-gold-500 hover:text-noir-950 transition-all duration-300 rounded-xl flex items-center gap-3"
