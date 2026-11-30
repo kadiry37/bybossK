@@ -2,56 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================
-   LOCAL FONTS (Self-Hosted for Speed)
-   ============================================ */
-
-/* DM Sans */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/dm-sans-v17-latin-regular.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/dm-sans-v17-latin-500.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/dm-sans-v17-latin-700.woff2') format('woff2');
-}
-
-/* Space Grotesk */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/space-grotesk-v22-latin-regular.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/space-grotesk-v22-latin-500.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/space-grotesk-v22-latin-700.woff2') format('woff2');
-}
-
 @layer base {
   :root {
     --bg-0: #faf9f6;
@@ -67,8 +17,11 @@
     --txt-3: #5b5650;     /* Muted text */
     --brd: rgba(0, 0, 0, 0.1);
     --brd-a: rgba(195, 150, 60, 0.3);
-    --fh: 'Space Grotesk', sans-serif;
-    --fb: 'DM Sans', sans-serif;
+    --fh: 'Montserrat Variable', system-ui, sans-serif;
+    --fb: var(--fh);
+  }
+  :root:lang(ar) {
+    --fh: 'Noto Sans Arabic Variable', 'Montserrat Variable', system-ui, sans-serif;
   }
   html {
     scroll-behavior: smooth;

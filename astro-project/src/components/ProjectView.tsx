@@ -142,12 +142,12 @@ export default function ProjectView({ project, lang = 'tr' }: { project?: any, l
 
             {/* Project Details Description */}
             <div className="prose  max-w-none pt-6 border-t border-noir-950/10/80">
-              <h3 className="text-noir-950 text-2xl font-serif font-bold mb-6 flex items-center gap-3">
+              <h3 className="text-noir-950 text-lg sm:text-xl font-display font-semibold leading-snug mb-6 flex items-center gap-3">
                 <span className="w-1.5 h-6 bg-gold-500 rounded-full inline-block"></span>
                 {lang === 'en' ? 'Project Details' : (lang === 'ar' ? 'تفاصيل المشروع' : 'Proje Detayları')}
               </h3>
               <div 
-                className="text-noir-700 leading-relaxed text-lg whitespace-pre-line rich-content-view"
+                className="text-noir-700 font-normal leading-[1.75] text-base sm:text-lg whitespace-pre-line rich-content-view"
                 dangerouslySetInnerHTML={{ __html: parseMarkdown(project[`description${suffix}`] || project.description) }}
               ></div>
             </div>
@@ -196,7 +196,7 @@ export default function ProjectView({ project, lang = 'tr' }: { project?: any, l
                   {project.category === 'architecture' ? (lang === 'en' ? 'Architectural Project' : (lang === 'ar' ? 'مشروع معماري' : 'Mimari Proje')) : (lang === 'en' ? 'Furniture & Decoration' : (lang === 'ar' ? 'أثاث وديكور' : 'Mobilya & Dekorasyon'))}
                 </span>
                 
-                <h1 className="font-serif text-3xl lg:text-4xl font-bold text-noir-950 leading-tight">
+                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-noir-950 leading-tight break-words">
                   {project[`name${suffix}`] || project.name}
                 </h1>
               </div>

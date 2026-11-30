@@ -134,12 +134,12 @@ export default function ServiceView({ service, lang = 'tr' }: { service?: any, l
 
             {/* Service Details Description */}
             <div className="prose  max-w-none pt-6 border-t border-noir-950/10/80">
-              <h3 className="text-noir-950 text-2xl font-serif font-bold mb-6 flex items-center gap-3">
+              <h3 className="text-noir-950 text-lg sm:text-xl font-display font-semibold leading-snug mb-6 flex items-center gap-3">
                 <span className="w-1.5 h-6 bg-gold-500 rounded-full inline-block"></span>
                 {lang === 'en' ? 'Detailed Description' : (lang === 'ar' ? 'الوصف التفصيلي' : 'Detaylı Açıklama')}
               </h3>
               <div 
-                className="text-noir-700 leading-relaxed text-lg whitespace-pre-line rich-content-view"
+                className="text-noir-700 font-normal leading-[1.75] text-base sm:text-lg whitespace-pre-line rich-content-view"
                 dangerouslySetInnerHTML={{ __html: parseMarkdown(service[`longDescription${suffix}`] || service.longDescription || (lang === 'en' ? 'No detailed information available.' : (lang === 'ar' ? 'لا توجد معلومات مفصلة متاحة.' : 'Detaylı bilgi bulunmamaktadır.'))) }}
               ></div>
             </div>
@@ -190,11 +190,11 @@ export default function ServiceView({ service, lang = 'tr' }: { service?: any, l
           <div className="lg:col-span-5">
             <div className="sticky top-32 space-y-8 bg-white/80 p-6 sm:p-8 border border-noir-950/10 rounded-2xl shadow-lg">
               <div>
-                <h1 className="font-serif text-3xl lg:text-4xl font-bold text-noir-950 leading-tight uppercase mb-4">
+                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-noir-950 leading-tight break-words mb-4">
                   {service[`name${suffix}`] || service.name}
                 </h1>
                 
-                <p className="metal-gold-ink font-medium text-lg leading-relaxed">{service[`shortDescription${suffix}`] || service.shortDescription}</p>
+                <p className="text-noir-700 font-normal text-base sm:text-lg leading-[1.75]">{service[`shortDescription${suffix}`] || service.shortDescription}</p>
               </div>
 
               <div className="space-y-4 pt-2 border-t border-noir-950/10/80">

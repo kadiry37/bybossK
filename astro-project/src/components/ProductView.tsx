@@ -145,7 +145,7 @@ export default function ProductView({ product, lang = 'tr' }: { product?: any, l
         </div>
 
         {/* Right Column: Info */}
-        <div className="flex flex-col">
+        <div className="flex min-w-0 flex-col">
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-6">
                <span className="px-3 py-1 bg-gold-500/10 border border-gold-500/20 metal-gold-ink text-[10px] font-bold uppercase tracking-[0.2em] rounded-lg">
@@ -159,7 +159,7 @@ export default function ProductView({ product, lang = 'tr' }: { product?: any, l
                )}
             </div>
             
-            <h1 className="text-noir-950 text-5xl md:text-6xl font-serif font-bold leading-tight mb-6">
+            <h1 className="text-noir-950 text-[clamp(1.875rem,4vw,3.25rem)] font-display font-bold leading-tight break-words mb-6">
               {product[`name${suffix}`] || product.name}
             </h1>
             
@@ -183,7 +183,7 @@ export default function ProductView({ product, lang = 'tr' }: { product?: any, l
             </div>
 
             <div 
-              className="text-noir-700 text-lg leading-relaxed font-light mb-10 border-l-2 border-gold-500/30 pl-6"
+              className="text-noir-700 text-lg sm:text-xl leading-relaxed font-sans font-normal mb-10 border-s-2 border-gold-500/30 ps-6"
               dangerouslySetInnerHTML={{ __html: parseMarkdown(product[`shortDescription${suffix}`] || product.shortDescription) }}
             ></div>
           </div>
@@ -226,15 +226,15 @@ export default function ProductView({ product, lang = 'tr' }: { product?: any, l
           {/* Detailed Description */}
           {(product[`longDescription${suffix}`] || product.longDescription) && (
             <div className="prose  max-w-none mb-12">
-              <h2 className="text-noir-950 font-bold mb-4 uppercase tracking-widest text-xs flex items-center gap-2">
-                <Package className="metal-gold-ink" size={16} aria-hidden="true" /> {productName} {lang === 'en' ? 'Product Detail' : (lang === 'ar' ? 'تفاصيل المنتج' : 'Ürün Detayı')}
+              <h2 className="text-noir-950 font-display font-semibold leading-snug mb-4 text-base sm:text-lg flex items-center gap-2">
+                <Package className="metal-gold-ink shrink-0" size={16} aria-hidden="true" /> {productName} {lang === 'en' ? 'Product Detail' : (lang === 'ar' ? 'تفاصيل المنتج' : 'Ürün Detayı')}
               </h2>
               {(() => {
                 const rawDesc = product[`longDescription${suffix}`] || product.longDescription || '';
                 const hasHtml = /<[a-z][\s\S]*>/i.test(rawDesc);
                 const htmlContent = hasHtml ? parseMarkdown(rawDesc) : parseMarkdown(rawDesc).replace(/\n/g, '<br/>');
                 return (
-                  <div className="text-noir-700 leading-relaxed font-light text-sm rich-content-view" dangerouslySetInnerHTML={{ __html: htmlContent }}></div>
+                  <div className="text-noir-700 leading-relaxed font-sans font-normal text-base sm:text-lg rich-content-view" dangerouslySetInnerHTML={{ __html: htmlContent }}></div>
                 );
               })()}
             </div>

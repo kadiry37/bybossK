@@ -46,7 +46,7 @@ export default function BlogPostView({ initialPost: post, lang = 'tr' }: { initi
           </div>
 
           <h1 
-            className="text-noir-950 text-4xl md:text-7xl font-bold font-serif mb-12 leading-[1.1] tracking-tight animate-slide-up"
+            className="text-noir-950 text-[clamp(1.875rem,4vw,3.5rem)] font-bold font-display mb-12 leading-tight break-words animate-slide-up"
             style={{ animationDelay: '0.1s' } as React.CSSProperties}
           >
             {post[`title${suffix}`] || post.title}
@@ -75,7 +75,7 @@ export default function BlogPostView({ initialPost: post, lang = 'tr' }: { initi
           {/* Content */}
           <div className="prose  prose-gold prose-lg max-w-none animate-fade-in"
                style={{ animationDelay: '0.3s' } as React.CSSProperties}>
-            <div className="blog-content font-light text-noir-700 leading-relax rich-content-view" dangerouslySetInnerHTML={{ __html: parseMarkdown(post[`content${suffix}`] || post.content) }}></div>
+            <div className="blog-content font-normal text-noir-700 text-base sm:text-lg leading-[1.75] rich-content-view" dangerouslySetInnerHTML={{ __html: parseMarkdown(post[`content${suffix}`] || post.content) }}></div>
           </div>
 
           {/* HowTo Section */}

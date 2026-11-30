@@ -32,11 +32,12 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        serif: ['Playfair Display', 'Georgia', 'serif'],
-        display: ['Playfair Display', 'Georgia', 'serif'],
-        fh: ['Space Grotesk', 'sans-serif'],
-        fb: ['DM Sans', 'sans-serif'],
+        sans: ['var(--fb)'],
+        // Existing serif utilities mark display text throughout the site.
+        serif: ['var(--fh)'],
+        display: ['var(--fh)'],
+        fh: ['var(--fh)'],
+        fb: ['var(--fb)'],
       },
       animation: {
         'spin-slow': 'spin 20s linear infinite',
