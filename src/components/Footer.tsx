@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Instagram, Linkedin, Mail, MapPin, Phone, Facebook, Youtube } from 'lucide-react';
+import { companyInfo } from '@/data/seed';
 
 const API_URL = 'https://bybossmimarlik.com/api';
 
@@ -50,6 +51,7 @@ export default function Footer() {
 
   const general = settings?.general;
   const contact = settings?.contact;
+  const phone = contact?.phone || companyInfo.phone;
   const social = settings?.social;
 
   const socialIcons = [
@@ -122,9 +124,9 @@ export default function Footer() {
           <div>
             <h4 className="font-serif text-lg font-bold text-white mb-6">İletişim</h4>
             <div className="space-y-5">
-              <a href={`tel:${contact?.phone}`} className="flex items-center gap-3 text-noir-400 hover:text-white transition-colors text-sm">
+              <a href={`tel:${phone.replace(/\s/g, '')}`} className="flex items-center gap-3 text-noir-400 hover:text-white transition-colors text-sm">
                 <Phone size={16} className="text-gold-500" />
-                {contact?.phone || '+90 (212) 555 01 23'}
+                {phone}
               </a>
               <a href={`mailto:${contact?.email}`} className="flex items-center gap-3 text-noir-400 hover:text-white transition-colors text-sm">
                 <Mail size={16} className="text-gold-500" />

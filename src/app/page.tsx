@@ -6,6 +6,7 @@ import Hero from '@/components/Hero';
 import Projects from '@/components/Projects';
 import Services from '@/components/Services';
 import Footer from '@/components/Footer';
+import { companyInfo } from '@/data/seed';
 
 export default function Home() {
   return (
@@ -185,10 +186,10 @@ export default function Home() {
                 E-posta Gönderin
               </a>
               <a
-                href="tel:+902125550123"
+                href={`tel:${companyInfo.phone.replace(/\s/g, '')}`}
                 className="border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-noir-900 font-semibold px-10 py-4 text-lg transition-all duration-300"
               >
-                +90 212 555 0123
+                {companyInfo.phone}
               </a>
             </motion.div>
           </div>
