@@ -31,19 +31,20 @@ try {
     echo "Bağlantı başarılı!<br>";
     
     $sqlFile = __DIR__ . '/sql/database.sql';
-    if (!file_exists($sqlFile)) {
-        die("HATA: sql/database.sql dosyası bulunamadı.");
+    $contactSettingsFile = __DIR__ . '/sql/contact-settings.sql';
+    $lines = file($sqlFile);
+    $contactSettings = file_get_contents($contactSettingsFile);
+    if ($lines === false || $contactSettings === false || trim($contactSettings) === '') {
+        die("HATA: Veritabanı veya iletişim ayarları dosyası okunamadı.");
     }
     
     echo "SQL dosyası okunuyor...<br>";
-    $sql = file_get_contents($sqlFile);
     
     // SQL sorgularını noktalı virgüllere göre bölelim
     // Basit bölme yorum satırları ve tırnak içindeki noktalı virgüllerde sorun yaşatabilir.
     // O yüzden daha gelişmiş bir parser kullanalım veya satır satır işleyelim.
     $queries = [];
     $tempQuery = '';
-    $lines = file($sqlFile);
     
     foreach ($lines as $line) {
         // Yorum satırlarını geç
@@ -59,6 +60,7 @@ try {
             $tempQuery = '';
         }
     }
+    $queries[] = $contactSettings;
     
     echo "Sorgular yürütülüyor...<br>";
     $successCount = 0;

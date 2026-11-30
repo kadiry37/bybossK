@@ -20,6 +20,7 @@
 6. Sol menüden oluşturduğunuz veritabanını seçin
 7. **İçe Aktar** sekmesine tıklayın
 8. `sql/database.sql` dosyasını seçin ve içe aktarın
+9. Aynı veritabanına `sql/contact-settings.sql` dosyasını içe aktarın. Bu adım, telefon ve WhatsApp için +90 532 567 45 37 numarasını kaydeder ve ikinci telefon alanını boş bırakır.
 
 ### 2. API Dosyalarını Yükleme
 
