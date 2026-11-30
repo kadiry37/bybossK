@@ -21,6 +21,17 @@ try {
     
     $lang = isset($_GET['lang']) ? sanitize_input($_GET['lang']) : 'tr';
     $suffix = $lang !== 'tr' ? '_' . $lang : '';
+
+    // The previous Tawk.to property is still present in older footer settings.
+    $footerScripts = preg_replace_callback(
+        '/<!--\s*Start of Tawk\.to Script\s*-->.*?<!--\s*End of Tawk\.to Script\s*-->/is',
+        static function ($matches) {
+            return strpos($matches[0], 'https://embed.tawk.to/55f3f04bc603b95d6911b25c/1bnanlpfd') !== false
+                ? ''
+                : $matches[0];
+        },
+        $settings['footer_scripts'] ?? ''
+    );
     
     // Frontend'in beklediği format (camelCase) için çeviri
     $response = [
@@ -56,7 +67,7 @@ try {
             'tiktok' => $settings['social_tiktok'] ?? ''
         ],
         'footer' => [
-            'scripts' => trim(($settings['footer_scripts'] ?? '') . "\n" . ($settings['tawkto_script'] ?? '')),
+            'scripts' => trim($footerScripts . "\n" . ($settings['tawkto_script'] ?? '')),
             'whatsappText' => $settings['footer_whatsapp_text'] ?? 'Müşteri Hattı'
         ],
         'seo' => [
