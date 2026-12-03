@@ -267,10 +267,6 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
               )}
             </a>
             
-            <p className="text-noir-700 text-base leading-relaxed max-w-sm">
-              {copy.description}
-            </p>
-
             <div className="flex items-center gap-4">
               {socialLinks.map((s) => {
                 const color = brandColors[s.label.toLowerCase()] || '#666';
@@ -362,6 +358,16 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
             </div>
           </div>
         </div>
+
+        <section className="mb-10 border-t border-gold-500/20 pt-7">
+          <h2 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-noir-950">
+            <span className="h-px w-6 shrink-0 bg-gold-500/60" aria-hidden="true" />
+            {copy.about}
+          </h2>
+          <p className="max-w-prose whitespace-pre-line text-sm leading-relaxed text-noir-700 sm:max-w-5xl sm:text-base sm:leading-relaxed">
+            {general.description?.trim() ? general.description : copy.description}
+          </p>
+        </section>
 
         {/* Divider */}
         <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-500/25 to-transparent mb-10" />
