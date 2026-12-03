@@ -8,6 +8,7 @@ import { getNavigation, getSettings, getServices, getProducts, getProjects, getR
 
 export function getStaticPaths() {
   return [
+    { params: { lang: 'tr' } },
     { params: { lang: 'en' } },
     { params: { lang: 'ar' } },
   ];
@@ -27,9 +28,9 @@ try {
   console.error('API Error:', e);
 }
 
-const seoTitle = lang === 'en' 
-  ? `Our References - ${settingsData?.general?.siteName || 'By Boss Architecture Furniture'}` 
-  : `مراجعنا - ${settingsData?.general?.siteName || 'By Boss Architecture Furniture'}`;
+const referenceTitle = lang === 'tr' ? 'Referanslarımız' : lang === 'en' ? 'Our References' : 'مراجعنا';
+const brandName = lang === 'tr' ? 'By Boss Mimarlık Mobilya' : 'By Boss Architecture Furniture';
+const seoTitle = `${referenceTitle} - ${settingsData?.general?.siteName || brandName}`;
 
 const seoDescription = settingsData?.general?.description || '';
 const firstHeroImage = settingsData?.general?.logo || '';
