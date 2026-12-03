@@ -10,8 +10,10 @@ import {
   Linkedin, 
   Twitter, 
   Youtube,
-  Globe
+  Globe,
+  ArrowUpRight
 } from 'lucide-react';
+import { getCatalogGroups } from './catalogGroups';
 
 const defaultInfo = {
   general: { siteName: 'By Boss Mimarlık Mobilya', tagline: 'Mimarlık ve Mobilya Çözümleri', logo: '' },
@@ -63,9 +65,99 @@ const getSocialIcon = (label: string) => {
   return <Globe size={24} />;
 };
 
-export default function Footer({ navData: initialNavData, data: initialData, lang = 'tr' }: { navData?: any[], data?: any, lang?: string }) {
+type FooterLink = { label: string; href: string };
+type FooterMenu = {
+  title?: string;
+  label?: string;
+  links?: { label?: string; name?: string; url?: string; href?: string }[];
+  subitems?: FooterMenu['links'];
+};
+
+const footerCopy = {
+  tr: {
+    navigation: 'Altbilgi menüsü',
+    corporate: 'Kurumsal',
+    products: 'Ürün Kategorileri',
+    about: 'Hakkımızda',
+    services: 'Hizmetlerimiz',
+    projects: 'Projelerimiz',
+    references: 'Referanslar',
+    blog: 'Blog',
+    catalog: 'Tüm Ürünler',
+    decking: 'Kompozit Deck',
+    paint: 'Duvar Boyası ve Dekoratif Kaplamalar',
+    description: 'İç mimari, özel üretim mobilya ve anahtar teslim dekorasyon. Konut, iş yeri, bahçe ve teraslar için tasarım, imalat ve uygulama.',
+    quote: 'Projeniz için teklif alın',
+    quoteDetail: 'Ölçülerinizi, fotoğraflarınızı ve ihtiyaçlarınızı paylaşın.',
+    whatsapp: 'WhatsApp’tan Yazın',
+    contactForm: 'İletişim Formu',
+    directions: 'Yol Tarifi Alın',
+  },
+  en: {
+    navigation: 'Footer navigation',
+    corporate: 'Company',
+    products: 'Product Categories',
+    about: 'About Us',
+    services: 'Our Services',
+    projects: 'Our Projects',
+    references: 'References',
+    blog: 'Blog',
+    catalog: 'All Products',
+    decking: 'Composite Decking',
+    paint: 'Wall Paint and Decorative Finishes',
+    description: 'Interior design, bespoke furniture and turnkey renovation. Design, manufacturing and installation for homes, businesses, gardens and terraces.',
+    quote: 'Get a quote for your project',
+    quoteDetail: 'Share your dimensions, photos and project requirements.',
+    whatsapp: 'Message Us on WhatsApp',
+    contactForm: 'Contact Form',
+    directions: 'Get Directions',
+  },
+  ar: {
+    navigation: 'روابط تذييل الموقع',
+    corporate: 'الشركة',
+    products: 'فئات المنتجات',
+    about: 'من نحن',
+    services: 'خدماتنا',
+    projects: 'مشاريعنا',
+    references: 'عملاؤنا',
+    blog: 'المدونة',
+    catalog: 'جميع المنتجات',
+    decking: 'أرضيات خارجية مركّبة',
+    paint: 'دهانات الجدران والتشطيبات الزخرفية',
+    description: 'تصميم داخلي وأثاث حسب الطلب وتجديد متكامل. تصميم وتصنيع وتركيب للمنازل والمنشآت التجارية والحدائق والتراسات.',
+    quote: 'اطلب عرض سعر لمشروعك',
+    quoteDetail: 'شارك معنا المقاسات والصور ومتطلبات المشروع.',
+    whatsapp: 'راسلنا عبر واتساب',
+    contactForm: 'نموذج التواصل',
+    directions: 'احصل على الاتجاهات',
+  },
+};
+
+const footerAnchors: Record<string, string> = {
+  '#about': '/tarihce/',
+  '#projects': '/projeler/',
+  '#services': '/hizmetler/',
+  '#products': '/urunler/',
+};
+
+function footerHref(raw: string, prefix: string) {
+  if (!raw || raw === '#') return '';
+  if (/^[a-z][a-z\d+.-]*:/i.test(raw) && !/^(https?:|tel:|mailto:)/i.test(raw)) return '';
+  if (/^(tel:|mailto:)/i.test(raw)) return raw;
+  try {
+    const url = new URL(raw, 'https://bybossmimarlik.com');
+    if (!['https:', 'http:'].includes(url.protocol)) return '';
+    if (!['bybossmimarlik.com', 'www.bybossmimarlik.com'].includes(url.hostname)) return url.href;
+    const path = url.pathname.replace(/^\/(tr|en|ar)(?=\/|$)/, '') || '/';
+    if (path === '/' && footerAnchors[url.hash]) return prefix + footerAnchors[url.hash];
+    return prefix + path.replace(/\/?$/, '/') + url.search + url.hash;
+  } catch {
+    return '';
+  }
+}
+
+export default function Footer({ navData: initialNavData, data: initialData, lang = 'tr' }: { navData?: FooterMenu[], data?: any, lang?: string }) {
   const [data] = useState<any>(initialData || defaultInfo);
-  const [navData] = useState<any[] | undefined>(initialNavData);
 
   const general = { ...defaultInfo.general, ...(data?.general || {}) };
   const contact = { ...defaultInfo.contact, ...(data?.contact || {}) };
@@ -90,38 +182,74 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
     { href: social?.youtube, label: 'YouTube' },
   ].filter(i => i.href);
 
+  const copy = lang === 'en' ? footerCopy.en : lang === 'ar' ? footerCopy.ar : footerCopy.tr;
   const lp = lang === 'tr' ? '' : `/${lang}`;
-  const menuCols = (navData && Array.isArray(navData) && navData.length > 0) ? navData : [
-    {
-      title: lang === 'en' ? 'Quick Menu' : (lang === 'ar' ? 'القائمة السريعة' : 'Hızlı Menü'),
-      links: [
-        { label: lang === 'en' ? 'About Us' : (lang === 'ar' ? 'معلومات عنا' : 'Hakkımızda'), url: `${lp}/tarihce` },
-        { label: lang === 'en' ? 'Projects' : (lang === 'ar' ? 'مشاريعنا' : 'Projelerimiz'), url: `${lp}/projeler` },
-        { label: lang === 'en' ? 'Services' : (lang === 'ar' ? 'خدماتنا' : 'Hizmetlerimiz'), url: `${lp}/hizmetler` },
-        { label: 'Blog', url: `${lp}/blog` },
-      ]
-    },
-    {
-      title: lang === 'en' ? 'Our Solutions' : (lang === 'ar' ? 'حلولنا' : 'Çözümlerimiz'),
-      links: [
-        { label: lang === 'en' ? 'Metal Deck Clips' : (lang === 'ar' ? 'مشابك سطح معدنية' : 'Metal Deck Klips'), url: `${lp}/urunler` },
-        { label: lang === 'en' ? 'Plastic Deck Clips' : (lang === 'ar' ? 'مشابك سطح بلاستيكية' : 'Plastik Deck Klips'), url: `${lp}/urunler` },
-        { label: lang === 'en' ? 'Installation Guide' : (lang === 'ar' ? 'دليل التطبيق' : 'Uygulama Rehberi'), url: `${lp}/hizmetler` },
-      ]
-    }
+  const catalogPath = `${lp}/urunler/`;
+  const contactPath = `${lp}/#contact`;
+  const whatsappHref = `https://wa.me/${(contact.whatsapp || defaultInfo.contact.whatsapp).replace(/\D/g, '')}`;
+  const phoneHref = `tel:${contact.phone.replace(/[^+0-9]/g, '')}`;
+  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`;
+  const corporate: FooterLink[] = [
+    { label: copy.about, href: `${lp}/tarihce/` },
+    { label: copy.services, href: `${lp}/hizmetler/` },
+    { label: copy.projects, href: `${lp}/projeler/` },
+    { label: copy.references, href: `${lp}/referanslar/` },
+    { label: copy.blog, href: `${lp}/blog/` },
   ];
+  const products: FooterLink[] = [
+    ...getCatalogGroups(lang).map(({ label, slug }) => ({ label, href: `${catalogPath}?kategori=${slug}` })),
+    { label: copy.decking, href: `${catalogPath}?kategori=kompozit-zemin-kaplamalari` },
+    { label: copy.paint, href: `${catalogPath}?kategori=duvar-boyasi-dekoratif-kaplamalar` },
+    { label: copy.catalog, href: catalogPath },
+  ];
+  const knownLinks = new Set([...corporate, ...products].map(({ href }) => href));
+  knownLinks.add(contactPath);
+  const customMenus = (Array.isArray(initialNavData) ? initialNavData : []).flatMap((menu) => {
+    const title = (menu.title || menu.label || '').trim();
+    if (!title) return [];
+    const links = (menu.links || menu.subitems || []).flatMap((link) => {
+      const label = (link.label || link.name || '').trim();
+      const href = footerHref(link.url || link.href || '', lp);
+      if (!label || !href || knownLinks.has(href)) return [];
+      knownLinks.add(href);
+      return [{ label, href }];
+    });
+    return links.length ? [{ title, links }] : [];
+  });
+  const menuCols = [
+    { title: copy.corporate, links: corporate },
+    { title: copy.products, links: products },
+    ...customMenus,
+  ];
+  const footerLinkClass = 'rounded-sm text-noir-700 hover:text-gold-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-600 transition-colors';
+  const actionClass = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-600';
 
   return (
-    <footer className="relative z-40 bg-transparent pt-12 pb-24 md:pb-10 overflow-hidden font-sans">
+    <footer className="relative z-40 bg-transparent pt-12 pb-24 md:pb-10 overflow-hidden font-sans" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       {/* Decorative Background Elements */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/5 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-gold-500/5 rounded-full blur-[120px] translate-y-1/2 pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 mb-10">
+        <div className="mb-10 flex flex-col gap-5 rounded-2xl border border-gold-500/30 bg-gold-500/5 px-5 py-5 sm:px-7 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 className="font-serif text-xl font-bold text-noir-950 sm:text-2xl">{copy.quote}</h2>
+            <p className="mt-1 text-sm text-noir-700">{copy.quoteDetail}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer"
+               className={`${actionClass} border border-gold-700/60 bg-noir-950 text-white hover:bg-noir-800`}>
+              <MessageCircle size={17} aria-hidden="true" />{copy.whatsapp}
+            </a>
+            <a href={contactPath} className={`${actionClass} border border-gold-600/40 bg-white/60 text-noir-950 hover:bg-gold-500/10`}>
+              {copy.contactForm}<ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        <div className="mb-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12">
           
           {/* Brand Info */}
-          <div className="lg:col-span-4 space-y-8 min-h-[160px]">
+          <div className="min-w-0 space-y-4 lg:col-span-3">
             <a href={lang === 'tr' ? '/' : `/${lang}/`} className="inline-block group">
                 {general?.logo && !logoFailed ? (
                   <img 
@@ -129,7 +257,7 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
                     alt={general?.siteName || 'Logo'} 
                     width={320} 
                     height={120} 
-                    className={`site-brand-logo w-auto h-24 md:h-32 object-contain filter drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-opacity duration-300 ${logoFailed ? 'opacity-0' : 'opacity-100'}`}
+                    className={`site-brand-logo w-auto max-w-full h-24 md:h-32 object-contain filter drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-opacity duration-300 ${logoFailed ? 'opacity-0' : 'opacity-100'}`}
                     onError={() => setLogoFailed(true)}
                   />
                 ) : (<div className="font-serif text-3xl font-bold uppercase tracking-tight">
@@ -140,14 +268,14 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
             </a>
             
             <p className="text-noir-700 text-base leading-relaxed max-w-sm">
-              {general?.description || (lang === 'en' ? 'With our industry expertise and innovative approach, we provide the most durable mounting solutions that add value to your outdoor spaces.' : (lang === 'ar' ? 'بخبرتنا في الصناعة ونهجنا المبتكر ، نقدم حلول التثبيت الأكثر متانة التي تضيف قيمة إلى مساحاتك الخارجية.' : 'Sektördeki tecrübemiz ve yenilikçi yaklaşımımızla, dış mekanlarınıza değer katan en dayanıklı montaj çözümlerini sunuyoruz.'))}
+              {copy.description}
             </p>
 
             <div className="flex items-center gap-4">
               {socialLinks.map((s) => {
                 const color = brandColors[s.label.toLowerCase()] || '#666';
                 return (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" 
+                  <a key={s.label} href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer"
                      className="w-12 h-12 rounded-full bg-white/5 border border-noir-950/10 flex items-center justify-center transition-all duration-300 hover:scale-110"
                      style={{ color }}
                      onMouseEnter={(e) => {
@@ -165,70 +293,41 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
             </div>
           </div>
 
-          {/* Menus */}
-          {menuCols.map((col: any, idx: number) => {
-            const colTitle = col.title || col.label || '';
-            const colLinks = col.links || col.subitems || [];
-            return (
-            <div key={idx} className="lg:col-span-2">
-              <h4 className="text-noir-950 font-bold uppercase tracking-widest text-xs mb-8 flex items-center gap-2">
-                <span className="w-6 h-px bg-gold-500/50"></span>
-                {colTitle}
-              </h4>
-              <ul className="space-y-4">
-                {colLinks.map((link: any, lIdx: number) => {
-                  const rawLabel = (link.label || link.name || '').trim();
-                  
-                  const langPrefix = lang === 'tr' ? '' : `/${lang}`;
-                  let finalLink = link.url || link.href || '#';
-                  if (finalLink.includes('bybossmimarlik.com/blog')) {
-                    finalLink = `${langPrefix}/blog`;
-                  } else if (finalLink.startsWith('http://') || finalLink.startsWith('https://')) {
-                    // Keep absolute URLs as is
-                  } else {
-                    // Strip any existing /tr/ /en/ /ar/ prefix first
-                    let cleanUrl = finalLink.replace(/^\/(tr|en|ar)(\/|#|$)/, '$2');
-                    if (!cleanUrl || cleanUrl === '/') cleanUrl = '/';
-                    if (cleanUrl !== '/' && !cleanUrl.startsWith('/') && !cleanUrl.startsWith('#')) cleanUrl = '/' + cleanUrl;
-                    // Map hash anchors to actual pages
-                    if (cleanUrl === '#projects' || cleanUrl === '/#projects') cleanUrl = '/projeler';
-                    else if (cleanUrl === '#services' || cleanUrl === '/#services') cleanUrl = '/hizmetler';
-                    else if (cleanUrl === '#about' || cleanUrl === '/#about') cleanUrl = '/tarihce';
-                    else if (cleanUrl === '#products' || cleanUrl === '/#products') cleanUrl = '/urunler';
-                    if (cleanUrl === '/') finalLink = langPrefix || '/';
-                    else if (cleanUrl.startsWith('#')) finalLink = `${langPrefix}/${cleanUrl}`;
-                    else if (cleanUrl.startsWith('/')) finalLink = `${langPrefix}${cleanUrl}`;
-                    else finalLink = `${langPrefix}/${cleanUrl}`;
-                  }
-                  
-                  return (
-                    <li key={lIdx}>
-                      <a href={finalLink} className="text-noir-600 hover:text-gold-700 text-sm transition-colors flex items-center group">
-                        <ArrowRight size={12} className="opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all mr-2 metal-gold-ink" />
-                        {rawLabel}
+          <nav aria-label={copy.navigation} className="min-w-0 grid gap-7 sm:col-span-2 sm:grid-cols-2 lg:col-span-6">
+            {menuCols.map((column) => (
+              <div key={column.links[0].href}>
+                <h2 className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-noir-950">
+                  <span className="h-px w-6 shrink-0 bg-gold-500/60" aria-hidden="true" />
+                  {column.title}
+                </h2>
+                <ul className="space-y-1">
+                  {column.links.map(({ href, label }) => (
+                    <li key={href}>
+                      <a href={href} className={`${footerLinkClass} group inline-flex min-h-8 items-center gap-2 text-sm`}>
+                        <ArrowRight size={12} aria-hidden="true" className="shrink-0 metal-gold-ink transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+                        {label}
                       </a>
                     </li>
-                  );
-                })}
-              </ul>
-            </div>
-            );
-          })}
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
 
           {/* Contact Details */}
-          <div className="lg:col-span-4">
-            <h4 className="text-noir-950 font-bold uppercase tracking-widest text-xs mb-8 flex items-center gap-2">
+          <div className="min-w-0 sm:row-start-1 sm:col-start-2 lg:col-span-3 lg:col-start-10">
+            <h2 className="text-noir-950 font-bold uppercase tracking-wider text-xs mb-4 flex items-center gap-2">
               <span className="w-6 h-px bg-gold-500/50"></span>
               {lang === 'en' ? 'Get In Touch' : (lang === 'ar' ? 'اتصل بنا' : 'İletişime Geçin')}
-            </h4>
-            <div className="space-y-6">
+            </h2>
+            <div className="space-y-4">
               <div className="flex items-start gap-4 group">
                 <div className="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center metal-gold-ink shrink-0 group-hover:bg-gold-500 group-hover:text-noir-950 transition-all">
                   <Phone size={18} />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="block text-[10px] uppercase text-noir-600 font-bold tracking-tighter mb-1">{lang === 'en' ? 'Phone' : (lang === 'ar' ? 'هاتف' : 'Telefon')}</span>
-                  <a href={`tel:${contact.phone}`} className="text-noir-950 hover:text-gold-700 transition-colors font-medium" dir="ltr">
+                  <a href={phoneHref} className={`${footerLinkClass} break-words font-medium`} dir="ltr">
                     {contact.phone}
                   </a>
                 </div>
@@ -238,9 +337,9 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
                 <div className="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center metal-gold-ink shrink-0 group-hover:bg-gold-500 group-hover:text-noir-950 transition-all">
                   <Mail size={18} />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="block text-[10px] uppercase text-noir-600 font-bold tracking-tighter mb-1">{lang === 'en' ? 'Email' : (lang === 'ar' ? 'بريد' : 'E-Posta')}</span>
-                  <a href={`mailto:${contact.email}`} className="text-noir-950 hover:text-gold-700 transition-colors font-medium" dir="ltr">
+                  <a href={`mailto:${contact.email}`} className={`${footerLinkClass} break-words font-medium`} dir="ltr">
                     {contact.email}
                   </a>
                 </div>
@@ -250,11 +349,14 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
                 <div className="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center metal-gold-ink shrink-0 group-hover:bg-gold-500 group-hover:text-noir-950 transition-all">
                   <MapPin size={18} />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="block text-[10px] uppercase text-noir-600 font-bold tracking-tighter mb-1">{lang === 'en' ? 'Address' : (lang === 'ar' ? 'عنوان' : 'Adres')}</span>
                   <span className="text-noir-700 text-sm leading-snug block">
                     {contact.address}
                   </span>
+                  <a href={mapsHref} target="_blank" rel="noopener noreferrer" className={`${footerLinkClass} mt-1 inline-flex min-h-8 items-center gap-1 text-sm font-semibold`}>
+                    {copy.directions}<ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </div>
@@ -262,7 +364,7 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
         </div>
 
         {/* Divider */}
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-white/5 to-transparent mb-10" />
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-gold-500/25 to-transparent mb-10" />
 
         {/* Bottom Bar */}
         <div className="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8">
@@ -283,7 +385,7 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
       {/* ─── WhatsApp Floating Button (Responsive Premium) ─── */}
       <div className="fixed bottom-4 left-4 z-[60] sm:bottom-8 sm:left-8">
         <a
-          href={`https://wa.me/${(contact?.whatsapp || '905325674537').replace(/\D/g, '')}`}
+          href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-0 sm:gap-4 p-1.5 sm:py-2.5 sm:pl-2.5 sm:pr-6 bg-noir-100/10 backdrop-blur-3xl border border-noir-950/10 rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:border-green-500/40 hover:shadow-[0_20px_50px_rgba(34,197,94,0.2)] transition-all duration-500 group"

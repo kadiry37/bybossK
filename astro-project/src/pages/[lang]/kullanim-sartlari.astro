@@ -74,6 +74,6 @@ const siteName = settingsData?.general?.siteName || 'By Boss Mimarlık Mobilya';
       </div>
     </div>
 
-    <Footer client:visible data={settingsData} navData={navData?.footer} />
+    <Footer client:visible data={settingsData} navData={navData?.footer} lang={lang} />
   </main>
 </Layout>
