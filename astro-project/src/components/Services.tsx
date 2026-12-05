@@ -165,9 +165,9 @@ export default function Services({ data, lang = 'tr', isHomePage = false }: { da
           </div>
         )}
 
-        <div id="project-contact" className="scroll-mt-36 mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-gold-400 bg-gold-400 p-7 md:p-10 lg:flex-row lg:items-center lg:p-12" style={{ backgroundImage: "var(--metal-gold-surface)" }}>
+        <div id="project-contact" className="scroll-mt-36 mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-gold-400 bg-gold-400 p-4 md:p-6 lg:flex-row lg:items-center" style={{ backgroundImage: "var(--metal-gold-surface)" }}>
           <div>
-            <h3 className="font-serif text-2xl lg:text-3xl font-bold text-[#08152c] mb-2">{lang === "en" ? "Let's Work Together" : (lang === "ar" ? "لنعمل معا" : "Projenizi Birlikte Hayata Geçirelim")}</h3>
+            <h3 className="font-serif text-xl lg:text-2xl font-bold text-[#08152c] mb-2">{lang === "en" ? "Let's Work Together" : (lang === "ar" ? "لنعمل معا" : "Projenizi Birlikte Hayata Geçirelim")}</h3>
             <p className="text-[#08152c] text-base md:text-lg">{lang === "en" ? "Contact us now for free consultation." : (lang === "ar" ? "اتصل بنا الآن للحصول على استشارة مجانية." : "İster ticari mekânınızın (cafe, restoran, ofis, mağaza) sıfırdan dekorasyonu, ister bahçe ve havuz kenarı deck/pergola uygulamalarınız olsun; ölçü ve fotoğraflarınızı paylaşın, uzman ekibimiz aynı gün dönüş yapsın.")}</p>
           </div>
           {lang === 'tr' ? <div className="flex shrink-0 flex-col gap-2">

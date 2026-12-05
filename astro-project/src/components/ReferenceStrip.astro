@@ -37,7 +37,8 @@ const references: { name: string; logo?: string; project?: string; website?: str
           {references.map(({ name, logo, project, website, detail }) => (
             <li>
               <a class:list={[{ "with-detail": detail }]} href={website ?? `${prefix}/proje/${project}/`} tabindex={duplicate ? -1 : undefined}>
-                {logo ? <img src={`/reference-logos/${logo}`} alt={name} title={name} width="124" height="62" decoding="async" /> : <span class="reference-name">{name}</span>}
+                {logo ? <img src={`/reference-logos/${logo}`} alt="" width="124" height="62" decoding="async" /> : null}
+                <span class="reference-name">{name}</span>
               {detail && <span class="reference-detail">{detail}</span>}
               </a>
             </li>
@@ -54,10 +55,10 @@ const references: { name: string; logo?: string; project?: string; website?: str
   .viewport { overflow: hidden; margin: .8rem auto 0; max-width: 55rem; }
   .track { display: flex; width: max-content; animation: logo-scroll 115s linear infinite; }
   ul { display: flex; gap: 1rem; padding-inline: .5rem; margin: 0; list-style: none; }
-  a { display: grid; place-items: center; width: clamp(9rem, 22vw, 13.5rem); height: 5.25rem; background: white; border: 1px solid #e8dfcb; border-radius: .65rem; }
+  a { display: grid; place-items: center; width: clamp(9rem, 22vw, 13.5rem); min-height: 6.75rem; align-content: center; gap: .2rem; padding: .35rem; background: white; border: 1px solid #e8dfcb; border-radius: .65rem; }
   a:focus-visible { outline: 2px solid #865812; outline-offset: -3px; }
-  .reference-name { padding-inline: .55rem; font-size: .89rem; font-weight: 650; line-height: 1.25; }
-  img { object-fit: contain; }
+  .reference-name { padding-inline: .55rem; font-size: .78rem; font-weight: 650; line-height: 1.25; }
+  img { width: 8rem; height: 3.6rem; object-fit: contain; }
   .with-detail { align-content: center; gap: .15rem; }
   .with-detail img { height: 3.55rem; }
   .reference-detail { font-size: .75rem; font-weight: 700; }

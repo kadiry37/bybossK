@@ -76,7 +76,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
   const stats = lang === 'tr' ? [
     { value: '35+ Yıl', label: "1990'dan Bugüne Sektör Tecrübesi" },
     { value: '1.500+', label: 'Tamamlanan Mimari & Mobilya Projesi' },
-    { value: '50+ Ülke', label: 'Global İhracat ve Tedarik Ağı' },
+    { value: '50+ Şehir', label: 'Türkiye Genelinde Uygulama ve Tedarik' },
     { value: "2010'dan Beri", label: 'Yerli & Patentli Deck Klips Üretimi' },
   ] : heroData.stats;
   const [brandFirst, brandSecond] = splitBrandName(heroData.title);
@@ -125,9 +125,9 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
             </div>
 
             <h1
-              className={`font-fh ${lang !== 'tr' ? 'text-3xl md:text-4xl xl:text-5xl' : 'text-3xl md:text-5xl xl:text-6xl'} font-bold leading-[1.02] mb-4 select-none tracking-tight uppercase`}
+              className={`font-fh ${lang !== 'tr' ? 'text-3xl md:text-4xl xl:text-5xl' : 'text-2xl md:text-3xl xl:text-4xl'} font-bold leading-[1.02] mb-4 select-none tracking-tight uppercase`}
             >
-              <>{lang === 'tr' ? 'Hayal Gücü ve Tasarımın Gerçeğe Dönüştüğü Yer' : <><span className="hero-brand-gold block">{brandFirst}</span><span className="hero-brand-silver block">{brandSecond}</span></>}</>
+              <>{lang === 'tr' ? <><span className="hero-brand-gold">Hayal Gücü ve Tasarımın</span>{' '}<span className="hero-brand-silver">Gerçeğe Dönüştüğü Yer</span></> : <><span className="hero-brand-gold block">{brandFirst}</span><span className="hero-brand-silver block">{brandSecond}</span></>}</>
             </h1>
 
             <p className="text-noir-700 text-base md:text-lg font-fh font-normal mb-5 max-w-lg">
@@ -225,7 +225,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                     </div>
                     <div className="hero-cube-caption">
                       <div className="hero-cube-title font-bold font-fh uppercase tracking-wider">{lang === 'en' ? 'Global Reach' : (lang === 'ar' ? 'تغطية عالمية' : 'Global Erişim')}</div>
-                      <div className="hero-cube-subtitle mt-1 uppercase tracking-wider">{lang === 'en' ? 'Export to 50+ Countries' : (lang === 'ar' ? 'تصدير لأكثر من 50 دولة' : '50+ Ülkeye İhracat')}</div>
+                      <div className="hero-cube-subtitle mt-1 uppercase tracking-wider">{lang === 'en' ? 'Projects Across 50+ Cities' : (lang === 'ar' ? 'مشاريع في أكثر من 50 مدينة' : '50+ Şehirde Uygulama')}</div>
                     </div>
                   </div>
                   <div className="cube-face cube-bottom absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">

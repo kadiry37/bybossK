@@ -913,3 +913,14 @@
     color: CanvasText;
   }
 }
+
+/* Compact homepage sections. */
+.home-main #about, .home-main #contact, .home-main #projects { padding-block: clamp(1.25rem, 3vw, 2rem); }
+.home-main #about > .container > .grid { gap: clamp(1.25rem, 3vw, 2.5rem); }
+.home-main #about h2, .home-main #contact h2, .home-main #projects h2 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); margin-bottom: .7rem; }
+.home-main #about .mb-10, .home-main #about .mb-12, .home-main #contact .mb-8 { margin-bottom: 1rem; }
+.home-main #about img { max-height: 12rem; }
+.home-main #contact .gap-8 { gap: 1rem; }
+.home-main #contact .p-8 { padding: 1rem; }
+.home-main #contact input:not([type=checkbox]), .home-main #contact textarea { padding-block: .65rem; }
+.home-main #projects .aspect-\[16\/10\] { aspect-ratio: 16 / 9; }
