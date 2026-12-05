@@ -6,7 +6,7 @@ try {
     $db = Database::getInstance()->getConnection();
     
     // Sadece hero ve stats gruplarını çek
-    $stmt = $db->query("SELECT setting_key, setting_value FROM settings WHERE setting_group IN ('hero', 'stats')");
+    $stmt = $db->query("SELECT setting_key, setting_value FROM settings WHERE setting_group IN ('hero', 'stats', 'homepage')");
     $settings = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
     
     $lang = isset($_GET['lang']) ? sanitize_input($_GET['lang']) : 'tr';
@@ -44,6 +44,12 @@ try {
     }
     
     
+    if ($lang === 'tr') {
+        $defaults = json_decode(file_get_contents(__DIR__ . '/homepage-text.json'), true, 512, JSON_THROW_ON_ERROR);
+        foreach ($defaults as $key => $value) {
+            $response['homepage'][$key] = $settings['homepage_' . $key] ?? $value;
+        }
+    }
     json_response($response);
 } catch (Exception $e) {
     json_error($e->getMessage(), 500);

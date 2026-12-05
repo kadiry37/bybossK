@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Mahsun Usta – Yeşilköy Tarihi Tren Garı",
+    "image": "/reference-logos/mahsun-usta.png",
+    "url": "https://mahsunusta.com/",
+    "description": ""
+  },
+  {
+    "name": "Anadolu Sigorta",
+    "image": "/reference-logos/anadolu-sigorta.jpg",
+    "url": "https://www.anadolusigorta.com.tr/",
+    "description": ""
+  },
+  {
+    "name": "Tavuk Dünyası",
+    "image": "/reference-logos/tavuk-dunyasi.svg",
+    "url": "https://www.tavukdunyasi.com/",
+    "description": ""
+  },
+  {
+    "name": "Tike Restoranları",
+    "image": "/reference-logos/tike.webp",
+    "url": "/proje/tike-restoranlari-asma-bar-dolabi-ve-led-ayna/",
+    "description": ""
+  },
+  {
+    "name": "The Muhtar",
+    "image": "/reference-logos/muhtar.webp",
+    "url": "/proje/the-muhtar-atasehir-ahsap-kapi-deck-rampa-2024/",
+    "description": ""
+  },
+  {
+    "name": "King Çiftliği",
+    "image": "/reference-logos/king.webp",
+    "url": "/proje/sile-king-ciftligi-at-binicilik-tesisi/",
+    "description": ""
+  },
+  {
+    "name": "Boon Cafe & Restaurant",
+    "image": "/reference-logos/boon.png",
+    "url": "/proje/boon-cafe-restaurant-cengelkoy-2014/",
+    "description": ""
+  },
+  {
+    "name": "Starbucks",
+    "image": "/reference-logos/starbucks.png",
+    "url": "/proje/starbucks-kapali-teras/",
+    "description": ""
+  },
+  {
+    "name": "Meşhur Sarıyer Börekçisi",
+    "image": "/reference-logos/sariyer-sari.webp",
+    "url": "/proje/meshur-sariyer-borekcisi-kartal-2025/",
+    "description": "16 şubede uygulama"
+  },
+  {
+    "name": "Bahçeşehir Koleji",
+    "image": "/reference-logos/bahcesehir.png",
+    "url": "/proje/bahcesehir-koleji-bahcesehir-beylikduzu-2026/",
+    "description": ""
+  },
+  {
+    "name": "RE/MAX Box",
+    "image": "/reference-logos/remax.svg",
+    "url": "/proje/remax-box-kalamis-2015/",
+    "description": ""
+  },
+  {
+    "name": "Fiyonk Bakery & Cafe",
+    "image": "/reference-logos/fiyonk.webp",
+    "url": "/proje/fiyonk-bakery-cafe-saksili-cit-ahsap-deck/",
+    "description": ""
+  },
+  {
+    "name": "Özel Akademi Koleji Anaokulu (Wonderkid Academy College)",
+    "image": "/reference-logos/wonderkid.jpg",
+    "url": "/proje/atasehir-ozel-anaokulu-kolej-projesi-2024/",
+    "description": ""
+  },
+  {
+    "name": "Arnavutköy Korkmaz Yiğit Anadolu Lisesi",
+    "image": "/reference-logos/korkmaz-yigit.jpg",
+    "url": "/proje/arnavutkoy-korkmaz-yigit-anadolu-lisesi-2026/",
+    "description": ""
+  },
+  {
+    "name": "01 Ocakbaşı Alper Gültekin",
+    "image": "/reference-logos/01-ocakbasi.jpg",
+    "url": "/proje/alper-gultekin-01-restaurant/",
+    "description": ""
+  },
+  {
+    "name": "Etik Et Kasap Izgara",
+    "image": "",
+    "url": "/proje/etik-et-kasap-izgara-atasehir/",
+    "description": ""
+  },
+  {
+    "name": "Lale Cafe",
+    "image": "/reference-logos/lale-cafe.jpg",
+    "url": "/proje/lale-cafe-taksim-kafe-dekorasyonu/",
+    "description": ""
+  },
+  {
+    "name": "Rumi Cafe",
+    "image": "/reference-logos/rumi-cafe.jpg",
+    "url": "/proje/rumi-cafe-kozyatagi-2017/",
+    "description": ""
+  },
+  {
+    "name": "Nay Cafe Coffee",
+    "image": "/reference-logos/nay-cafe.jpg",
+    "url": "/proje/nay-cafe-coffee-taksim-2017/",
+    "description": ""
+  },
+  {
+    "name": "Gül Marmarist Patso Burger Döner",
+    "image": "/reference-logos/gul-marmarist.png",
+    "url": "/proje/gul-marmarist-alemdag-cekmekoy-2026/",
+    "description": ""
+  },
+  {
+    "name": "Aslan Bilişim",
+    "image": "/reference-logos/aslan-bilisim.jpg",
+    "url": "/proje/aslan-bilisim-uskudar-2020/",
+    "description": ""
+  },
+  {
+    "name": "MRS London Bay Bayan Kuaför",
+    "image": "/reference-logos/mrs-london.jpg",
+    "url": "/proje/mrs-london-kuafor-sancaktepe-2-sube-2023/",
+    "description": ""
+  }
+]

@@ -189,14 +189,18 @@ export async function getTimeline(lang: string = 'tr'): Promise<any[]> {
   }
 }
 
-export async function getReferences(lang: string = 'tr'): Promise<any[]> {
+type ReferenceItem = { name: string; image: string; websiteUrl: string; description: string };
+export function getReferences(lang?: string): Promise<ReferenceItem[]>;
+export function getReferences(lang: string, preserveFailure: true): Promise<ReferenceItem[] | undefined>;
+export async function getReferences(lang = 'tr', preserveFailure = false): Promise<ReferenceItem[] | undefined> {
   try {
-    const response = await fetch(`${API_BASE_URL}/references.php?lang=${lang}`);
-    if (!response.ok) return [];
-    return await response.json();
+    const response = await fetch(`${API_BASE_URL}/references.php?lang=${lang}`, { cache: 'no-store' });
+    if (!response.ok) return preserveFailure ? undefined : [];
+    const items = await response.json();
+    return Array.isArray(items) ? items : preserveFailure ? undefined : [];
   } catch (error) {
     console.error('API Error (getReferences):', error);
-    return [];
+    return preserveFailure ? undefined : [];
   }
 }
 

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import homepageDefaults from '../../../php-backend/api/homepage-text.json';
 
 // Yardımcı fonksiyon: Resim yollarını tam URL'e çevirir
 const getFullUrl = (path: string) => {
@@ -73,11 +74,12 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
   })();
 
   const videoId = extractYoutubeId(heroData.videoUrl);
+  const homepage: typeof homepageDefaults = { ...homepageDefaults, ...data?.homepage };
   const stats = lang === 'tr' ? [
-    { value: '35+ Yıl', label: "1990'dan Bugüne Sektör Tecrübesi" },
-    { value: '1.500+', label: 'Tamamlanan Mimari & Mobilya Projesi' },
-    { value: '50+ Şehir', label: 'Türkiye Genelinde Uygulama ve Tedarik' },
-    { value: "2010'dan Beri", label: 'Yerli & Patentli Deck Klips Üretimi' },
+    { value: homepage.stat1Value, label: homepage.stat1Label },
+    { value: homepage.stat2Value, label: homepage.stat2Label },
+    { value: homepage.stat3Value, label: homepage.stat3Label },
+    { value: homepage.stat4Value, label: homepage.stat4Label },
   ] : heroData.stats;
   const [brandFirst, brandSecond] = splitBrandName(heroData.title);
   const [videoOpen, setVideoOpen] = useState(false);
@@ -120,18 +122,18 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
             <div className="flex items-center gap-3 mb-3">
               <span className="h-px w-8 bg-gold-500/40 hidden lg:block"></span>
               <span className="metal-gold-ink text-[12px] font-bold tracking-[0.2em] uppercase bg-gold-500/10 px-4 py-1.5 rounded-full border border-gold-500/20">
-                {lang === 'en' ? 'Premium Design Solutions' : (lang === 'ar' ? 'تصاميم ممتازة' : '1990’dan Bugüne Mimari Uygulama & Üretim')}
+                {lang === 'en' ? 'Premium Design Solutions' : (lang === 'ar' ? 'تصاميم ممتازة' : homepage.eyebrow)}
               </span>
             </div>
 
             <h1
               className={`font-fh ${lang !== 'tr' ? 'text-3xl md:text-4xl xl:text-5xl' : 'text-2xl md:text-3xl xl:text-4xl'} font-bold leading-[1.02] mb-4 select-none tracking-tight uppercase`}
             >
-              <>{lang === 'tr' ? <><span className="hero-brand-gold">Hayal Gücü ve Tasarımın</span>{' '}<span className="hero-brand-silver">Gerçeğe Dönüştüğü Yer</span></> : <><span className="hero-brand-gold block">{brandFirst}</span><span className="hero-brand-silver block">{brandSecond}</span></>}</>
+              <>{lang === 'tr' ? <><span className="hero-brand-gold">{homepage.titleGold}</span>{' '}<span className="hero-brand-silver">{homepage.titleSilver}</span></> : <><span className="hero-brand-gold block">{brandFirst}</span><span className="hero-brand-silver block">{brandSecond}</span></>}</>
             </h1>
 
             <p className="text-noir-700 text-base md:text-lg font-fh font-normal mb-5 max-w-lg">
-              {lang === 'tr' ? 'Konut, villa ve ticari mekânlar için özel tasarım mobilya, ahşap deck sistemleri ve anahtar teslim mimari uygulamalar. Ücretsiz keşif ve projelendirme için bizimle iletişime geçin.' : heroData.subtitle}
+              {lang === 'tr' ? homepage.subtitle : heroData.subtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto relative z-30 lg:justify-start">
@@ -140,12 +142,12 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                 className="group relative overflow-hidden bg-gold-500 px-6 sm:px-8 py-3.5 rounded-xl flex items-center justify-center gap-3 shadow-[0_20px_40px_-10px_rgba(195,150,60,0.3)] transition-all hover:-translate-y-1"
               >
                 <span className="text-noir-950 font-bold uppercase text-sm tracking-wider relative z-10">
-                   {lang === 'tr' ? 'Ticari & Kurumsal Teklif Al' : heroData.buttonText}
+                   {lang === 'tr' ? homepage.buttonText : heroData.buttonText}
                 </span>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-noir-950 transition-transform group-hover:translate-x-1 relative z-10"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
 
-              {lang === 'tr' ? <a href="/projeler/?kategori=bahce-teras-ve-kaplama" className="flex items-center justify-center rounded-xl border border-noir-950/20 px-6 py-3.5 font-bold text-noir-950 hover:bg-white">Villa &amp; Bahçe Projeleri</a> : videoId && (
+              {lang === 'tr' ? <a href="/projeler/?kategori=bahce-teras-ve-kaplama" className="flex items-center justify-center rounded-xl border border-noir-950/20 px-6 py-3.5 font-bold text-noir-950 hover:bg-white">{homepage.secondaryText}</a> : videoId && (
                 <button
                   type="button"
                   onClick={() => setVideoOpen(true)}

@@ -5,13 +5,9 @@ set_cors_headers();
 try {
     $db = Database::getInstance()->getConnection();
     
-    // Tablo var mı kontrol et, yoksa boş dön (ilk kurulumda hata vermemesi için)
-    try {
-        $stmt = $db->query("SELECT 1 FROM references_list LIMIT 1");
-    } catch (Exception $e) {
-        json_response([]);
-    }
-    
+    require_once __DIR__ . '/reference-storage.php';
+    initializeReferences($db);
+
     $lang = isset($_GET['lang']) ? sanitize_input($_GET['lang']) : 'tr';
     
     $stmt = $db->query("SELECT * FROM references_list WHERE status = 1 ORDER BY sort_order ASC, id DESC");

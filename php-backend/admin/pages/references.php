@@ -2,22 +2,8 @@
 $db = Database::getInstance()->getConnection();
 $languages = ['tr' => 'Türkçe', 'en' => 'English', 'ar' => 'العربية'];
 
-// Tablo yoksa oluştur
-$db->exec("CREATE TABLE IF NOT EXISTS `references_list` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name_tr` varchar(255) DEFAULT NULL,
-  `name_en` varchar(255) DEFAULT NULL,
-  `name_ar` varchar(255) DEFAULT NULL,
-  `description_tr` text DEFAULT NULL,
-  `description_en` text DEFAULT NULL,
-  `description_ar` text DEFAULT NULL,
-  `image` varchar(255) DEFAULT NULL,
-  `website_url` varchar(255) DEFAULT NULL,
-  `sort_order` int(11) DEFAULT 0,
-  `status` tinyint(1) DEFAULT 1,
-  `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
+require_once __DIR__ . '/../../api/reference-storage.php';
+initializeReferences($db);
 
 $action = $_GET['action'] ?? 'list';
 $id = $_GET['id'] ?? 0;

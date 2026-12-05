@@ -2,7 +2,15 @@
 $db = Database::getInstance()->getConnection();
 $languages = ['tr' => 'Türkçe', 'en' => 'English', 'ar' => 'العربية'];
 
+$homepageDefaults = json_decode(file_get_contents(__DIR__ . '/../../api/homepage-text.json'), true, 512, JSON_THROW_ON_ERROR);
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_hero'])) {
+    foreach ($homepageDefaults as $key => $default) {
+        $field = 'homepage_' . $key;
+        if (isset($_POST[$field]) && is_string($_POST[$field])) {
+            setSetting($field, trim($_POST[$field]), 'homepage');
+        }
+    }
     // Kaydedilecek alanlar (Dil bazlı olanlar)
     $translatableFields = [
         'hero_title', 'hero_subtitle', 'hero_button_text',
@@ -74,6 +82,27 @@ $s = getSettings();
 
     <div style="display:grid; grid-template-columns: 2fr 1fr; gap:1.5rem;">
         <div>
+            <div class="card mb-6" x-show="activeLang === 'tr'">
+                <div class="card-header">Yayındaki Türkçe Ana Sayfa</div>
+                <?php
+                $homepageLabels = [
+                    'eyebrow' => 'Üst etiket', 'titleGold' => 'Başlık (altın)', 'titleSilver' => 'Başlık (gümüş)',
+                    'subtitle' => 'Açıklama', 'buttonText' => 'Ana buton', 'secondaryText' => 'İkinci buton',
+                ];
+                for ($i = 1; $i <= 4; $i++) {
+                    $homepageLabels["stat{$i}Value"] = "İstatistik {$i} değeri";
+                    $homepageLabels["stat{$i}Label"] = "İstatistik {$i} açıklaması";
+                }
+                foreach ($homepageLabels as $key => $label):
+                    $field = 'homepage_' . $key;
+                ?>
+                    <div class="form-group">
+                        <label class="form-label" for="<?= $field ?>"><?= htmlspecialchars($label) ?></label>
+                        <textarea id="<?= $field ?>" name="<?= $field ?>" class="form-textarea" rows="<?= $key === 'subtitle' ? 3 : 1 ?>"><?= htmlspecialchars($s[$field] ?? $homepageDefaults[$key]) ?></textarea>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+
             <!-- Hero Content Card -->
             <div class="card mb-6">
                 <div class="card-header border-b border-gray-800 mb-4 pb-2">🎯 Hero İçeriği (<span x-text="activeLang.toUpperCase()"></span>)</div>
