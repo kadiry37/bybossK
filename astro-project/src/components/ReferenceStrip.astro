@@ -3,6 +3,8 @@ const { lang = 'tr' } = Astro.props;
 const prefix = lang === 'tr' ? '' : `/${lang}`;
 const labels = lang === 'ar' ? ['مراجع من مشاريعنا', 'إيقاف حركة الشعارات'] : lang === 'en' ? ['Selected Project References', 'Pause logo animation'] : ['Projelerimizden Referanslar', 'Logo akışını duraklat'];
 const references: { name: string; logo?: string; project?: string; website?: string }[] = [
+  { name: 'Mahsun Usta – Yeşilköy Tarihi Tren Garı', logo: 'mahsun-usta.png', website: 'https://mahsunusta.com/' },
+  { name: 'Anadolu Sigorta', logo: 'anadolu-sigorta.jpg', website: 'https://www.anadolusigorta.com.tr/' },
   { name: 'Tavuk Dünyası', logo: 'tavuk-dunyasi.svg', website: 'https://www.tavukdunyasi.com/' },
   { name: 'Tike Restoranları', logo: 'tike.webp', project: 'tike-restoranlari-asma-bar-dolabi-ve-led-ayna' },
   { name: 'The Muhtar', logo: 'muhtar.webp', project: 'the-muhtar-atasehir-ahsap-kapi-deck-rampa-2024' },
@@ -35,7 +37,7 @@ const references: { name: string; logo?: string; project?: string; website?: str
           {references.map(({ name, logo, project, website }) => (
             <li>
               <a href={website ?? `${prefix}/proje/${project}/`} tabindex={duplicate ? -1 : undefined}>
-                {logo ? <img src={`/reference-logos/${logo}`} alt={name} width="124" height="62" decoding="async" /> : <span class="reference-name">{name}</span>}
+                {logo ? <img src={`/reference-logos/${logo}`} alt={name} title={name} width="124" height="62" decoding="async" /> : <span class="reference-name">{name}</span>}
               </a>
             </li>
           ))}
