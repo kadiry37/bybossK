@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar';
+import ReferenceStrip from "../../components/ReferenceStrip.astro";
 import Hero from '../../components/Hero';
 import Products from '../../components/Products';
 import Projects from '../../components/Projects';
@@ -80,6 +81,7 @@ const videoSchema = videoId && heroData?.videoUrl ? {
   <main class="home-main min-h-screen overflow-x-hidden">
     <Navbar client:load data={settingsData} navData={navData?.header} servicesData={servicesData} productsData={productsData} projectsData={projectsData} lang={lang} />
     <Hero client:visible data={heroData} settingsData={settingsData} lang={lang} />
+    <ReferenceStrip lang={lang} />
     <Products client:visible data={productsData} lang={lang} isHomePage={true} settingsData={settingsData} />
     <Projects client:visible data={projectsData} lang={lang} isHomePage={true} />
     <Services client:visible data={servicesData} lang={lang} isHomePage={true} />

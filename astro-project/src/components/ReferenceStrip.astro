@@ -1,0 +1,52 @@
+---
+const { lang = 'tr' } = Astro.props;
+const prefix = lang === 'tr' ? '' : `/${lang}`;
+const labels = lang === 'ar' ? ['مراجع من مشاريعنا', 'إيقاف حركة الشعارات'] : lang === 'en' ? ['Selected Project References', 'Pause logo animation'] : ['Projelerimizden Referanslar', 'Logo akışını duraklat'];
+const references = [
+  { name: 'Starbucks', logo: 'starbucks.png', project: 'starbucks-kapali-teras' },
+  { name: 'Meşhur Sarıyer Börekçisi', logo: 'sariyer.png', project: 'meshur-sariyer-borekcisi-kartal-2025' },
+  { name: 'Bahçeşehir Koleji', logo: 'bahcesehir.png', project: 'bahcesehir-koleji-bahcesehir-beylikduzu-2026' },
+  { name: 'RE/MAX Box', logo: 'remax.svg', project: 'remax-box-kalamis-2015' },
+];
+---
+<section class="reference-strip" aria-labelledby="reference-strip-title">
+  <h2 id="reference-strip-title">{labels[0]}</h2>
+  <label class="motion-control"><input type="checkbox" /> {labels[1]}</label>
+  <div class="viewport" dir="ltr">
+    <div class="track">
+      {[false, true].map((duplicate) => (
+        <ul aria-hidden={duplicate ? 'true' : undefined} class:list={[{ duplicate }]}>
+          {references.map(({ name, logo, project }) => (
+            <li>
+              <a href={`${prefix}/proje/${project}/`} tabindex={duplicate ? -1 : undefined}>
+                <img src={`/reference-logos/${logo}`} alt={name} width="124" height="62" decoding="async" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .reference-strip { text-align: center; padding: 1.6rem 0; background: #faf8f2; border-block: 1px solid #e0d5bc; color: #332717; }
+  h2 { margin: 0 1rem .5rem; font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 700; }
+  .motion-control { display: inline-flex; gap: .4rem; align-items: center; font-size: .8rem; }
+  .viewport { overflow: hidden; margin: .8rem auto 0; max-width: 55rem; }
+  .track { display: flex; width: max-content; animation: logo-scroll 25s linear infinite; }
+  ul { display: flex; gap: 1rem; padding-inline: .5rem; margin: 0; list-style: none; }
+  a { display: grid; place-items: center; width: clamp(9rem, 22vw, 13.5rem); height: 5.25rem; background: white; border: 1px solid #e8dfcb; border-radius: .65rem; }
+  a:focus-visible { outline: 2px solid #865812; outline-offset: -3px; }
+  img { object-fit: contain; }
+  .reference-strip:has(input:checked) .track, .viewport:hover .track { animation-play-state: paused; }
+  .reference-strip:has(input:checked) .viewport { overflow-x: auto; }
+  .reference-strip:has(input:checked) .track, .reference-strip:focus-within .track { animation: none; }
+  .reference-strip:has(input:checked) .duplicate, .reference-strip:focus-within .duplicate { display: none; }
+  .reference-strip:focus-within .viewport { overflow-x: auto; }
+  @keyframes logo-scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+    .duplicate, .motion-control { display: none; }
+    .viewport { overflow-x: auto; }
+  }
+</style>
