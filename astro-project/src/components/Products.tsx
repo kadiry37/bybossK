@@ -1,6 +1,6 @@
 'use client';
 
-import { getCatalogGroups } from './catalogGroups';
+import { getCatalogGroups, matchesCatalogGroup } from './catalogGroups';
 import { useState, useEffect } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -56,7 +56,7 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
 
   const query = searchTerm.trim().toLowerCase();
   const filteredProducts = products.filter((product) => {
-    const matchesCategory = activeCategory === 'all' || (selectedGroup?.categories.includes(product.category) ?? product.category === activeCategory);
+    const matchesCategory = activeCategory === 'all' || (selectedGroup ? matchesCatalogGroup(selectedGroup, product) : product.category === activeCategory);
     const matchesSearch = [product.name, product.seriesLabel].some(
       (value) => typeof value === 'string' && value.toLowerCase().includes(query)
     );

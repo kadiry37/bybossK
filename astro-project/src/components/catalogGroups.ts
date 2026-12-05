@@ -1,4 +1,14 @@
 const groups: [string, string, string, string, string[]][] = [
+  ["masalar", "Masalar", "Tables", "الطاولات", ["piknik-masalari", "picnic-tables"]],
+  ["sehpalar", "Sehpalar", "Coffee & Side Tables", "طاولات القهوة والجانبية", []],
+  ["koltuk-ve-oturma-gruplari", "Koltuklar ve Oturma Grupları", "Sofas & Seating", "الأرائك ومجموعات الجلوس", []],
+  ["kitaplik-ve-raflar", "Kitaplıklar ve Raflar", "Bookcases & Shelves", "المكتبات والرفوف", []],
+  ["konsol-ve-dresuarlar", "Konsollar ve Dresuarlar", "Sideboards & Consoles", "الخزائن والطاولات الجانبية", []],
+  ["tv-uniteleri", "TV Üniteleri", "TV Units", "وحدات التلفزيون", []],
+  ["metal-deck-klips", "Metal Deck Klipsleri", "Metal Deck Clips", "مشابك التثبيت المعدنية", []],
+  ["plastik-deck-klips", "Plastik Deck Klipsleri", "Plastic Deck Clips", "مشابك التثبيت البلاستيكية", []],
+  ["perde-ve-kapatma", "Perdeler ve Kapatma Sistemleri", "Blinds & Enclosure Systems", "الستائر وأنظمة الإغلاق", ["jaluzi-zebra-perdeler", "branda-kapatma-sistemleri", "kepenk-panjur-sistemleri"]],
+  ["dekoratif-kaplamalar", "Dekoratif Duvar Kaplamaları", "Decorative Wall Finishes", "تشطيبات الجدران الزخرفية", ["duvar-boyasi-dekoratif-kaplamalar"]],
   [
     "ic-mekan-mobilyalari",
     "İç Mekân Mobilyaları",
@@ -42,6 +52,20 @@ const groups: [string, string, string, string, string[]][] = [
     ]
   ]
 ];
+
+export function matchesCatalogGroup(
+  group: { slug: string; categories: string[] },
+  product: { category: string; name?: string; slug?: string },
+) {
+  if (group.categories.includes(product.category)) return true;
+  if (group.slug !== 'masalar') return false;
+
+  const label = (product.slug || product.name || '').toLocaleLowerCase('tr')
+    .normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i').replace(/-/g, ' ');
+  return product.category !== 'sehpalar'
+    && /\bmasa(?:si|lar|lari)?\b/.test(label)
+    && !/\bmasa(?:si)? (?:ayag[ıi]|ayaklari|tablasi|tablalari)\b/.test(label);
+}
 
 export function getCatalogGroups(lang: string) {
   return groups.map(([slug, tr, en, ar, categories]) => ({

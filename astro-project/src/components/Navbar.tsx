@@ -1,6 +1,6 @@
 'use client';
 
-import { getCatalogGroups, getProjectGroups } from './catalogGroups';
+import { getCatalogGroups, getProjectGroups, matchesCatalogGroup } from './catalogGroups';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronDown, ChevronRight, Phone, Mail, MapPin, Globe, ArrowUpRight } from 'lucide-react';
 import QuoteModal from './QuoteModal';
@@ -229,9 +229,10 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
     }
     
     if (isProducts) {
-      return getCatalogGroups(currentLang).map(({ slug, label, categories }) => {
+      return getCatalogGroups(currentLang).map((group) => {
+        const { slug, label } = group;
         const candidates = productsData.filter(
-          (product) => categories.includes(product.category) && product.mainImage
+          (product) => matchesCatalogGroup(group, product) && product.mainImage
         );
         const featured = candidates.reduce<any>((newest, product) => (
           !newest || Number(product.id) > Number(newest.id) ? product : newest
