@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { ArrowUpRight, Star } from 'lucide-react';
-import { getProjectGroups, getProjectSubgroups } from './catalogGroups';
+import { getProjectGroups, getProjectSubgroups, matchesProjectGroup } from './catalogGroups';
 
 export default function Projects({ data, lang = 'tr', isHomePage = false }: { data?: any[], lang?: string, isHomePage?: boolean }) {
   const projects: any[] = data || [];
@@ -18,15 +18,16 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
 
   const categories = [
     { id: 'all', label: lang === 'en' ? 'All' : lang === 'ar' ? 'الكل' : 'Tümü' },
-    ...getProjectGroups(lang).filter(({ id }) => id !== 'other' || projects.some((p) => (p.category || 'other') === id)),
+    ...getProjectGroups(lang).filter((group) => projects.some((project) => matchesProjectGroup(group, project))),
   ];
 
   const subgroups = getProjectSubgroups(lang);
   const activeSubgroup = subgroups.find(({ id }) => id === activeCategory);
   const parentCategory = activeSubgroup?.parent ?? activeCategory;
+  const selectedGroup = getProjectGroups(lang).find(({ id }) => id === parentCategory);
   const visibleSubgroups = isHomePage ? [] : subgroups.filter(({ parent, projectIds }) => (
     parent === parentCategory &&
-    projects.some((project) => project.category === parent && projectIds.includes(Number(project.id)))
+    projects.some((project) => projectIds.includes(Number(project.id)))
   ));
 
   useEffect(() => {
@@ -79,7 +80,7 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
     activeCategory === 'all'
       ? projects
       : projects.filter((project) => (
-          (project.category || 'other') === parentCategory &&
+          selectedGroup && matchesProjectGroup(selectedGroup, project) &&
           (!activeSubgroup || activeSubgroup.projectIds.includes(Number(project.id)))
         ));
 
