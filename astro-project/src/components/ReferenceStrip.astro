@@ -2,7 +2,7 @@
 const { lang = 'tr' } = Astro.props;
 const prefix = lang === 'tr' ? '' : `/${lang}`;
 const labels = lang === 'ar' ? ['مراجع من مشاريعنا', 'إيقاف حركة الشعارات'] : lang === 'en' ? ['Selected Project References', 'Pause logo animation'] : ['Projelerimizden Referanslar', 'Logo akışını duraklat'];
-const references: { name: string; logo?: string; project?: string; website?: string }[] = [
+const references: { name: string; logo?: string; project?: string; website?: string; detail?: string }[] = [
   { name: 'Mahsun Usta – Yeşilköy Tarihi Tren Garı', logo: 'mahsun-usta.png', website: 'https://mahsunusta.com/' },
   { name: 'Anadolu Sigorta', logo: 'anadolu-sigorta.jpg', website: 'https://www.anadolusigorta.com.tr/' },
   { name: 'Tavuk Dünyası', logo: 'tavuk-dunyasi.svg', website: 'https://www.tavukdunyasi.com/' },
@@ -11,7 +11,7 @@ const references: { name: string; logo?: string; project?: string; website?: str
   { name: 'King Çiftliği', logo: 'king.webp', project: 'sile-king-ciftligi-at-binicilik-tesisi' },
   { name: 'Boon Cafe & Restaurant', logo: 'boon.png', project: 'boon-cafe-restaurant-cengelkoy-2014' },
   { name: 'Starbucks', logo: 'starbucks.png', project: 'starbucks-kapali-teras' },
-  { name: 'Meşhur Sarıyer Börekçisi', logo: 'sariyer.png', project: 'meshur-sariyer-borekcisi-kartal-2025' },
+  { name: 'Meşhur Sarıyer Börekçisi', logo: 'sariyer-sari.webp', detail: lang === 'en' ? 'Work across 16 branches' : lang === 'ar' ? 'أعمال في 16 فرعًا' : '16 şubede uygulama', project: 'meshur-sariyer-borekcisi-kartal-2025' },
   { name: 'Bahçeşehir Koleji', logo: 'bahcesehir.png', project: 'bahcesehir-koleji-bahcesehir-beylikduzu-2026' },
   { name: 'RE/MAX Box', logo: 'remax.svg', project: 'remax-box-kalamis-2015' },
   { name: 'Fiyonk Bakery & Cafe', project: 'fiyonk-bakery-cafe-saksili-cit-ahsap-deck', logo: 'fiyonk.webp' },
@@ -34,10 +34,11 @@ const references: { name: string; logo?: string; project?: string; website?: str
     <div class="track">
       {[false, true].map((duplicate) => (
         <ul aria-hidden={duplicate ? 'true' : undefined} class:list={[{ duplicate }]}>
-          {references.map(({ name, logo, project, website }) => (
+          {references.map(({ name, logo, project, website, detail }) => (
             <li>
-              <a href={website ?? `${prefix}/proje/${project}/`} tabindex={duplicate ? -1 : undefined}>
+              <a class:list={[{ "with-detail": detail }]} href={website ?? `${prefix}/proje/${project}/`} tabindex={duplicate ? -1 : undefined}>
                 {logo ? <img src={`/reference-logos/${logo}`} alt={name} title={name} width="124" height="62" decoding="async" /> : <span class="reference-name">{name}</span>}
+              {detail && <span class="reference-detail">{detail}</span>}
               </a>
             </li>
           ))}
@@ -57,6 +58,9 @@ const references: { name: string; logo?: string; project?: string; website?: str
   a:focus-visible { outline: 2px solid #865812; outline-offset: -3px; }
   .reference-name { padding-inline: .55rem; font-size: .89rem; font-weight: 650; line-height: 1.25; }
   img { object-fit: contain; }
+  .with-detail { align-content: center; gap: .15rem; }
+  .with-detail img { height: 3.55rem; }
+  .reference-detail { font-size: .75rem; font-weight: 700; }
   .reference-strip:has(input:checked) .track, .viewport:hover .track { animation-play-state: paused; }
   .reference-strip:has(input:checked) .viewport { overflow-x: auto; }
   .reference-strip:has(input:checked) .track, .reference-strip:focus-within .track { animation: none; }
