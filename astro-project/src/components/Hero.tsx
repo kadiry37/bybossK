@@ -173,9 +173,9 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
           <div className="relative order-1 lg:order-2 flex items-center justify-center py-8 md:py-11">
             <div className="cube-wrapper relative z-20" style={{ perspective: '2500px' }}>
               <div className="hero-cube relative preserve-3d animate-rotate-cube">
-                  <div className="cube-face cube-front absolute inset-0 border border-noir-950/10 bg-white/80 backdrop-blur-md flex flex-col overflow-hidden backdrop-blur-sm">
+                  <div className="cube-face cube-front absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
                     <div className="flex-1 min-h-0 relative">
-                      <img src={img0} alt={heroData.title} loading="lazy" width="440" height="440" className="w-full h-full object-cover opacity-100" />
+                      <img src={img0} alt={heroData.title} loading="eager" decoding="async" width="440" height="440" className="w-full h-full object-cover opacity-100" />
                       <div className="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent opacity-60" />
                     </div>
                     <div className="hero-cube-caption">
@@ -183,9 +183,9 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                       <div className="hero-cube-subtitle mt-1 uppercase tracking-wider">{lang === 'en' ? 'Premium Design Solutions' : (lang === 'ar' ? 'تصاميم ممتازة' : 'Premium Tasarım Çözümleri')}</div>
                     </div>
                   </div>
-                  <div className="cube-face cube-right absolute inset-0 border border-noir-950/10 bg-white/80 backdrop-blur-md flex flex-col overflow-hidden backdrop-blur-sm">
+                  <div className="cube-face cube-right absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
                     <div className="flex-1 min-h-0 relative">
-                      <img src={img1} alt={heroData.title} loading="lazy" width="440" height="440" className="w-full h-full object-cover opacity-100" />
+                      <img src={img1} alt={heroData.title} loading="eager" decoding="async" width="440" height="440" className="w-full h-full object-cover opacity-100" />
                       <div className="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent opacity-60" />
                     </div>
                     <div className="hero-cube-caption">
@@ -193,7 +193,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                       <div className="hero-cube-subtitle mt-1 uppercase tracking-wider">{lang === 'en' ? 'TSE Certified' : (lang === 'ar' ? 'معتمد من TSE' : 'TSE Belgeli')}</div>
                     </div>
                   </div>
-                  <div className="cube-face cube-back absolute inset-0 border border-noir-950/10 bg-white/80 backdrop-blur-md flex flex-col overflow-hidden backdrop-blur-sm">
+                  <div className="cube-face cube-back absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
                     <div className="flex-1 relative text-center flex flex-col items-center justify-center p-5 sm:p-7">
                       <div className="text-gold-500 font-bold text-4xl md:text-5xl font-fh animate-pulse">
                         {heroData.stats[0]?.value || '500+'}
@@ -203,9 +203,9 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                       </div>
                     </div>
                   </div>
-                  <div className="cube-face cube-left absolute inset-0 border border-noir-950/10 bg-white/80 backdrop-blur-md flex flex-col overflow-hidden backdrop-blur-sm">
+                  <div className="cube-face cube-left absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
                     <div className="flex-1 min-h-0 relative">
-                      <img src={img3} alt={heroData.title} loading="lazy" width="440" height="440" className="w-full h-full object-cover opacity-100" />
+                      <img src={img3} alt={heroData.title} loading="eager" decoding="async" width="440" height="440" className="w-full h-full object-cover opacity-100" />
                       <div className="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent opacity-60" />
                     </div>
                     <div className="hero-cube-caption">
@@ -213,9 +213,9 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                       <div className="hero-cube-subtitle mt-1 uppercase tracking-wider">{lang === 'en' ? 'Professional Team' : (lang === 'ar' ? 'فريق محترف' : 'Profesyonel Ekip')}</div>
                     </div>
                   </div>
-                  <div className="cube-face cube-top absolute inset-0 border border-noir-950/10 bg-white/80 backdrop-blur-md flex flex-col overflow-hidden backdrop-blur-sm">
+                  <div className="cube-face cube-top absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
                     <div className="flex-1 min-h-0 relative">
-                      <img src={img4} alt={heroData.title} loading="lazy" width="440" height="440" className="w-full h-full object-cover opacity-100" />
+                      <img src={img4} alt={heroData.title} loading="eager" decoding="async" width="440" height="440" className="w-full h-full object-cover opacity-100" />
                       <div className="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent opacity-60" />
                     </div>
                     <div className="hero-cube-caption">
@@ -223,7 +223,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                       <div className="hero-cube-subtitle mt-1 uppercase tracking-wider">{lang === 'en' ? 'Export to 50+ Countries' : (lang === 'ar' ? 'تصدير لأكثر من 50 دولة' : '50+ Ülkeye İhracat')}</div>
                     </div>
                   </div>
-                  <div className="cube-face cube-bottom absolute inset-0 border border-noir-950/10 bg-white/80 backdrop-blur-md flex flex-col overflow-hidden backdrop-blur-sm">
+                  <div className="cube-face cube-bottom absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
                     <div className="flex-1 relative flex flex-col items-center justify-center p-4 sm:p-6">
                       <div className="text-noir-950 font-bold text-[14px] font-fh uppercase tracking-wider mb-2">{lang === 'en' ? 'Contact Us' : (lang === 'ar' ? 'اتصل بنا' : 'Bize Ulaşın')}</div>
                       <div className="text-gold-500 text-lg font-bold">{phone}</div>
@@ -240,7 +240,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
 
       <style>{`
         .preserve-3d { transform-style: preserve-3d; }
-        .animate-rotate-cube { animation: cubeRotate 25s linear infinite; }
+        .animate-rotate-cube { animation: heroCubeSpin 22s linear infinite; will-change: transform; }
         .animate-rotate-slow { animation: rotateSlow 36s linear infinite; }
         .animate-rotate-slow-reverse { animation: rotateSlow 52s linear infinite reverse; }
         .animate-pulse-slow { animation: pulseSlow 4s ease-in-out infinite; }
@@ -248,10 +248,9 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
         .animate-orb-float-2 { animation: oF2 28s ease-in-out infinite; }
         @keyframes oF1 { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(-30px,40px) scale(1.06)} 66%{transform:translate(20px,-22px) scale(0.94)} }
         @keyframes oF2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,-30px) scale(1.07)} }
-        @keyframes cubeRotate { 0%{transform:rotateX(-15deg) rotateY(0deg)} 100%{transform:rotateX(-15deg) rotateY(360deg)} }
+        @keyframes heroCubeSpin { 0%{transform:rotateX(-15deg) rotateY(0deg)} 100%{transform:rotateX(-15deg) rotateY(360deg)} }
         @keyframes rotateSlow { from{transform:rotateX(60deg) rotateZ(0deg)} to{transform:rotateX(60deg) rotateZ(360deg)} }
         .cube-face { backface-visibility: hidden; background: rgba(10,10,10,0.95); border: 1px solid rgba(255,255,255,0.1); }
-        .cube-face img { image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; filter: contrast(1.1) saturate(1.1); transform: translateZ(0); }
         .hero-cube {
           --hero-cube-size: clamp(165px, 53vw, 208px);
           --hero-cube-depth: calc(var(--hero-cube-size) / 2);

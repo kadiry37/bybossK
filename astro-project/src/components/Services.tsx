@@ -165,14 +165,14 @@ export default function Services({ data, lang = 'tr', isHomePage = false }: { da
           </div>
         )}
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-gold-400 bg-gradient-to-br from-[#08152c] to-[#172c4c] p-7 md:p-10 lg:flex-row lg:items-center lg:p-12">
+        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-gold-400 bg-gold-400 p-7 md:p-10 lg:flex-row lg:items-center lg:p-12" style={{ backgroundImage: "var(--metal-gold-surface)" }}>
           <div>
-            <h3 className="font-serif text-2xl lg:text-3xl font-bold text-gold-200 mb-2">{lang === "en" ? "Let's Work Together" : (lang === "ar" ? "لنعمل معا" : "Projeniz İçin Birlikte Çalışalım")}</h3>
-            <p className="text-white text-base md:text-lg">{lang === "en" ? "Contact us now for free consultation." : (lang === "ar" ? "اتصل بنا الآن للحصول على استشارة مجانية." : "Ücretsiz danışmanlık için hemen iletişime geçin.")}</p>
+            <h3 className="font-serif text-2xl lg:text-3xl font-bold text-[#08152c] mb-2">{lang === "en" ? "Let's Work Together" : (lang === "ar" ? "لنعمل معا" : "Projeniz İçin Birlikte Çalışalım")}</h3>
+            <p className="text-[#08152c] text-base md:text-lg">{lang === "en" ? "Contact us now for free consultation." : (lang === "ar" ? "اتصل بنا الآن للحصول على استشارة مجانية." : "Ücretsiz danışmanlık için hemen iletişime geçin.")}</p>
           </div>
           <button
             onClick={() => setIsQuoteModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-gold-300 px-6 py-3.5 font-bold text-[#08152c] transition-colors hover:bg-gold-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#08152c] px-6 py-3.5 font-bold text-white transition-colors hover:bg-[#172c4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             {lang === 'en' ? 'Book Appointment' : (lang === 'ar' ? 'حجز موعد' : 'Randevu Al')} <ArrowRight className="w-5 h-5" />
           </button>
