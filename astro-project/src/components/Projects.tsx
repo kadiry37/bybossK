@@ -181,8 +181,7 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
                 <div className="p-3 lg:p-4">
                   <div className="flex flex-wrap items-center gap-2 mb-2">
                     <span className="metal-gold-ink text-xs font-medium uppercase tracking-wider">{project.categoryName || project.category}</span>
-                    <span className="text-noir-600">•</span>
-                    <span className="text-noir-600 text-xs">{project.year}</span>
+                    {Number(project.year) > 0 && <><span className="text-noir-600">•</span><span className="text-noir-600 text-xs">{project.year}</span></>}
                   </div>
                   <h3 className="font-serif text-lg font-bold text-noir-950 mb-2 group-hover:text-gold-700 transition-colors">
                     {project.name}

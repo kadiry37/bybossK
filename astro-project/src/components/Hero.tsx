@@ -73,6 +73,12 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
   })();
 
   const videoId = extractYoutubeId(heroData.videoUrl);
+  const stats = lang === 'tr' ? [
+    { value: '35+ Yıl', label: "1990'dan Bugüne Sektör Tecrübesi" },
+    { value: '1.500+', label: 'Tamamlanan Mimari & Mobilya Projesi' },
+    { value: '50+ Ülke', label: 'Global İhracat ve Tedarik Ağı' },
+    { value: "2010'dan Beri", label: 'Yerli & Patentli Deck Klips Üretimi' },
+  ] : heroData.stats;
   const [brandFirst, brandSecond] = splitBrandName(heroData.title);
   const [videoOpen, setVideoOpen] = useState(false);
 
@@ -114,33 +120,32 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
             <div className="flex items-center gap-3 mb-3">
               <span className="h-px w-8 bg-gold-500/40 hidden lg:block"></span>
               <span className="metal-gold-ink text-[12px] font-bold tracking-[0.2em] uppercase bg-gold-500/10 px-4 py-1.5 rounded-full border border-gold-500/20">
-                {lang === 'en' ? 'Premium Design Solutions' : (lang === 'ar' ? 'تصاميم ممتازة' : 'Premium Tasarım Çözümleri')}
+                {lang === 'en' ? 'Premium Design Solutions' : (lang === 'ar' ? 'تصاميم ممتازة' : '1990’dan Bugüne Mimari Uygulama & Üretim')}
               </span>
             </div>
 
             <h1
               className={`font-fh ${lang !== 'tr' ? 'text-3xl md:text-4xl xl:text-5xl' : 'text-3xl md:text-5xl xl:text-6xl'} font-bold leading-[1.02] mb-4 select-none tracking-tight uppercase`}
             >
-              <div className="hero-brand-gold">{brandFirst}</div>
-              <div className="hero-brand-silver">{brandSecond}</div>
+              <>{lang === 'tr' ? 'Hayal Gücü ve Tasarımın Gerçeğe Dönüştüğü Yer' : <><span className="hero-brand-gold block">{brandFirst}</span><span className="hero-brand-silver block">{brandSecond}</span></>}</>
             </h1>
 
             <p className="text-noir-700 text-base md:text-lg font-fh font-normal mb-5 max-w-lg">
-              {heroData.subtitle}
+              {lang === 'tr' ? 'Konut, villa ve ticari mekânlar için özel tasarım mobilya, ahşap deck sistemleri ve anahtar teslim mimari uygulamalar. Ücretsiz keşif ve projelendirme için bizimle iletişime geçin.' : heroData.subtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto relative z-30 lg:justify-start">
               <a
-                href={heroData.buttonLink}
+                href={lang === 'tr' ? '#project-contact' : heroData.buttonLink}
                 className="group relative overflow-hidden bg-gold-500 px-6 sm:px-8 py-3.5 rounded-xl flex items-center justify-center gap-3 shadow-[0_20px_40px_-10px_rgba(195,150,60,0.3)] transition-all hover:-translate-y-1"
               >
                 <span className="text-noir-950 font-bold uppercase text-sm tracking-wider relative z-10">
-                   {heroData.buttonText}
+                   {lang === 'tr' ? 'Ticari & Kurumsal Teklif Al' : heroData.buttonText}
                 </span>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-noir-950 transition-transform group-hover:translate-x-1 relative z-10"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
 
-              {videoId && (
+              {lang === 'tr' ? <a href="/projeler/?kategori=bahce-teras-ve-kaplama" className="flex items-center justify-center rounded-xl border border-noir-950/20 px-6 py-3.5 font-bold text-noir-950 hover:bg-white">Villa &amp; Bahçe Projeleri</a> : videoId && (
                 <button
                   type="button"
                   onClick={() => setVideoOpen(true)}
@@ -155,7 +160,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
             </div>
 
             <div className="flex flex-wrap items-center gap-x-7 gap-y-4 md:gap-x-8 mt-6 pt-4 border-t border-noir-950/10 w-full justify-center lg:justify-start">
-              {heroData.stats.map((stat: any, idx: number) => (
+              {stats.map((stat: any, idx: number) => (
                 <div key={idx} className="relative group cursor-default">
                   <div className="text-2xl md:text-3xl font-fh font-bold leading-none tabular-nums text-noir-950 group-hover:text-[var(--metal-gold-ink)] transition-colors">
                      {stat.value}
@@ -196,10 +201,10 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                   <div className="cube-face cube-back absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
                     <div className="flex-1 relative text-center flex flex-col items-center justify-center p-5 sm:p-7">
                       <div className="text-gold-500 font-bold text-4xl md:text-5xl font-fh animate-pulse">
-                        {heroData.stats[0]?.value || '500+'}
+                        {stats[lang === 'tr' ? 1 : 0]?.value || '500+'}
                       </div>
                       <div className="text-noir-700 text-[13px] mt-2 uppercase tracking-[0.2em] font-bold">
-                        {heroData.stats[0]?.label || 'Tamamlanan Proje'}
+                        {stats[lang === 'tr' ? 1 : 0]?.label || 'Tamamlanan Proje'}
                       </div>
                     </div>
                   </div>

@@ -195,6 +195,28 @@ export default function ProductView({ product, lang = 'tr' }: { product?: any, l
             </div>
           )}
 
+          {lang === 'tr' && (() => {
+            const isClip = ['metal-deck-klips', 'plastik-deck-klips'].includes(product.category);
+            const customCategories = ['ic-mekan-mobilyalari', 'ofis-ticari-mobilyalar', 'dis-mekan-mobilyalari', 'ahsap-yapilar-kaplamalar', 'kompozit-zemin-kaplamalari', 'piknik-masalari', 'kitaplik-ve-raflar', 'tv-uniteleri', 'servis-koseleri', 'koltuk-ve-oturma-gruplari', 'konsol-ve-dresuarlar', 'sehpalar'];
+            if (!isClip && !customCategories.includes(product.category)) return null;
+            const message = isClip
+              ? `Merhaba By Boss Mimarlık, ${product.name} için klips adedi ve fiyat hesaplatmak istiyorum. Alanım: … m².`
+              : `Merhaba By Boss Mimarlık, ${product.name} için fotoğraf ve ölçü paylaşarak fiyat almak istiyorum.`;
+            return <aside className="mb-6 rounded-2xl border border-gold-500/40 bg-gold-50 p-5 text-noir-950">
+              <p><strong>{isClip ? 'Toptan ve Perakende Sipariş:' : 'Mekânınıza Özel Üretim:'}</strong>{' '}
+                {isClip
+                  ? 'Kendi üretimimiz olan patentli metal ve plastik deck klipslerimiz stoktan aynı gün kargoya teslim edilir. Metrekare bilginizi paylaşın, ihtiyacınız olan klips adedini hemen hesaplayalım.'
+                  : 'Beğendiğiniz tasarımı alanınızın ölçülerine ve istediğiniz ahşap/metal renklerine göre yeniden üretiyoruz.'}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a className="rounded-lg bg-gold-500 px-4 py-3 font-semibold text-noir-950" href={`https://wa.me/905325674537?text=${encodeURIComponent(message)}`}>
+                  {isClip ? 'm² Hesapla ve Fiyat Al (WhatsApp)' : 'Fotoğraf Gönder, Aynı Gün Fiyat Al'}
+                </a>
+                {!isClip && <button type="button" className="rounded-lg border border-noir-950/30 px-4 py-3 font-semibold" onClick={() => setIsQuoteModalOpen(true)}>Ücretsiz Keşif Randevusu Oluştur</button>}
+              </div>
+            </aside>;
+          })()}
+
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 mb-12">
              <button 

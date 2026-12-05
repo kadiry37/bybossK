@@ -199,7 +199,7 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
   const lp = lang === 'tr' ? '' : `/${lang}`;
   const catalogPath = `${lp}/urunler/`;
   const contactPath = `${lp}/#contact`;
-  const whatsappHref = `https://wa.me/${(contact.whatsapp || defaultInfo.contact.whatsapp).replace(/\D/g, '')}`;
+  const whatsappHref = `https://wa.me/${(contact.whatsapp || defaultInfo.contact.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent('Merhaba By Boss Mimarlık, web siteniz üzerinden ulaşıyorum. Projem/ürünleriniz hakkında bilgi ve fiyat teklifi almak istiyorum.')}`;
   const phoneHref = `tel:${contact.phone.replace(/[^+0-9]/g, '')}`;
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`;
   const corporate: FooterLink[] = [

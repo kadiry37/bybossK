@@ -103,7 +103,7 @@ const projectImage = project?.mainImage ? (project.mainImage.startsWith('http') 
         "name": project.name,
         "description": seoDesc,
         "image": projectImage,
-        "dateCreated": project.year ? `${project.year}-01-01` : '',
+        "dateCreated": Number(project.year) > 0 ? `${project.year}-01-01` : '',
         "locationCreated": project.location ? {
           "@type": "Place",
           "name": project.location

@@ -218,7 +218,7 @@ export default function ProjectView({ project, lang = 'tr' }: { project?: any, l
                   </div>
                   <div>
                     <p className="text-noir-600 text-[10px] uppercase tracking-widest font-semibold">{lang === 'en' ? 'Year' : (lang === 'ar' ? 'السنة' : 'Yıl')}</p>
-                    <p className="text-noir-950 font-medium text-sm">{project.year || '-'}</p>
+                    <p className="text-noir-950 font-medium text-sm">{Number(project.year) > 0 ? project.year : '—'}</p>
                   </div>
                 </div>
               </div>

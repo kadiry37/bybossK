@@ -165,17 +165,20 @@ export default function Services({ data, lang = 'tr', isHomePage = false }: { da
           </div>
         )}
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-gold-400 bg-gold-400 p-7 md:p-10 lg:flex-row lg:items-center lg:p-12" style={{ backgroundImage: "var(--metal-gold-surface)" }}>
+        <div id="project-contact" className="scroll-mt-36 mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-gold-400 bg-gold-400 p-7 md:p-10 lg:flex-row lg:items-center lg:p-12" style={{ backgroundImage: "var(--metal-gold-surface)" }}>
           <div>
-            <h3 className="font-serif text-2xl lg:text-3xl font-bold text-[#08152c] mb-2">{lang === "en" ? "Let's Work Together" : (lang === "ar" ? "لنعمل معا" : "Projeniz İçin Birlikte Çalışalım")}</h3>
-            <p className="text-[#08152c] text-base md:text-lg">{lang === "en" ? "Contact us now for free consultation." : (lang === "ar" ? "اتصل بنا الآن للحصول على استشارة مجانية." : "Ücretsiz danışmanlık için hemen iletişime geçin.")}</p>
+            <h3 className="font-serif text-2xl lg:text-3xl font-bold text-[#08152c] mb-2">{lang === "en" ? "Let's Work Together" : (lang === "ar" ? "لنعمل معا" : "Projenizi Birlikte Hayata Geçirelim")}</h3>
+            <p className="text-[#08152c] text-base md:text-lg">{lang === "en" ? "Contact us now for free consultation." : (lang === "ar" ? "اتصل بنا الآن للحصول على استشارة مجانية." : "İster ticari mekânınızın (cafe, restoran, ofis, mağaza) sıfırdan dekorasyonu, ister bahçe ve havuz kenarı deck/pergola uygulamalarınız olsun; ölçü ve fotoğraflarınızı paylaşın, uzman ekibimiz aynı gün dönüş yapsın.")}</p>
           </div>
-          <button
+          {lang === 'tr' ? <div className="flex shrink-0 flex-col gap-2">
+            <a className="rounded-xl bg-[#08152c] px-5 py-3 font-bold text-white" href={`https://wa.me/905325674537?text=${encodeURIComponent('Merhaba By Boss Mimarlık, projem için fotoğraf ve ölçü paylaşmak istiyorum.')}`}>WhatsApp’tan Fotoğraf &amp; Ölçü Gönder</a>
+            <a className="rounded-xl border border-[#08152c] px-5 py-3 font-bold text-[#08152c]" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('By Boss Mimarlık Tibet Sokak 4/A Yukarı Dudullu Ümraniye İstanbul')}`}>Ümraniye Mağaza &amp; Teşhir Alanı Yol Tarifi</a>
+          </div> : <button
             onClick={() => setIsQuoteModalOpen(true)}
             className="inline-flex items-center gap-2 rounded-xl bg-[#08152c] px-6 py-3.5 font-bold text-white transition-colors hover:bg-[#172c4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             {lang === 'en' ? 'Book Appointment' : (lang === 'ar' ? 'حجز موعد' : 'Randevu Al')} <ArrowRight className="w-5 h-5" />
-          </button>
+          </button>}
         </div>
       </div>
       

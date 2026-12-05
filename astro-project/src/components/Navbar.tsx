@@ -234,7 +234,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
         const candidates = productsData.filter(
           (product) => matchesCatalogGroup(group, product) && product.mainImage
         );
-        const featured = candidates.reduce<any>((newest, product) => (
+        const featured = (slug === 'saksilar' ? candidates.find((product) => product.slug === 'uc-panelli-aynali-ahsap-saksi') : undefined) ?? candidates.reduce<any>((newest, product) => (
           !newest || Number(product.id) > Number(newest.id) ? product : newest
         ), undefined);
         const href = `${lp}/urunler/?kategori=${slug}`;
