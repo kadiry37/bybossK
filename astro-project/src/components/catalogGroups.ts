@@ -3,6 +3,13 @@ const productTypes: Record<string, RegExp> = {
   'pergolalar-cardaklar': /\b(?:pergola|cardak|kamelya|gazebo)\w*\b/,
   'banklar': /\b(?:bank|bench)\w*\b/,
   'saksilar': /\b(?:saksi|planter)\w*\b/,
+  'sandalyeler': /\b(?:sandalye|chair)\w*\b/,
+  'ofis-masalari': /\b(?:masa|desk|table)\w*\b/,
+  'ofis-depolama': /\b(?:dolap|raf|keson|cabinet|shelv)\w*\b/,
+  'boya-ve-kaplamalar': /./,
+  'duvar-panelleri': /\b(?:duvar|panel|wall)\w*\b/,
+  'cephe-kaplamalari': /\b(?:cephe|cladding)\w*\b/,
+  'bahce-citleri': /\b(?:cit|fence|seperator)\w*\b/,
   'dolaplar': /\b(?:dolap|gardiro[bp]|wardrobe|cabinet)\w*\b/,
 };
 
@@ -91,6 +98,35 @@ export function getCatalogGroups(lang: string) {
   }));
 }
 
+const productChildren: Record<string, string[]> = {
+  'ic-mekan-mobilyalari': ['masalar', 'sandalyeler', 'dolaplar'],
+  'dis-mekan-mobilyalari': ['masalar', 'sandalyeler', 'banklar', 'saksilar'],
+  'ofis-ticari-mobilyalar': ['ofis-masalari', 'sandalyeler', 'ofis-depolama'],
+  'ahsap-yapilar-kaplamalar': ['deck-uygulamalari', 'pergolalar-cardaklar', 'cephe-kaplamalari', 'bahce-citleri'],
+  'dekoratif-kaplamalar': ['boya-ve-kaplamalar', 'duvar-panelleri'],
+};
+
+const childNames: Record<string, [string, string, string]> = {
+  'sandalyeler': ['Sandalyeler', 'Chairs', 'الكراسي'],
+  'ofis-masalari': ['Ofis ve Toplantı Masaları', 'Office & Meeting Tables', 'مكاتب وطاولات اجتماعات'],
+  'ofis-depolama': ['Ofis Dolapları ve Rafları', 'Office Storage', 'خزائن ورفوف المكاتب'],
+  'boya-ve-kaplamalar': ['Boya ve Duvar Kaplamaları', 'Paint & Wall Finishes', 'الدهانات وكسوات الجدران'],
+  'duvar-panelleri': ['Duvar Panelleri', 'Wall Panels', 'ألواح الجدران'],
+  'cephe-kaplamalari': ['Cephe Kaplamaları', 'Exterior Cladding', 'كسوات الواجهات'],
+  'bahce-citleri': ['Bahçe Çitleri ve Bölücüler', 'Garden Fences & Dividers', 'أسوار وفواصل الحدائق'],
+};
+
+export function getProductChildren(parent: string, lang: string) {
+  const groups = getCatalogGroups(lang);
+  const storedCategories = groups.find((group) => group.slug === parent)?.categories.slice(1) ?? [];
+  return [...new Set([...storedCategories, ...(productChildren[parent] ?? [])])].map((slug) => {
+    const group = groups.find((item) => item.slug === slug);
+    const names = childNames[slug];
+    const label = group?.label ?? names?.[lang === 'en' ? 1 : lang === 'ar' ? 2 : 0];
+    return { slug, label, categories: group?.categories ?? [slug] };
+  });
+}
+
 const thematicProjects = [
   ['dekoratif-kaplamalar', 'Dekoratif Duvar Kaplamaları', 'Decorative Wall Finishes', 'تشطيبات الجدران الزخرفية', [4, 5, 22, 42, 50]],
   ['ic-mekan-mobilyalari', 'İç Mekân Mobilyaları', 'Indoor Furniture', 'أثاث داخلي', [25, 44, 45, 49, 50, 61]],
@@ -131,6 +167,15 @@ export function getProjectGroups(lang: string) {
 // Existing portfolio entries retain their category and URL. These groupings
 // give customers a second way to browse the projects within each category.
 const projectSubgroups: [string, string, string, string, string, number[]][] = [
+  ['ic-mekan-mobilyalari', 'salon-yemek-mobilyalari', 'Salon ve Yemek Alanları', 'Living & Dining Rooms', 'غرف المعيشة والطعام', [44,45,49]],
+  ['ic-mekan-mobilyalari', 'balkon-ve-kompakt-mobilyalar', 'Balkon ve Kompakt Alan Mobilyaları', 'Balcony & Compact-Space Furniture', 'أثاث الشرفات والمساحات الصغيرة', [25,50,61]],
+  ['dis-mekan-mobilyalari', 'dis-mekan-bank-sedir', 'Banklar ve Sedirler', 'Outdoor Benches & Seating', 'المقاعد الخارجية', [38,39,53]],
+  ['dis-mekan-mobilyalari', 'dis-mekan-saksi', 'Saksılar ve Teras Bölücüleri', 'Planters & Terrace Dividers', 'أحواض النباتات وفواصل التراسات', [32,33,46,51]],
+  ['dis-mekan-mobilyalari', 'dis-mekan-teras-oturma', 'Teras Oturma Alanları', 'Terrace Seating', 'جلسات التراسات', [36,37,38,39]],
+  ['ofis-ticari-mobilyalar', 'ticari-kafe-restoran', 'Kafe ve Restoranlar', 'Cafés & Restaurants', 'المقاهي والمطاعم', [3,6,7,8,10,11,12,13,14,15,17,20,30,31,33,35,36,37,40,41,47,48,59]],
+  ['ofis-ticari-mobilyalar', 'ticari-ofis-ve-magazalar', 'Ofis, Mağaza ve Kurumsal Alanlar', 'Offices, Shops & Institutions', 'المكاتب والمتاجر والمؤسسات', [16,18,19,21,43,54,58]],
+  ['dekoratif-kaplamalar', 'dekoratif-ic-duvar', 'İç Mekân Duvarları ve Paneller', 'Interior Walls & Panels', 'الجدران والألواح الداخلية', [4,5,22,50]],
+  ['dekoratif-kaplamalar', 'dekoratif-cephe-kolon', 'Cephe ve Kolon Kaplamaları', 'Façade & Column Cladding', 'كسوات الواجهات والأعمدة', [42]],
   ['ahsap-yapilar-kaplamalar', 'deck-uygulamalari', 'Deck Uygulamaları', 'Decking Projects', 'مشاريع الأرضيات الخارجية', [29,31,46,52,55,60]],
   ['ahsap-yapilar-kaplamalar', 'veranda-kis-bahcesi', 'Verandalar ve Kış Bahçeleri', 'Verandas & Winter Gardens', 'الشرفات والحدائق الشتوية', [52,57,61]],
   ['montaj-aksesuarlar', 'deck-klips-montaji', 'Deck Klips Montajı', 'Deck Clip Installation', 'تركيب مشابك الأرضيات', [62,63]],

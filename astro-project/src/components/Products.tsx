@@ -1,6 +1,6 @@
 'use client';
 
-import { getCatalogGroups, matchesCatalogGroup } from './catalogGroups';
+import { getCatalogGroups, getProductChildren, matchesCatalogGroup } from './catalogGroups';
 import { useState, useEffect } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -47,12 +47,17 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
   }, []);
 
   const catalogGroups = getCatalogGroups(lang);
-  const selectedGroup = catalogGroups.find((group) => group.slug === activeCategory);
-  const parentGroup = selectedGroup ?? catalogGroups.find((group) => group.categories.includes(activeCategory));
-  const subcategories = (parentGroup?.categories.slice(1) ?? []).flatMap((slug) => {
-    const product = products.find((item) => item.category === slug);
-    return product ? [{ slug, label: product.categoryName || slug.replace(/-/g, ' ') }] : [];
-  });
+  const [parentSlug, childSlug] = activeCategory.split('/');
+  const selectedGroup = catalogGroups.find((group) => group.slug === parentSlug);
+  const parentGroup = selectedGroup ?? catalogGroups.find((group) => group.categories.includes(parentSlug));
+  const subcategories = parentGroup
+    ? getProductChildren(parentGroup.slug, lang).flatMap((child) => {
+        const product = products.find((item) =>
+          matchesCatalogGroup(parentGroup, item) && matchesCatalogGroup(child, item));
+        return product ? [{ ...child, label: child.label ?? product.categoryName ?? child.slug.replace(/-/g, ' ') }] : [];
+      })
+    : [];
+  const selectedChild = subcategories.find(({ slug }) => slug === childSlug);
 
   const query = searchTerm.trim().toLowerCase();
   const filteredProducts = products.filter((product) => {
@@ -60,7 +65,7 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
     const matchesSearch = [product.name, product.seriesLabel].some(
       (value) => typeof value === 'string' && value.toLowerCase().includes(query)
     );
-    return matchesCategory && (!query || matchesSearch);
+    return matchesCategory && (!selectedChild || matchesCatalogGroup(selectedChild, product)) && (!query || matchesSearch);
   });
   const searchLabel = lang === 'ar' ? 'ابحث باسم المنتج أو رمزه' : lang === 'en' ? 'Search by product name or code' : 'Ürün adı veya koduyla ara';
 
@@ -127,9 +132,9 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
               <button
                 key={slug}
                 type="button"
-                aria-pressed={activeCategory === slug}
-                onClick={() => setActiveCategory(activeCategory === slug ? parentGroup.slug : slug)}
-                className={`rounded border px-4 py-2 text-sm ${activeCategory === slug ? 'border-gold-500 bg-gold-500 text-noir-900' : 'border-noir-950/15 text-noir-700'}`}
+                aria-pressed={childSlug === slug}
+                onClick={() => setActiveCategory(childSlug === slug ? parentGroup.slug : `${parentGroup.slug}/${slug}`)}
+                className={`rounded border px-4 py-2 text-sm ${childSlug === slug ? 'border-gold-500 bg-gold-500 text-noir-900' : 'border-noir-950/15 text-noir-700'}`}
               >
                 {label}
               </button>
