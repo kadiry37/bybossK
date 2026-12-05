@@ -121,10 +121,8 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
             <h1
               className={`font-fh ${lang !== 'tr' ? 'text-3xl md:text-4xl xl:text-5xl' : 'text-3xl md:text-5xl xl:text-6xl'} font-bold leading-[1.02] mb-4 select-none tracking-tight uppercase`}
             >
-              <div className="metal-gold-ink">{brandFirst}</div>
-              <div style={{
-                color: 'var(--metal-silver-ink)',
-              }}>{brandSecond}</div>
+              <div className="hero-brand-gold">{brandFirst}</div>
+              <div className="hero-brand-silver">{brandSecond}</div>
             </h1>
 
             <p className="text-noir-700 text-base md:text-lg font-fh font-normal mb-5 max-w-lg">

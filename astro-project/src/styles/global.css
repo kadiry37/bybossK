@@ -188,7 +188,7 @@
 .btn-premium {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #c9a962 0%, #9a7633 100%);
+  background: var(--metal-gold-surface);
   transition: all 0.4s ease;
 }
 
@@ -873,4 +873,43 @@
   font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1.3;
+}
+
+:root {
+  --metal-gold-surface: linear-gradient(115deg, #c78924, #f3c451 32%, #ffe7a4 48%, #eab342 66%, #cd922b);
+}
+
+.hero-brand-gold {
+  color: #85591d;
+  --hero-metal: linear-gradient(178deg, #77501c 8%, #a7792a 40%, #8c601e 49%, #694416 82%, #976522);
+}
+
+.hero-brand-silver {
+  color: #42474f;
+  --hero-metal: linear-gradient(178deg, #393e45 8%, #646b74 41%, #4c525b 50%, #30353c 82%, #545b63);
+}
+
+@supports (background-clip: text) {
+  .hero-brand-gold,
+  .hero-brand-silver {
+    background-image: var(--hero-metal);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+:where(a, button, [role="button"]):is(.bg-gold-400, .bg-gold-500, .bg-gold-600):not(:disabled) {
+  background-image: var(--metal-gold-surface);
+}
+
+:where(a, button, [role="button"]):is(.bg-gold-400, .bg-gold-500, .bg-gold-600):not(:disabled):hover {
+  background-image: linear-gradient(115deg, #d39a38, #f8ce63 32%, #ffedba 48%, #edbe54 66%, #d8a13b);
+}
+
+@media (forced-colors: active) {
+  .hero-brand-gold,
+  .hero-brand-silver {
+    background-image: none;
+    color: CanvasText;
+  }
 }

@@ -18,7 +18,13 @@ import { getCatalogGroups } from './catalogGroups';
 const defaultInfo = {
   general: { siteName: 'By Boss Mimarlık Mobilya', tagline: 'Mimarlık ve Mobilya Çözümleri', logo: '' },
   contact: { email: 'info@bybossmimarlik.com', phone: '0 532 567 4537', address: 'Türkiye', whatsapp: '905325674537' },
-  social: { instagram: '', linkedin: '', pinterest: '' },
+  social: {
+    instagram: 'https://www.instagram.com/bybossmimarlik',
+    facebook: 'https://www.facebook.com/bybossmimarlik',
+    linkedin: 'https://www.linkedin.com/in/by-boss-mimarl%C4%B1k-mobilya-dekorasyon-ltd-%C5%9Fti-222490454/',
+    pinterest: 'https://tr.pinterest.com/bmobilyadekorasyonltdt/',
+    homify: 'https://www.homify.com.tr/profesyoneller/10061014/by-boss-mimarlik-mobilya-dekorasyon-ltd-sti',
+  },
   footer: { scripts: '', whatsappText: "WhatsApp'tan Yazın" }
 };
 
@@ -33,6 +39,8 @@ const brandColors: Record<string, string> = {
   twitter: '#000000',
   youtube: '#FF0000',
   linkedin: '#0A66C2',
+  pinterest: '#BD081C',
+  homify: '#39936A',
 };
 
 const getSocialIcon = (label: string) => {
@@ -59,6 +67,9 @@ const getSocialIcon = (label: string) => {
       <circle cx="17.5" cy="6.5" r="1.5" fill="#fff"/>
     </svg>
   );
+  if (l === 'pinterest' || l === 'homify') {
+    return <img src={l === 'pinterest' ? '/social/pinterest.svg' : '/social/homify.png'} alt="" width={24} height={24} className="rounded" />;
+  }
   if (l.includes('linkedin')) return <Linkedin size={24} />;
   if (l.includes('twitter')) return <Twitter size={24} />;
   if (l.includes('youtube')) return <Youtube size={24} />;
@@ -176,8 +187,10 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
 
   const socialLinks = [
     { href: social?.instagram, label: 'Instagram' },
-    { href: social?.linkedin, label: 'LinkedIn' },
+    { href: social.linkedin || defaultInfo.social.linkedin, label: 'LinkedIn' },
     { href: social?.facebook, label: 'Facebook' },
+    { href: social.pinterest || defaultInfo.social.pinterest, label: 'Pinterest' },
+    { href: social.homify, label: 'Homify' },
     { href: social?.twitter, label: 'Twitter' },
     { href: social?.youtube, label: 'YouTube' },
   ].filter(i => i.href);
@@ -267,12 +280,12 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
               )}
             </a>
             
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               {socialLinks.map((s) => {
                 const color = brandColors[s.label.toLowerCase()] || '#666';
                 return (
                   <a key={s.label} href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer"
-                     className="w-12 h-12 rounded-full bg-white/5 border border-noir-950/10 flex items-center justify-center transition-all duration-300 hover:scale-110"
+                     className="w-12 h-12 shrink-0 rounded-full bg-white/5 border border-noir-950/10 flex items-center justify-center transition-all duration-300 hover:scale-110"
                      style={{ color }}
                      onMouseEnter={(e) => {
                        e.currentTarget.style.borderColor = color;
