@@ -1,5 +1,6 @@
 'use client';
 
+import homepageDefaults from '../../../php-backend/api/homepage-text.json';
 import { useState, useEffect } from 'react';
 import { BadgeCheck, Info, Package, ArrowRight, Share2, ClipboardCheck, ZoomIn, HelpCircle, Wrench } from 'lucide-react';
 import ImageLightbox from './ImageLightbox';
@@ -7,7 +8,8 @@ import QuoteModal from './QuoteModal';
 import { getProduct } from '../lib/api';
 import { parseMarkdown } from '../lib/utils';
 
-export default function ProductView({ product, lang = 'tr' }: { product?: any, lang?: string }) {
+export default function ProductView({ product, lang = 'tr', homepageText }: { product?: any, lang?: string, homepageText?: Partial<typeof homepageDefaults> }) {
+  const homepage = { ...homepageDefaults, ...homepageText };
   const suffix = lang === 'tr' ? '' : `_${lang}`;
 
   const [lightbox, setLightbox] = useState({ isOpen: false, index: 0 });
@@ -203,16 +205,16 @@ export default function ProductView({ product, lang = 'tr' }: { product?: any, l
               ? `Merhaba By Boss Mimarlık, ${product.name} için klips adedi ve fiyat hesaplatmak istiyorum. Alanım: … m².`
               : `Merhaba By Boss Mimarlık, ${product.name} için fotoğraf ve ölçü paylaşarak fiyat almak istiyorum.`;
             return <aside className="mb-6 rounded-2xl border border-gold-500/40 bg-gold-50 p-5 text-noir-950">
-              <p><strong>{isClip ? 'Toptan ve Perakende Sipariş:' : 'Mekânınıza Özel Üretim:'}</strong>{' '}
+              <p><strong>{isClip ? homepage.clipTitle : homepage.customTitle}</strong>{' '}
                 {isClip
-                  ? 'Kendi üretimimiz olan patentli metal ve plastik deck klipslerimiz stoktan aynı gün kargoya teslim edilir. Metrekare bilginizi paylaşın, ihtiyacınız olan klips adedini hemen hesaplayalım.'
-                  : 'Beğendiğiniz tasarımı alanınızın ölçülerine ve istediğiniz ahşap/metal renklerine göre yeniden üretiyoruz.'}
+                  ? homepage.clipDescription
+                  : homepage.customDescription}
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <a className="rounded-lg bg-gold-500 px-4 py-3 font-semibold text-noir-950" href={`https://wa.me/905325674537?text=${encodeURIComponent(message)}`}>
-                  {isClip ? 'm² Hesapla ve Fiyat Al (WhatsApp)' : 'Fotoğraf Gönder, Aynı Gün Fiyat Al'}
+                  {isClip ? homepage.clipButton : homepage.customButton}
                 </a>
-                {!isClip && <button type="button" className="rounded-lg border border-noir-950/30 px-4 py-3 font-semibold" onClick={() => setIsQuoteModalOpen(true)}>Ücretsiz Keşif Randevusu Oluştur</button>}
+                {!isClip && <button type="button" className="rounded-lg border border-noir-950/30 px-4 py-3 font-semibold" onClick={() => setIsQuoteModalOpen(true)}>{homepage.customAppointment}</button>}
               </div>
             </aside>;
           })()}

@@ -88,6 +88,12 @@ $s = getSettings();
                 $homepageLabels = [
                     'eyebrow' => 'Üst etiket', 'titleGold' => 'Başlık (altın)', 'titleSilver' => 'Başlık (gümüş)',
                     'subtitle' => 'Açıklama', 'buttonText' => 'Ana buton', 'secondaryText' => 'İkinci buton',
+                    'projectTitle' => 'Alt çağrı bandı başlığı', 'projectDescription' => 'Alt çağrı bandı açıklaması',
+                    'projectWhatsapp' => 'Alt çağrı bandı WhatsApp butonu', 'projectDirections' => 'Yol tarifi butonu',
+                    'clipTitle' => 'Deck klips kutusu başlığı', 'clipDescription' => 'Deck klips kutusu açıklaması',
+                    'clipButton' => 'Deck klips WhatsApp butonu', 'customTitle' => 'Özel üretim kutusu başlığı',
+                    'customDescription' => 'Özel üretim kutusu açıklaması', 'customButton' => 'Özel üretim WhatsApp butonu',
+                    'customAppointment' => 'Keşif butonu', 'whatsappMessage' => 'Sabit WhatsApp karşılama mesajı',
                 ];
                 for ($i = 1; $i <= 4; $i++) {
                     $homepageLabels["stat{$i}Value"] = "İstatistik {$i} değeri";
@@ -98,7 +104,7 @@ $s = getSettings();
                 ?>
                     <div class="form-group">
                         <label class="form-label" for="<?= $field ?>"><?= htmlspecialchars($label) ?></label>
-                        <textarea id="<?= $field ?>" name="<?= $field ?>" class="form-textarea" rows="<?= $key === 'subtitle' ? 3 : 1 ?>"><?= htmlspecialchars($s[$field] ?? $homepageDefaults[$key]) ?></textarea>
+                        <textarea id="<?= $field ?>" name="<?= $field ?>" class="form-textarea" rows="<?= $key === 'subtitle' || str_ends_with($key, 'Description') || $key === 'whatsappMessage' ? 3 : 1 ?>"><?= htmlspecialchars($s[$field] ?? $homepageDefaults[$key]) ?></textarea>
                     </div>
                 <?php endforeach; ?>
             </div>

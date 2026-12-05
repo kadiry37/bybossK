@@ -204,7 +204,7 @@ const hreflangs = product?.langMappings ? Object.entries(product.langMappings).m
     <Navbar client:load data={settingsData} navData={navData?.header} lang={lang} langMappings={product?.langMappings} />
     
     <div class="pt-24 lg:pt-32">
-        <ProductView client:load product={product || null} lang={lang} />
+        <ProductView homepageText={settingsData?.homepageText} client:load product={product || null} lang={lang} />
     </div>
 
     <Footer client:visible data={settingsData} navData={navData?.footer} lang={lang} />

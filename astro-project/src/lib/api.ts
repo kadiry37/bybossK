@@ -272,6 +272,7 @@ export interface ProductData {
 }
 
 export interface SiteSettings {
+  homepageText?: Partial<typeof import("../../../php-backend/api/homepage-text.json").default>;
   general: {
     siteName: string;
     tagline: string;

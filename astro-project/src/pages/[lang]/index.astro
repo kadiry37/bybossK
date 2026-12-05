@@ -84,7 +84,7 @@ const videoSchema = videoId && heroData?.videoUrl ? {
     <ReferenceStrip lang={lang} />
     <Products client:visible data={productsData} lang={lang} isHomePage={true} settingsData={settingsData} />
     <Projects client:visible data={projectsData} lang={lang} isHomePage={true} />
-    <Services client:visible data={servicesData} lang={lang} isHomePage={true} />
+    <Services homepageText={settingsData?.homepageText} client:visible data={servicesData} lang={lang} isHomePage={true} />
     <About client:visible data={aboutData} lang={lang} />
     <Contact client:visible data={settingsData} lang={lang} />
     <Footer client:visible data={settingsData} navData={navData?.footer} lang={lang} />

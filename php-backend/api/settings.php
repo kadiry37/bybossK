@@ -102,6 +102,12 @@ try {
         ]
     ];
     
+    if (!$group && $lang === 'tr') {
+        $defaults = json_decode(file_get_contents(__DIR__ . '/homepage-text.json'), true, 512, JSON_THROW_ON_ERROR);
+        foreach ($defaults as $key => $value) {
+            $response['homepageText'][$key] = $settings['homepage_' . $key] ?? $value;
+        }
+    }
     json_response($response);
 } catch (Exception $e) {
     json_error($e->getMessage(), 500);

@@ -75,7 +75,7 @@ try {
     </div>
 
     <div class="pb-16">
-        <ServicesSection client:visible data={servicesData} lang={lang} isHomePage={false} />
+        <ServicesSection homepageText={settingsData?.homepageText} client:visible data={servicesData} lang={lang} isHomePage={false} />
     </div>
 
     <Footer client:visible data={settingsData} navData={navData?.footer} lang={lang} />
