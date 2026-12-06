@@ -321,9 +321,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
         style={{ overflow: langMenuOpen ? 'visible' : '' }}
       >
         {/* Top Bar */}
-        <div className={`tb transition-all duration-500 border-b border-noir-950/10 hidden lg:flex ${
-          isScrolled ? 'max-h-0 opacity-0 pointer-events-none' : 'max-h-[36px] opacity-100'
-        }`} style={{ overflow: langMenuOpen ? 'visible' : 'hidden' }}>
+        <div className="tb">
           <div className="cx flex items-center justify-between w-full h-full" style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
             <div className="tb-l flex items-center gap-6">
               <a href={`tel:${phone.replace(/\s/g, '')}`} className="tb-a flex items-center gap-1.5 whitespace-nowrap">
@@ -338,10 +336,10 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
             </div>
             <div className="tb-r flex items-center gap-6">
               <div className="relative">
-                <div className="lang flex items-center gap-1.5 cursor-pointer py-1 px-2 hover:bg-white/5 rounded transition-colors" role="button" tabIndex={0} aria-label="Dil seçici" onClick={(e) => { e.stopPropagation(); setLangMenuOpen(!langMenuOpen); }}>
+                <button type="button" className="lang" aria-label="Dil seçici" aria-expanded={langMenuOpen} onClick={(e) => { e.stopPropagation(); setLangMenuOpen(!langMenuOpen); }}>
                   {langLabels[currentLang]?.flag} {langLabels[currentLang]?.name}
                   <ChevronDown size={11} className={`transition-transform duration-300 ${langMenuOpen ? 'rotate-180' : ''}`} />
-                </div>
+                </button>
                 {langMenuOpen && (
                   <div className={`absolute top-full right-0 mt-2 bg-white/95 border border-noir-950/10 rounded-lg shadow-2xl overflow-hidden min-w-[110px] p-1 z-[99999]`}>
                     {Object.entries(langLabels).map(([code, { flag, name }]) => (
@@ -360,7 +358,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
                 )}
               </div>
               <div className="tb-sep h-3 w-px bg-white/10"></div>
-              <span className="tb-a flex items-center gap-1.5 whitespace-nowrap">
+              <span className="tb-a tb-address">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span>{address}</span>
               </span>
