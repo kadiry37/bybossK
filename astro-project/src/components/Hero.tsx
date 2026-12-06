@@ -106,7 +106,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
         <div className="hidden lg:block">
           <div className="h-orb h-orb-1 absolute w-[650px] h-[650px] rounded-full bg-gold-500/10 blur-[110px] -top-[20%] -right-[10%] animate-orb-float-1" />
           <div className="h-orb h-orb-2 absolute w-[500px] h-[500px] rounded-full bg-gold-600/5 blur-[110px] -bottom-[15%] -left-[10%] animate-orb-float-2" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[730px] h-[730px] border border-gold-500/3 rounded-full animate-rotate-slow-reverse" style={{ perspective: '2500px' }}>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[730px] h-[730px] border border-gold-500/3 rounded-full animate-rotate-slow-reverse" style={{ perspective: '2500px', WebkitPerspective: '2500px' }}>
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-gold-600 rounded-full shadow-[0_0_7px_rgba(195,150,60,0.5)]" />
           </div>
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] border border-dashed border-gold-500/5 rounded-full animate-rotate-slow" />
@@ -178,7 +178,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
 
           {/* 3D Cube */}
           <div className="relative order-1 lg:order-2 flex items-center justify-center py-8 md:py-11">
-            <div className="cube-wrapper relative z-20" style={{ perspective: '2500px' }}>
+            <div className="cube-wrapper relative z-20" style={{ perspective: '2500px', WebkitPerspective: '2500px' }}>
               <div className="hero-cube relative preserve-3d animate-rotate-cube">
                   <div className="cube-face cube-front absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
                     <div className="flex-1 min-h-0 relative">
@@ -246,7 +246,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
       </div>
 
       <style>{`
-        .preserve-3d { transform-style: preserve-3d; }
+        .hero-cube { -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
         .animate-rotate-cube { animation: heroCubeSpin 22s linear infinite; will-change: transform; }
         .animate-rotate-slow { animation: rotateSlow 36s linear infinite; }
         .animate-rotate-slow-reverse { animation: rotateSlow 52s linear infinite reverse; }
@@ -257,7 +257,11 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
         @keyframes oF2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,-30px) scale(1.07)} }
         @keyframes heroCubeSpin { 0%{transform:rotateX(-15deg) rotateY(0deg)} 100%{transform:rotateX(-15deg) rotateY(360deg)} }
         @keyframes rotateSlow { from{transform:rotateX(60deg) rotateZ(0deg)} to{transform:rotateX(60deg) rotateZ(360deg)} }
-        .cube-face { backface-visibility: hidden; background: rgba(10,10,10,0.95); border: 1px solid rgba(255,255,255,0.1); }
+        .hero-cube > .cube-face {
+          width: 100%;
+          height: 100%;
+          -webkit-backface-visibility: hidden;
+          backface-visibility: hidden; background: rgba(10,10,10,0.95); border: 1px solid rgba(255,255,255,0.1); }
         .hero-cube {
           --hero-cube-size: clamp(165px, 53vw, 208px);
           --hero-cube-depth: calc(var(--hero-cube-size) / 2);

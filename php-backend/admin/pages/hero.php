@@ -63,26 +63,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_hero'])) {
 $s = getSettings();
 ?>
 
-<!-- Alpine.js -->
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-<form method="POST" enctype="multipart/form-data" x-data="{ activeLang: 'tr' }">
-    <div class="flex justify-between items-center mb-6">
-        <h1 class="text-2xl font-bold text-white">Hero Bölümü Yönetimi</h1>
-        <div class="flex gap-2 bg-gray-900 p-1 rounded-lg border border-gray-800">
-            <?php foreach ($languages as $code => $name): ?>
-            <button type="button" @click="activeLang = '<?php echo $code; ?>'" 
-                    :class="activeLang === '<?php echo $code; ?>' ? 'bg-gold-500 text-black' : 'text-gray-400'"
-                    class="px-4 py-2 rounded-md text-sm font-bold transition-all">
-                <?php echo $name; ?>
-            </button>
-            <?php endforeach; ?>
-        </div>
-    </div>
-
-    <div style="display:grid; grid-template-columns: 2fr 1fr; gap:1.5rem;">
+<style>
+    .hero-admin-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; }
+    .hero-admin-grid summary { cursor: pointer; padding-block: .5rem; }
+    @media (max-width: 860px) { .hero-admin-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<form method="POST" enctype="multipart/form-data">
+    <h1 class="text-2xl font-bold text-white mb-6">Hero Bölümü Yönetimi</h1>
+    <div class="hero-admin-grid">
         <div>
-            <div class="card mb-6" x-show="activeLang === 'tr'">
+            <div class="card mb-6">
                 <div class="card-header">Yayındaki Türkçe Ana Sayfa</div>
                 <?php
                 $homepageLabels = [
@@ -104,19 +94,20 @@ $s = getSettings();
                 ?>
                     <div class="form-group">
                         <label class="form-label" for="<?= $field ?>"><?= htmlspecialchars($label) ?></label>
-                        <textarea id="<?= $field ?>" name="<?= $field ?>" class="form-textarea" rows="<?= $key === 'subtitle' || str_ends_with($key, 'Description') || $key === 'whatsappMessage' ? 3 : 1 ?>"><?= htmlspecialchars($s[$field] ?? $homepageDefaults[$key]) ?></textarea>
+                        <textarea id="<?= $field ?>" name="<?= $field ?>" class="form-textarea" rows="<?= $key === 'subtitle' || substr($key, -11) === 'Description' || $key === 'whatsappMessage' ? 3 : 1 ?>"><?= htmlspecialchars($s[$field] ?? $homepageDefaults[$key]) ?></textarea>
                     </div>
                 <?php endforeach; ?>
             </div>
 
             <!-- Hero Content Card -->
             <div class="card mb-6">
-                <div class="card-header border-b border-gray-800 mb-4 pb-2">🎯 Hero İçeriği (<span x-text="activeLang.toUpperCase()"></span>)</div>
+                <div class="card-header border-b border-gray-800 mb-4 pb-2">Hero İçeriği</div>
                 
                 <?php foreach ($languages as $code => $name): 
                     $suffix = ($code === 'tr') ? '' : '_' . $code;
                 ?>
-                <div x-show="activeLang === '<?php echo $code; ?>'" :dir="activeLang === 'ar' ? 'rtl' : 'ltr'">
+                <details dir="<?= $code === 'ar' ? 'rtl' : 'ltr' ?>">
+                    <summary><?= htmlspecialchars($name) ?></summary>
                     <div class="form-group">
                         <label class="form-label">Başlık (<?php echo $name; ?>)</label>
                         <input type="text" name="hero_title<?php echo $suffix; ?>" class="form-input" value="<?php echo htmlspecialchars($s['hero_title' . $suffix] ?? ''); ?>">
@@ -129,7 +120,7 @@ $s = getSettings();
                         <label class="form-label">Buton Yazısı (<?php echo $name; ?>)</label>
                         <input type="text" name="hero_button_text<?php echo $suffix; ?>" class="form-input" value="<?php echo htmlspecialchars($s['hero_button_text' . $suffix] ?? ''); ?>">
                     </div>
-                </div>
+                </details>
                 <?php endforeach; ?>
 
                 <div class="form-group pt-4 border-t border-gray-800">
@@ -155,10 +146,11 @@ $s = getSettings();
                             <?php foreach ($languages as $code => $name): 
                                 $suffix = ($code === 'tr') ? '' : '_' . $code;
                             ?>
-                            <div x-show="activeLang === '<?php echo $code; ?>'">
+                            <details>
+                                <summary><?= htmlspecialchars($name) ?></summary>
                                 <label class="form-label">Etiket (<?php echo $name; ?>)</label>
                                 <input type="text" name="stats_<?php echo $i; ?>_label<?php echo $suffix; ?>" class="form-input" value="<?php echo htmlspecialchars($s["stats_{$i}_label" . $suffix] ?? ''); ?>">
-                            </div>
+                            </details>
                             <?php endforeach; ?>
                         </div>
                     </div>

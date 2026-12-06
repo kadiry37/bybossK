@@ -572,7 +572,10 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
           <ul className="ml">
             {currentNavLinks.map((link, idx) => (
               <li key={idx}>
-                <div
+                <button
+                  type="button"
+                  aria-expanded={link.dropdown ? openDropdown === link.name : undefined}
+                  aria-controls={link.dropdown ? `mp${idx}` : undefined}
                   className={`ml-a ${openDropdown === link.name ? 'act' : ''}`}
                   onClick={() => {
                     if (link.dropdown) {
@@ -587,7 +590,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
                   {link.dropdown && (
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                   )}
-                </div>
+                </button>
                 {link.dropdown && (
                   <div className={`ml-s ${openDropdown === link.name ? 'open' : ''}`} id={`mp${idx}`}>
                     {link.dropdown.map((sub, sidx) => (
@@ -597,7 +600,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
                         {sub.image && sub.href.includes('/urunler/?kategori=') && (
-                          <img src={sub.image} alt="" loading="lazy" className="mb-2 h-24 w-full rounded object-contain" />
+                          <img src={sub.image} alt="" loading="lazy" className="mb-2 h-14 w-full rounded object-contain" />
                         )}
                         {sub.name}
                       </a>
