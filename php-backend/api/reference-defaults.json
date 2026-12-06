@@ -1,9 +1,9 @@
 [
   {
-    "name": "Mahsun Usta – Yeşilköy Tarihi Tren Garı",
-    "image": "/reference-logos/mahsun-usta.png",
+    "name": "Mahsun Usta Yeşilköy",
+    "image": "/reference-logos/mahsun-usta-yesilkoy.webp",
     "url": "https://mahsunusta.com/",
-    "description": ""
+    "description": "Tarihi Tren Garı"
   },
   {
     "name": "Anadolu Sigorta",
@@ -87,12 +87,6 @@
     "name": "01 Ocakbaşı Alper Gültekin",
     "image": "/reference-logos/01-ocakbasi.jpg",
     "url": "/proje/alper-gultekin-01-restaurant/",
-    "description": ""
-  },
-  {
-    "name": "Etik Et Kasap Izgara",
-    "image": "",
-    "url": "/proje/etik-et-kasap-izgara-atasehir/",
     "description": ""
   },
   {

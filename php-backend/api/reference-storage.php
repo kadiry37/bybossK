@@ -37,6 +37,13 @@ function initializeReferences(PDO $db): void {
                 }
             }
         }
+        $marker->execute(['homepage_references_mahsun_yesilkoy']);
+        if ($marker->rowCount()) {
+            $update = $db->prepare("UPDATE references_list SET name_tr = ?, image = ?, description_tr = COALESCE(NULLIF(description_tr, ''), ?) WHERE name_tr = ? OR (website_url = ? AND image = ?)");
+            $update->execute(['Mahsun Usta Yeşilköy', '/reference-logos/mahsun-usta-yesilkoy.webp', 'Tarihi Tren Garı', 'Mahsun Usta – Yeşilköy Tarihi Tren Garı', 'https://mahsunusta.com/', '/reference-logos/mahsun-usta.png']);
+            $hide = $db->prepare("UPDATE references_list SET status = 0 WHERE name_tr = ? AND website_url = ?");
+            $hide->execute(['Etik Et Kasap Izgara', '/proje/etik-et-kasap-izgara-atasehir/']);
+        }
         $db->commit();
     } catch (Throwable $error) {
         $db->rollBack();
