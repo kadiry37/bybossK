@@ -201,7 +201,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                     </div>
                   </div>
                   <div className="cube-face cube-back absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
-                    <img src="/hero-by-boss-logo.jpg" alt="By Boss Mimarlık" width="1024" height="1024" decoding="async" className="h-full w-full object-contain" />
+                    <img src="/hero-by-boss-logo-1024.webp" alt="By Boss Mimarlık" width="1024" height="1024" decoding="async" className="h-full w-full object-contain" />
                   </div>
                   <div className="cube-face cube-left absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
                     <div className="flex-1 min-h-0 relative">
