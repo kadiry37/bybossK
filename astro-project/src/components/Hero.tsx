@@ -201,14 +201,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                     </div>
                   </div>
                   <div className="cube-face cube-back absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
-                    <div className="flex-1 relative text-center flex flex-col items-center justify-center p-5 sm:p-7">
-                      <div className="text-gold-500 font-bold text-4xl md:text-5xl font-fh animate-pulse">
-                        {stats[lang === 'tr' ? 1 : 0]?.value || '500+'}
-                      </div>
-                      <div className="text-noir-700 text-[13px] mt-2 uppercase tracking-[0.2em] font-bold">
-                        {stats[lang === 'tr' ? 1 : 0]?.label || 'Tamamlanan Proje'}
-                      </div>
-                    </div>
+                    <img src="/hero-by-boss-logo.jpg" alt="By Boss Mimarlık" width="1024" height="1024" decoding="async" className="h-full w-full object-contain" />
                   </div>
                   <div className="cube-face cube-left absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
                     <div className="flex-1 min-h-0 relative">
