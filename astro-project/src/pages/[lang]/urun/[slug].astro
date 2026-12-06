@@ -3,16 +3,16 @@ import Layout from '../../../layouts/Layout.astro';
 import Navbar from '../../../components/Navbar';
 import Footer from '../../../components/Footer';
 import ProductView from '../../../components/ProductView';
-import { getSettings, getNavigation, getProducts } from '../../../lib/api';
+import RelatedCatalog from '../../../components/RelatedCatalog.astro';
+import { getRelatedCatalog, rankRelated } from '../../../lib/related-catalog';
+import { getSettings, getNavigation } from '../../../lib/api';
 
 export async function getStaticPaths() {
   try {
-    const [productsTr, productsEn, productsAr] = await Promise.all([
-      getProducts(undefined, 'tr'),
-      getProducts(undefined, 'en'),
-      getProducts(undefined, 'ar')
-    ]);
-    
+    const languages = ['tr', 'en', 'ar'] as const;
+    const catalogs = await Promise.all(languages.map(language => getRelatedCatalog(language)));
+    const [productsTr, productsEn, productsAr] = catalogs.map(catalog => catalog.products);
+
     // Create a map by ID for cross-language lookup
     const idMap: Record<number, any> = {};
     const processProducts = (list: any[], l: string) => {
@@ -27,7 +27,7 @@ export async function getStaticPaths() {
     processProducts(productsAr, 'ar');
 
     const paths = [];
-    const buildPath = (list: any[], l: string) => {
+    const buildPath = (list: typeof productsTr, l: typeof languages[number], index: number) => {
       if (!list || !Array.isArray(list)) return;
       list.forEach(p => {
         const mappings: Record<string, string> = {};
@@ -36,28 +36,26 @@ export async function getStaticPaths() {
            if (idMap[p.id].en) mappings.en = `/en/urun/${idMap[p.id].en}/`;
            if (idMap[p.id].ar) mappings.ar = `/ar/urun/${idMap[p.id].ar}/`;
         }
-        paths.push({ params: { lang: l, slug: p.slug }, props: { product: { ...p, langMappings: mappings } } });
+        paths.push({ params: { lang: l, slug: p.slug }, props: { product: { ...p, langMappings: mappings }, relatedProducts: rankRelated(p, "products", list, "products"), relatedProjects: rankRelated(p, "products", catalogs[index].projects, "projects") } });
       });
     };
 
-    buildPath(productsTr, 'tr');
-    buildPath(productsEn, 'en');
-    buildPath(productsAr, 'ar');
+    languages.forEach((language, index) => buildPath(catalogs[index].products, language, index));
 
     if (paths.length === 0) {
-      return [{ params: { lang: 'tr', slug: '_placeholder' }, props: { product: null } }];
+      return [{ params: { lang: 'tr', slug: '_placeholder' }, props: { product: null, relatedProducts: [], relatedProjects: [] } }];
     }
     return paths;
   } catch (e) {
     console.error("StaticPaths Error:", e);
-    return [{ params: { lang: 'tr', slug: '_placeholder' }, props: { product: null } }];
+    return [{ params: { lang: 'tr', slug: '_placeholder' }, props: { product: null, relatedProducts: [], relatedProjects: [] } }];
   }
 }
 
 const { lang, slug } = Astro.params;
 const langPrefix = lang === 'tr' ? '' : `/${lang}`;
 
-const { product } = Astro.props;
+const { product, relatedProducts, relatedProjects } = Astro.props;
 const productCode = typeof product?.seriesLabel === 'string' ? product.seriesLabel.trim() : '';
 const structuredSku = /^BYB-[A-Z0-9-]+$/i.test(productCode) ? productCode : undefined;
 const priceText = String(product?.price ?? '').trim();
@@ -206,6 +204,8 @@ const hreflangs = product?.langMappings ? Object.entries(product.langMappings).m
     <div class="pt-24 lg:pt-32">
         <ProductView homepageText={settingsData?.homepageText} client:load product={product || null} lang={lang} />
     </div>
+
+    {product && <RelatedCatalog lang={lang} products={relatedProducts} projects={relatedProjects} />}
 
     <Footer client:visible data={settingsData} navData={navData?.footer} lang={lang} />
 

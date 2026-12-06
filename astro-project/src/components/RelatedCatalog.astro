@@ -1,0 +1,46 @@
+---
+import type { RelatedCard } from '../lib/related-catalog';
+
+interface Props {
+  lang?: string;
+  products?: RelatedCard[];
+  projects?: RelatedCard[];
+}
+
+const { lang, products = [], projects = [] } = Astro.props;
+const labels = {
+  tr: { products: 'Benzer Ürünler', projects: 'Benzer Projeler', allProducts: 'Tüm ürünleri incele', allProjects: 'Tüm projeleri incele' },
+  en: { products: 'Similar Products', projects: 'Similar Projects', allProducts: 'Browse all products', allProjects: 'Browse all projects' },
+  ar: { products: 'منتجات مشابهة', projects: 'مشاريع مشابهة', allProducts: 'تصفح جميع المنتجات', allProjects: 'تصفح جميع المشاريع' },
+};
+const language = lang === 'en' || lang === 'ar' ? lang : 'tr';
+const copy = labels[language];
+const prefix = language === 'tr' ? '' : `/${language}`;
+const groups = [
+  { key: 'products', title: copy.products, browse: copy.allProducts, items: products, detail: 'urun', list: 'urunler' },
+  { key: 'projects', title: copy.projects, browse: copy.allProjects, items: projects, detail: 'proje', list: 'projeler' },
+];
+---
+
+<div class="mx-auto max-w-7xl space-y-10 px-4 pb-16 pt-4 sm:px-6 lg:px-8">
+  {groups.map(({ key, title, browse, items, detail, list }) => (
+    <section aria-labelledby={`related-${key}`} class="border-t border-black/10 pt-8">
+      <div class="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id={`related-${key}`} class="text-2xl font-semibold tracking-tight text-[#252017]">{title}</h2>
+        <a href={`${prefix}/${list}/`} class="rounded-sm text-sm font-semibold text-[#74521b] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{browse}</a>
+      </div>
+      {items.length > 0 && (
+        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map(item => (
+            <li class="min-w-0">
+              <a href={`${prefix}/${detail}/${encodeURIComponent(item.slug)}/`} class="group block h-full overflow-hidden rounded-lg border border-black/10 bg-white shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#74521b]">
+                {item.mainImage && <img src={item.mainImage} alt="" width="640" height="360" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />}
+                <span class="block break-words p-4 font-medium text-[#252017] group-hover:underline">{item.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  ))}
+</div>

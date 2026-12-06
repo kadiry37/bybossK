@@ -3,36 +3,52 @@ import Layout from '../../../layouts/Layout.astro';
 import Navbar from '../../../components/Navbar';
 import Footer from '../../../components/Footer';
 import ProjectView from '../../../components/ProjectView';
-import { getSettings, getNavigation, getProjects } from '../../../lib/api';
+import RelatedCatalog from '../../../components/RelatedCatalog.astro';
+import { getRelatedCatalog, rankRelated } from '../../../lib/related-catalog';
+import { getSettings, getNavigation } from '../../../lib/api';
 import { ArrowLeft, MapPin, Calendar, Tag, Share2 } from 'lucide-react';
 
 export async function getStaticPaths() {
   try {
-    const [projectsTr, projectsEn, projectsAr] = await Promise.all([
-      getProjects(undefined, undefined, 'tr'),
-      getProjects(undefined, undefined, 'en'),
-      getProjects(undefined, undefined, 'ar')
-    ]);
-    
-    const paths = [];
-    if (projectsTr && Array.isArray(projectsTr)) projectsTr.forEach(p => paths.push({ params: { lang: 'tr', slug: p.slug }, props: { project: p } }));
-    if (projectsEn && Array.isArray(projectsEn)) projectsEn.forEach(p => paths.push({ params: { lang: 'en', slug: p.slug }, props: { project: p } }));
-    if (projectsAr && Array.isArray(projectsAr)) projectsAr.forEach(p => paths.push({ params: { lang: 'ar', slug: p.slug }, props: { project: p } }));
-    
+    const languages = ['tr', 'en', 'ar'] as const;
+    const catalogs = await Promise.all(languages.map(language => getRelatedCatalog(language)));
+    const paths = languages.flatMap((language, index) => {
+      const { projects, products } = catalogs[index];
+      return projects.map(project => {
+        const langMappings: Record<string, string> = {};
+        languages.forEach((otherLanguage, otherIndex) => {
+          const translated = catalogs[otherIndex].projects.find(item => item.id === project.id);
+          if (translated) {
+            const prefix = otherLanguage === 'tr' ? '' : `/${otherLanguage}`;
+            langMappings[otherLanguage] = `${prefix}/proje/${translated.slug}/`;
+          }
+        });
+        return {
+          params: { lang: language, slug: project.slug },
+          props: {
+            project,
+            langMappings,
+            relatedProducts: rankRelated(project, 'projects', products, 'products'),
+            relatedProjects: rankRelated(project, 'projects', projects, 'projects'),
+          },
+        };
+      });
+    });
+
     if (paths.length === 0) {
-      return [{ params: { lang: 'tr', slug: '_placeholder' }, props: { project: null } }];
+      return [{ params: { lang: 'tr', slug: '_placeholder' }, props: { project: null, langMappings: {}, relatedProducts: [], relatedProjects: [] } }];
     }
     return paths;
   } catch (e) {
     console.error("Projects StaticPaths Error:", e);
-    return [{ params: { lang: 'tr', slug: '_placeholder' }, props: { project: null } }];
+    return [{ params: { lang: 'tr', slug: '_placeholder' }, props: { project: null, langMappings: {}, relatedProducts: [], relatedProjects: [] } }];
   }
 }
 
 const { lang, slug } = Astro.params;
 const langPrefix = lang === 'tr' ? '' : `/${lang}`;
 
-const { project } = Astro.props;
+const { project, relatedProducts, relatedProjects, langMappings = {} } = Astro.props;
 const suffix = lang === 'tr' ? '' : `_${lang}`;
 
 let settingsData = null;
@@ -42,28 +58,6 @@ try {
   settingsData = await getSettings(lang);
   navData = await getNavigation(lang);
 } catch (e) {}
-
-let projectsAllTr = [], projectsAllEn = [], projectsAllAr = [];
-try {
-  [projectsAllTr, projectsAllEn, projectsAllAr] = await Promise.all([
-    getProjects(undefined, undefined, 'tr'),
-    getProjects(undefined, undefined, 'en'),
-    getProjects(undefined, undefined, 'ar')
-  ]);
-} catch (e) {
-  console.error("Failed to fetch projects for lang mapping:", e);
-}
-
-const langMappings: Record<string, string> = {};
-if (project) {
-  const trItem = projectsAllTr?.find(s => s.id === project.id);
-  const enItem = projectsAllEn?.find(s => s.id === project.id);
-  const arItem = projectsAllAr?.find(s => s.id === project.id);
-  
-  if (trItem) langMappings.tr = `/proje/${trItem.slug}/`;
-  if (enItem) langMappings.en = `/en/proje/${enItem.slug}/`;
-  if (arItem) langMappings.ar = `/ar/proje/${arItem.slug}/`;
-}
 
 const hreflangs = langMappings ? Object.entries(langMappings).map(([l, href]) => ({
   lang: l,
@@ -136,6 +130,8 @@ const projectImage = project?.mainImage ? (project.mainImage.startsWith('http') 
     <div class="pt-24 lg:pt-32 pb-16">
         <ProjectView client:load project={project || null} lang={lang} />
     </div>
+
+    {project && <RelatedCatalog lang={lang} products={relatedProducts} projects={relatedProjects} />}
 
     <Footer client:load data={settingsData} navData={navData?.footer} lang={lang} />
 
