@@ -53,7 +53,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
-  const navRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   // State for data (use props if provided, otherwise fetch)
   const [navData, setNavData] = useState<any[]>(initialNavData || []);
@@ -153,12 +153,21 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
   }, []);
 
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
+    if (!isMobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const desktop = window.matchMedia('(min-width: 1101px)');
+    const closeOnDesktop = () => { if (desktop.matches) setIsMobileMenuOpen(false); };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener('change', closeOnDesktop);
+      window.removeEventListener('keydown', closeOnEscape);
+    };
   }, [isMobileMenuOpen]);
 
   // Fetch data from API if not provided via props
@@ -324,13 +333,13 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
         <div className="tb">
           <div className="cx flex items-center justify-between w-full h-full" style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
             <div className="tb-l flex items-center gap-6">
-              <a href={`tel:${phone.replace(/\s/g, '')}`} className="tb-a flex items-center gap-1.5 whitespace-nowrap">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.11 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              <a href={`tel:${phone.replace(/\s/g, '')}`} className="tb-a tb-phone flex items-center gap-1.5 whitespace-nowrap">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.11 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
                 <span dir="ltr" style={{ unicodeBidi: 'plaintext' }}>{phone}</span>
               </a>
               <div className="tb-sep h-3 w-px bg-white/10"></div>
-              <a href={`mailto:${email}`} className="tb-a flex items-center gap-1.5 whitespace-nowrap">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+              <a href={`mailto:${email}`} className="tb-a tb-email flex items-center gap-1.5 whitespace-nowrap">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
                 <span>{email}</span>
               </a>
             </div>
@@ -358,8 +367,8 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
                 )}
               </div>
               <div className="tb-sep h-3 w-px bg-white/10"></div>
-              <span className="tb-a tb-address">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span className="tb-a tb-address" title={address}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span>{address}</span>
               </span>
             </div>
@@ -460,7 +469,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
                                   <img src={link.dropdown[0].image} alt={link.dropdown[0].name} />
                                 ) : (
                                   <div className="mm-ph" style={{background: 'linear-gradient(135deg,#111,#000)'}}>
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
                                   </div>
                                 )}
                               </div>
@@ -476,7 +485,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
                                         ? (currentLang === 'en' ? 'All Services' : (currentLang === 'ar' ? 'جميع الخدمات' : 'Tüm Hizmetler'))
                                         : (currentLang === 'en' ? 'All Products' : (currentLang === 'ar' ? 'جميع المنتجات' : 'Tüm Ürünler'))
                                     }
-                                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                                  </a>
                                </div>
                             </>
@@ -495,7 +504,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
                                   <img src={item.image} alt={item.name} />
                                 ) : (
                                   <div className="mm-ph">
-                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                                       <rect x="3" y="8" width="18" height="8" rx="1.5"/><line x1="8" y1="8" x2="8" y2="16"/><line x1="16" y1="8" x2="16" y2="16"/>
                                     </svg>
                                   </div>
@@ -506,7 +515,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
                                 <div className="mc-d">{item.description}</div>
                               </div>
                               <div className="mc-arr">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                               </div>
                             </a>
                           ))}
@@ -528,7 +537,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
           <SiteSearch lang={currentLang} products={productsData} projects={projectsData} services={servicesData} />
           <a href="#" className="cta-n" onClick={(e) => { e.preventDefault(); setIsQuoteModalOpen(true); }} aria-label={currentLang === 'en' ? 'Get Quote Request' : (currentLang === 'ar' ? 'طلب عرض سعر' : 'Teklif Alın')}>
             {currentLang === 'en' ? 'Get Quote' : (currentLang === 'ar' ? 'احصل على عرض' : 'Teklif Al')}
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
           <button
             className="mt"
@@ -554,7 +563,9 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
         className={`mp ${isMobileMenuOpen ? 'open' : ''}`}
         role="dialog"
         aria-label="Mobil navigasyon"
+        aria-modal={isMobileMenuOpen || undefined}
         aria-hidden={!isMobileMenuOpen}
+        inert={!isMobileMenuOpen}
       >
         <div className="mp-h">
           <a href={currentLang === 'tr' ? '/' : `/${currentLang}/`} className="logo">
@@ -563,7 +574,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
             </div>
           </a>
           <button className="mp-x" aria-label="Kapat" onClick={() => setIsMobileMenuOpen(false)}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
         <nav aria-label="Mobil menü">
@@ -586,7 +597,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
                 >
                   {link.name}
                   {link.dropdown && (
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                   )}
                 </button>
                 {link.dropdown && (

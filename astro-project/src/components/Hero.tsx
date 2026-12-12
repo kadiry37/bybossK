@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Pause, Play, X } from 'lucide-react';
 import homepageDefaults from '../../../php-backend/api/homepage-text.json';
 
 // Yardımcı fonksiyon: Resim yollarını tam URL'e çevirir
@@ -49,7 +49,7 @@ function splitBrandName(name: string): [string, string] {
 
 export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
   const suffix = lang === 'tr' ? '' : `_${lang}`;
-  const phone = data?.contact?.phone || '0 532 567 4537';
+  const phone = settingsData?.contact?.phone || data?.contact?.phone || '0 532 567 4537';
 
   const logoPath = settingsData?.general?.logo || '';
   const logoUrl = logoPath ? (logoPath.startsWith('http') ? logoPath : `https://bybossmimarlik.com${logoPath.startsWith('/') ? '' : '/'}${logoPath}`) : '';
@@ -83,6 +83,16 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
   ] : heroData.stats;
   const [brandFirst, brandSecond] = splitBrandName(heroData.title);
   const [videoOpen, setVideoOpen] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [motionOverride, setMotionOverride] = useState<boolean | null>(null);
+  const cubeRunning = motionOverride ?? !reduceMotion;
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduceMotion(preference.matches);
+    sync();
+    preference.addEventListener('change', sync);
+    return () => preference.removeEventListener('change', sync);
+  }, []);
 
   const img0 = heroData.images[0] || defaultHero.images[0];
   const img1 = heroData.images[1] || img0;
@@ -177,9 +187,9 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
           </div>
 
           {/* 3D Cube */}
-          <div className="relative order-1 lg:order-2 flex items-center justify-center py-8 md:py-11">
-            <div className="cube-wrapper relative z-20" style={{ perspective: '2500px', WebkitPerspective: '2500px' }}>
-              <div className="hero-cube relative preserve-3d animate-rotate-cube">
+          <div className="hero-cube-stage relative order-1 lg:order-2">
+            <div className="cube-wrapper relative z-20">
+              <div className="hero-cube relative animate-rotate-cube" data-motion={motionOverride === null ? 'auto' : motionOverride ? 'running' : 'paused'}>
                   <div className="cube-face cube-front absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
                     <div className="flex-1 min-h-0 relative">
                       <img src={img0} alt={heroData.title} loading="eager" decoding="async" width="440" height="440" className="w-full h-full object-cover opacity-100" />
@@ -225,13 +235,19 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
                   </div>
                   <div className="cube-face cube-bottom absolute inset-0 border border-noir-950/10 flex flex-col overflow-hidden">
                     <div className="flex-1 relative flex flex-col items-center justify-center p-4 sm:p-6">
-                      <div className="text-noir-950 font-bold text-[14px] font-fh uppercase tracking-wider mb-2">{lang === 'en' ? 'Contact Us' : (lang === 'ar' ? 'اتصل بنا' : 'Bize Ulaşın')}</div>
-                      <div className="text-gold-500 text-lg font-bold">{phone}</div>
+                      <div className="hero-cube-contact-label font-bold text-[14px] font-fh uppercase tracking-wider mb-2">{lang === 'en' ? 'Contact Us' : (lang === 'ar' ? 'اتصل بنا' : 'Bize Ulaşın')}</div>
+                      <div dir="ltr" className="hero-cube-contact-phone font-bold">{phone}</div>
                     </div>
                   </div>
                 </div>
               <div className="absolute bottom-[-42px] left-1/2 -translate-x-1/2 w-[220px] h-[60px] bg-gold-500/5 blur-[20px] rounded-[100%] pointer-events-none" />
             </div>
+            <button type="button" className="hero-cube-motion" onClick={() => setMotionOverride(!cubeRunning)}>
+              {cubeRunning ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+              {cubeRunning
+                ? (lang === 'en' ? 'Pause rotation' : lang === 'ar' ? 'إيقاف الدوران' : 'Dönüşü duraklat')
+                : (lang === 'en' ? 'Rotate cube' : lang === 'ar' ? 'تدوير المكعب' : 'Küpü döndür')}
+            </button>
           </div>
 
 
@@ -239,8 +255,54 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
       </div>
 
       <style>{`
-        .hero-cube { -webkit-transform-style: preserve-3d; transform-style: preserve-3d; }
-        .animate-rotate-cube { animation: heroCubeSpin 22s linear infinite; will-change: transform; }
+        .hero-cube-stage {
+          --hero-cube-size: clamp(162px, 53vw, 230px);
+          --hero-cube-depth: calc(var(--hero-cube-size) / 2);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          min-width: 0;
+          padding-top: calc(var(--hero-cube-size) * .24 + 8px);
+          gap: calc(var(--hero-cube-size) * .24 + 8px);
+        }
+        .cube-wrapper {
+          width: var(--hero-cube-size);
+          height: var(--hero-cube-size);
+          flex-shrink: 0;
+          -webkit-perspective: 1200px;
+          perspective: 1200px;
+          -webkit-perspective-origin: center;
+          perspective-origin: center;
+        }
+        .hero-cube {
+          width: 100%;
+          height: 100%;
+          -webkit-transform-style: preserve-3d;
+          transform-style: preserve-3d;
+          transform: rotateX(-15deg) rotateY(-24deg);
+        }
+        .animate-rotate-cube { animation: heroCubeSpin 22s linear infinite; }
+        .hero-cube[data-motion="paused"] { animation-play-state: paused; }
+        .hero-cube-motion {
+          position: relative;
+          z-index: 30;
+          min-height: 44px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          border-radius: 999px;
+          border: 1px solid #a98542;
+          padding: 6px 14px;
+          background: #252525;
+          color: #f7dc94;
+          font-size: 12px;
+          font-weight: 600;
+        }
+        .hero-cube-motion:focus-visible { outline: 2px solid #a98542; outline-offset: 3px; }
+        .hero-cube-contact-label { color: #e3e6ed; }
+        .hero-cube-contact-phone { color: #f5d38a; font-size: clamp(14px, 3.5vw, 18px); white-space: nowrap; }
         .animate-rotate-slow { animation: rotateSlow 36s linear infinite; }
         .animate-rotate-slow-reverse { animation: rotateSlow 52s linear infinite reverse; }
         .animate-pulse-slow { animation: pulseSlow 4s ease-in-out infinite; }
@@ -248,21 +310,25 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
         .animate-orb-float-2 { animation: oF2 28s ease-in-out infinite; }
         @keyframes oF1 { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(-30px,40px) scale(1.06)} 66%{transform:translate(20px,-22px) scale(0.94)} }
         @keyframes oF2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,-30px) scale(1.07)} }
-        @keyframes heroCubeSpin { 0%{transform:rotateX(-15deg) rotateY(0deg)} 100%{transform:rotateX(-15deg) rotateY(360deg)} }
+        @keyframes heroCubeSpin { from{transform:rotateX(-15deg) rotateY(-24deg)} to{transform:rotateX(-15deg) rotateY(336deg)} }
         @keyframes rotateSlow { from{transform:rotateX(60deg) rotateZ(0deg)} to{transform:rotateX(60deg) rotateZ(360deg)} }
         .hero-cube > .cube-face {
           width: 100%;
           height: 100%;
           -webkit-backface-visibility: hidden;
           backface-visibility: hidden; background: rgba(10,10,10,0.95); border: 1px solid rgba(255,255,255,0.1); }
-        .hero-cube {
-          --hero-cube-size: clamp(165px, 53vw, 208px);
-          --hero-cube-depth: calc(var(--hero-cube-size) / 2);
-          width: var(--hero-cube-size);
-          height: var(--hero-cube-size);
+        .hero-cube > .cube-face img {
+          -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+        }
+        @media (max-width: 767px) {
+          .hero-cube .hero-cube-caption { padding: .5rem .65rem; }
+          .hero-cube .hero-cube-title { font-size: .65rem; line-height: 1.2; }
+          .hero-cube .hero-cube-subtitle { font-size: .56rem; line-height: 1.2; }
         }
         @media (min-width: 768px) {
-          .hero-cube { --hero-cube-size: 300px; }
+          .hero-cube-stage { --hero-cube-size: 300px; }
+          .cube-wrapper { -webkit-perspective: 2500px; perspective: 2500px; }
         }
         .hero-cube .cube-front { transform: translateZ(var(--hero-cube-depth)); }
         .hero-cube .cube-back { transform: rotateY(180deg) translateZ(var(--hero-cube-depth)); }
@@ -271,7 +337,7 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
         .hero-cube .cube-top { transform: rotateX(90deg) translateZ(var(--hero-cube-depth)); }
         .hero-cube .cube-bottom { transform: rotateX(-90deg) translateZ(var(--hero-cube-depth)); }
         @media (prefers-reduced-motion: reduce) {
-          .hero-cube.animate-rotate-cube { animation: none; }
+          .hero-cube[data-motion="auto"] { animation-play-state: paused; }
         }
       `}</style>
     </section>

@@ -64,14 +64,14 @@ export default function SiteSearch({ lang, products, projects, services }: {
     <>
       <button ref={trigger} type="button" aria-label={title} aria-haspopup="dialog"
         onClick={() => { dialog.current?.showModal(); input.current?.focus(); }}
-        className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-[#e2c47a] bg-[#252525] px-3 text-sm font-bold text-[#f7dc94] shadow-sm transition-colors hover:bg-[#3b3832] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b48b36]">
+        className="site-search-trigger inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-[#e2c47a] bg-[#252525] px-3 text-sm font-bold text-[#f7dc94] shadow-sm transition-colors hover:bg-[#3b3832] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b48b36]">
         <Search size={18} aria-hidden="true" />
         <span className="hidden 2xl:inline">{button}</span>
       </button>
       <dialog ref={dialog} aria-labelledby={id} dir={lang === 'ar' ? 'rtl' : 'ltr'}
         onClose={() => trigger.current?.focus()}
         onClick={event => { if (event.currentTarget === event.target) dialog.current?.close(); }}
-        className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-2xl border border-[#dec27e] bg-[#252525] p-0 text-[#f1f0ed] shadow-2xl backdrop:bg-black/65">
+        className="site-search-dialog m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-2xl border border-[#dec27e] bg-[#252525] p-0 text-[#f1f0ed] shadow-2xl backdrop:bg-black/65">
         <section className="p-4 sm:p-6">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 id={id} className="text-xl font-bold text-[#f7dc94]">{title}</h2>
