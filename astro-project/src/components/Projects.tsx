@@ -14,7 +14,7 @@ export default function Projects({ data, lang = 'tr', isHomePage = false }: { da
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
 
-  const itemsPerPage = 12;
+  const itemsPerPage = 6;
 
   const categories = [
     { id: 'all', label: lang === 'en' ? 'All' : lang === 'ar' ? 'الكل' : 'Tümü' },
