@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { getBlogPosts, type BlogPostData } from '../lib/api';
 
 export default function BlogList(props: any) {
+  const lang = props?.lang || 'tr';
   const rawData = props && props.data;
   const posts: BlogPostData[] = Array.isArray(rawData) ? rawData : [];
   
@@ -14,7 +15,7 @@ export default function BlogList(props: any) {
   if (posts.length === 0) {
     return (
       <div className="container mx-auto px-6 py-24 text-center">
-        <p className="text-noir-700 italic">Yakında yeni blog yazıları eklenecektir.</p>
+        <p className="text-noir-700 italic">{lang === 'en' ? 'New blog posts will be added soon.' : lang === 'ar' ? 'ستضاف مقالات جديدة قريبًا.' : 'Yakında yeni blog yazıları eklenecektir.'}</p>
       </div>
     );
   }
@@ -65,8 +66,8 @@ export default function BlogList(props: any) {
               <div className="flex items-center gap-3 text-[10px] text-noir-700 font-bold uppercase tracking-widest mb-4">
                 <span>
                   {post.published_at && post.published_at !== "0000-00-00 00:00:00" 
-                    ? new Date(post.published_at.replace(/-/g, "/")).toLocaleDateString('tr-TR') 
-                    : 'YAKINDA'}
+                    ? new Date(post.published_at.replace(/-/g, "/")).toLocaleDateString(lang === 'ar' ? 'ar-SA-u-ca-gregory' : lang === 'en' ? 'en-GB' : 'tr-TR') 
+                    : (lang === 'en' ? 'COMING SOON' : lang === 'ar' ? 'قريبًا' : 'YAKINDA')}
                 </span>
                 <span className="w-1 h-1 bg-noir-600 rounded-full"></span>
                 <span>{post.author || 'By Boss Mimarlık Mobilya'}</span>
@@ -81,7 +82,7 @@ export default function BlogList(props: any) {
               </p>
               
               <div className="flex items-center gap-2 metal-gold-ink text-xs font-bold uppercase tracking-widest">
-                Yazıyı Oku (Güncel)
+                {lang === 'en' ? 'Read Article' : lang === 'ar' ? 'اقرأ المقال' : 'Yazıyı Oku (Güncel)'}
                 <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>

@@ -1,6 +1,7 @@
 'use client';
 
 import homepageDefaults from '../../../php-backend/api/homepage-text.json';
+import homepageLocales from '../../../php-backend/api/homepage-text-locales.json';
 import { useState } from 'react';
 import { Building2, Home, Armchair, MessageSquare, ArrowRight, BriefcaseBusiness, PanelsTopLeft, Trees, Layers3 } from 'lucide-react';
 import QuoteModal from './QuoteModal';
@@ -58,7 +59,7 @@ const featuredSlugs = [
 ];
 
 export default function Services({ data, lang = 'tr', isHomePage = false, homepageText }: { data?: any[], lang?: string, isHomePage?: boolean, homepageText?: Partial<typeof homepageDefaults> }) {
-  const homepage = { ...homepageDefaults, ...homepageText };
+  const homepage = { ...homepageDefaults, ...(lang === 'en' || lang === 'ar' ? homepageLocales[lang] : {}), ...homepageText };
   const services: any[] = Array.isArray(data) ? data : (data?.data && Array.isArray(data.data) ? data.data : []);
   const language = lang === 'ar' || lang === 'en' ? lang : 'tr';
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
@@ -76,7 +77,7 @@ export default function Services({ data, lang = 'tr', isHomePage = false, homepa
     name: service.name,
     shortDescription: service.shortDescription,
     portfolio: false,
-    featured: featuredSlugs.includes(service.slug),
+    featured: featuredSlugs.includes(service.slugs?.tr || service.slug),
   }));
   const allCards = [...portfolioCards, ...serviceCards];
   const totalPages = Math.ceil(allCards.length / itemsPerPage);
@@ -169,18 +170,13 @@ export default function Services({ data, lang = 'tr', isHomePage = false, homepa
 
         <div id="project-contact" className="scroll-mt-36 mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-gold-400 bg-gold-400 p-4 md:p-6 lg:flex-row lg:items-center" style={{ backgroundImage: "var(--metal-gold-surface)" }}>
           <div>
-            <h3 className="font-serif text-xl lg:text-2xl font-bold text-[#08152c] mb-2">{lang === "en" ? "Let's Work Together" : (lang === "ar" ? "لنعمل معا" : homepage.projectTitle)}</h3>
-            <p className="text-[#08152c] text-base md:text-lg">{lang === "en" ? "Contact us now for free consultation." : (lang === "ar" ? "اتصل بنا الآن للحصول على استشارة مجانية." : homepage.projectDescription)}</p>
+            <h3 className="font-serif text-xl lg:text-2xl font-bold text-[#08152c] mb-2">{homepage.projectTitle}</h3>
+            <p className="text-[#08152c] text-base md:text-lg">{homepage.projectDescription}</p>
           </div>
-          {lang === 'tr' ? <div className="flex shrink-0 flex-col gap-2">
-            <a className="rounded-xl bg-[#08152c] px-5 py-3 font-bold text-white" href={`https://wa.me/905325674537?text=${encodeURIComponent('Merhaba By Boss Mimarlık, projem için fotoğraf ve ölçü paylaşmak istiyorum.')}`}>{homepage.projectWhatsapp}</a>
+          <div className="flex shrink-0 flex-col gap-2">
+            <a className="rounded-xl bg-[#08152c] px-5 py-3 font-bold text-white" href={`https://wa.me/905325674537?text=${encodeURIComponent(lang === 'en' ? 'Hello By Boss Mimarlık, I would like to share photos and dimensions for my project.' : lang === 'ar' ? 'مرحبًا، أود مشاركة صور وقياسات مشروعي.' : 'Merhaba By Boss Mimarlık, projem için fotoğraf ve ölçü paylaşmak istiyorum.')}`}>{homepage.projectWhatsapp}</a>
             <a className="rounded-xl border border-[#08152c] px-5 py-3 font-bold text-[#08152c]" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('By Boss Mimarlık Tibet Sokak 4/A Yukarı Dudullu Ümraniye İstanbul')}`}>{homepage.projectDirections}</a>
-          </div> : <button
-            onClick={() => setIsQuoteModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#08152c] px-6 py-3.5 font-bold text-white transition-colors hover:bg-[#172c4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            {lang === 'en' ? 'Book Appointment' : (lang === 'ar' ? 'حجز موعد' : 'Randevu Al')} <ArrowRight className="w-5 h-5" />
-          </button>}
+          </div>
         </div>
       </div>
       

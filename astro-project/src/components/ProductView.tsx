@@ -1,6 +1,7 @@
 'use client';
 
 import homepageDefaults from '../../../php-backend/api/homepage-text.json';
+import homepageLocales from '../../../php-backend/api/homepage-text-locales.json';
 import { useState, useEffect } from 'react';
 import { BadgeCheck, Info, Package, ArrowRight, Share2, ClipboardCheck, ZoomIn, HelpCircle, Wrench } from 'lucide-react';
 import ImageLightbox from './ImageLightbox';
@@ -9,7 +10,7 @@ import { getProduct } from '../lib/api';
 import { parseMarkdown } from '../lib/utils';
 
 export default function ProductView({ product, lang = 'tr', homepageText }: { product?: any, lang?: string, homepageText?: Partial<typeof homepageDefaults> }) {
-  const homepage = { ...homepageDefaults, ...homepageText };
+  const homepage = { ...homepageDefaults, ...(lang === 'en' || lang === 'ar' ? homepageLocales[lang] : {}), ...homepageText };
   const suffix = lang === 'tr' ? '' : `_${lang}`;
 
   const [lightbox, setLightbox] = useState({ isOpen: false, index: 0 });
@@ -197,11 +198,11 @@ export default function ProductView({ product, lang = 'tr', homepageText }: { pr
             </div>
           )}
 
-          {lang === 'tr' && (() => {
+          {(() => {
             const isClip = ['metal-deck-klips', 'plastik-deck-klips'].includes(product.category);
             const customCategories = ['ic-mekan-mobilyalari', 'ofis-ticari-mobilyalar', 'dis-mekan-mobilyalari', 'ahsap-yapilar-kaplamalar', 'kompozit-zemin-kaplamalari', 'piknik-masalari', 'kitaplik-ve-raflar', 'tv-uniteleri', 'servis-koseleri', 'koltuk-ve-oturma-gruplari', 'konsol-ve-dresuarlar', 'sehpalar'];
             if (!isClip && !customCategories.includes(product.category)) return null;
-            const message = isClip
+            const message = lang === 'en' ? (isClip ? `Hello By Boss Mimarlık, I need a clip quantity calculation and quote for ${product.name}. Area: … m².` : `Hello By Boss Mimarlık, I would like a quote for ${product.name} and can share photos and dimensions.`) : lang === 'ar' ? (isClip ? `مرحبًا، أريد حساب عدد المشابك وعرض سعر للمنتج ${product.name}. المساحة: … م².` : `مرحبًا، أود عرض سعر للمنتج ${product.name} وسأشارك الصور والقياسات.`) : isClip
               ? `Merhaba By Boss Mimarlık, ${product.name} için klips adedi ve fiyat hesaplatmak istiyorum. Alanım: … m².`
               : `Merhaba By Boss Mimarlık, ${product.name} için fotoğraf ve ölçü paylaşarak fiyat almak istiyorum.`;
             return <aside className="mb-6 rounded-2xl border border-gold-500/40 bg-gold-50 p-5 text-noir-950">

@@ -1,6 +1,7 @@
 'use client';
 
 import homepageDefaults from '../../../php-backend/api/homepage-text.json';
+import homepageLocales from '../../../php-backend/api/homepage-text-locales.json';
 import { useState, useEffect } from 'react';
 import { 
   MessageCircle, 
@@ -200,7 +201,7 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
   const lp = lang === 'tr' ? '' : `/${lang}`;
   const catalogPath = `${lp}/urunler/`;
   const contactPath = `${lp}/#contact`;
-  const whatsappHref = `https://wa.me/${(contact.whatsapp || defaultInfo.contact.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent((initialData?.homepageText?.whatsappMessage ?? homepageDefaults.whatsappMessage))}`;
+  const whatsappHref = `https://wa.me/${(contact.whatsapp || defaultInfo.contact.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent((initialData?.homepageText?.whatsappMessage ?? (lang === 'en' || lang === 'ar' ? homepageLocales[lang].whatsappMessage : homepageDefaults.whatsappMessage)))}`;
   const phoneHref = `tel:${contact.phone.replace(/[^+0-9]/g, '')}`;
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}`;
   const corporate: FooterLink[] = [

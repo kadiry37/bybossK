@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Pause, Play, X } from 'lucide-react';
 import homepageDefaults from '../../../php-backend/api/homepage-text.json';
+import homepageLocales from '../../../php-backend/api/homepage-text-locales.json';
 
 // Yardımcı fonksiyon: Resim yollarını tam URL'e çevirir
 const getFullUrl = (path: string) => {
@@ -74,13 +75,13 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
   })();
 
   const videoId = extractYoutubeId(heroData.videoUrl);
-  const homepage: typeof homepageDefaults = { ...homepageDefaults, ...data?.homepage };
-  const stats = lang === 'tr' ? [
+  const homepage: typeof homepageDefaults = { ...homepageDefaults, ...(lang === 'en' || lang === 'ar' ? homepageLocales[lang] : {}), ...data?.homepage };
+  const stats = [
     { value: homepage.stat1Value, label: homepage.stat1Label },
     { value: homepage.stat2Value, label: homepage.stat2Label },
     { value: homepage.stat3Value, label: homepage.stat3Label },
     { value: homepage.stat4Value, label: homepage.stat4Label },
-  ] : heroData.stats;
+  ];
   const [brandFirst, brandSecond] = splitBrandName(heroData.title);
   const [videoOpen, setVideoOpen] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -132,43 +133,32 @@ export default function Hero({ data, settingsData, lang = 'tr' }: Props = {}) {
             <div className="flex items-center gap-3 mb-3">
               <span className="h-px w-8 bg-gold-500/40 hidden lg:block"></span>
               <span className="metal-gold-ink text-[12px] font-bold tracking-[0.2em] uppercase bg-gold-500/10 px-4 py-1.5 rounded-full border border-gold-500/20">
-                {lang === 'en' ? 'Premium Design Solutions' : (lang === 'ar' ? 'تصاميم ممتازة' : homepage.eyebrow)}
+                {homepage.eyebrow}
               </span>
             </div>
 
             <h1
-              className={`font-fh ${lang !== 'tr' ? 'text-3xl md:text-4xl xl:text-5xl' : 'text-2xl md:text-3xl xl:text-4xl'} font-bold leading-[1.02] mb-4 select-none tracking-tight uppercase`}
+              className={`font-fh text-2xl md:text-3xl xl:text-4xl font-bold leading-[1.02] mb-4 select-none tracking-tight uppercase`}
             >
-              <>{lang === 'tr' ? <><span className="hero-brand-gold">{homepage.titleGold}</span>{' '}<span className="hero-brand-silver">{homepage.titleSilver}</span></> : <><span className="hero-brand-gold block">{brandFirst}</span><span className="hero-brand-silver block">{brandSecond}</span></>}</>
+              <><span className="hero-brand-gold">{homepage.titleGold}</span>{' '}<span className="hero-brand-silver">{homepage.titleSilver}</span></>
             </h1>
 
             <p className="text-noir-700 text-base md:text-lg font-fh font-normal mb-5 max-w-lg">
-              {lang === 'tr' ? homepage.subtitle : heroData.subtitle}
+              {homepage.subtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto relative z-30 lg:justify-start">
               <a
-                href={lang === 'tr' ? '#project-contact' : heroData.buttonLink}
+                href="#project-contact"
                 className="group relative overflow-hidden bg-gold-500 px-6 sm:px-8 py-3.5 rounded-xl flex items-center justify-center gap-3 shadow-[0_20px_40px_-10px_rgba(195,150,60,0.3)] transition-all hover:-translate-y-1"
               >
                 <span className="text-noir-950 font-bold uppercase text-sm tracking-wider relative z-10">
-                   {lang === 'tr' ? homepage.buttonText : heroData.buttonText}
+                   {homepage.buttonText}
                 </span>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-noir-950 transition-transform group-hover:translate-x-1 relative z-10"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
 
-              {lang === 'tr' ? <a href="/projeler/?kategori=bahce-teras-ve-kaplama" className="flex items-center justify-center rounded-xl border border-noir-950/20 px-6 py-3.5 font-bold text-noir-950 hover:bg-white">{homepage.secondaryText}</a> : videoId && (
-                <button
-                  type="button"
-                  onClick={() => setVideoOpen(true)}
-                  className="flex items-center justify-center gap-4 group px-8 py-4 bg-white/5 hover:bg-white/10 border border-noir-950/10 rounded-xl transition-all"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-gold-500"><polygon points="8,5 20,12 8,19"/></svg>
-                  <span className="text-noir-950 font-bold uppercase text-[12px] tracking-widest">
-                    {lang === 'en' ? 'Watch Video' : (lang === 'ar' ? 'شاهد الفيديو' : 'Videoyu İzleyin')}
-                  </span>
-                </button>
-              )}
+              <a href={`${lang === 'tr' ? '' : `/${lang}`}/projeler/?kategori=bahce-teras-ve-kaplama`} className="flex items-center justify-center rounded-xl border border-noir-950/20 px-6 py-3.5 font-bold text-noir-950 hover:bg-white">{homepage.secondaryText}</a>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-7 gap-y-4 md:gap-x-8 mt-6 pt-4 border-t border-noir-950/10 w-full justify-center lg:justify-start">

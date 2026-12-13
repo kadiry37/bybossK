@@ -100,6 +100,7 @@ try {
     $services = $stmt->fetchAll();
     
     $lang = isset($_GET['lang']) ? sanitize_input($_GET['lang']) : 'tr';
+    $masterSlugs = array_column($services, 'slug', 'id');
     if ($lang !== 'tr' && !empty($services)) {
         try {
             $ids = array_column($services, 'id');
@@ -173,9 +174,9 @@ try {
         
         $pid = $service['id'];
         $service['slugs'] = [
-            'tr' => $service['slug'],
-            'en' => !empty($slugsDict[$pid]['en']) ? $slugsDict[$pid]['en'] : $service['slug'],
-            'ar' => !empty($slugsDict[$pid]['ar']) ? $slugsDict[$pid]['ar'] : $service['slug'],
+            'tr' => ($masterSlugs[$pid] ?? $service['slug']),
+            'en' => !empty($slugsDict[$pid]['en']) ? $slugsDict[$pid]['en'] : ($masterSlugs[$pid] ?? $service['slug']),
+            'ar' => !empty($slugsDict[$pid]['ar']) ? $slugsDict[$pid]['ar'] : ($masterSlugs[$pid] ?? $service['slug']),
         ];
     }
     

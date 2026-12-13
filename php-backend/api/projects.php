@@ -113,6 +113,7 @@ try {
     $projects = $stmt->fetchAll();
     
     $lang = isset($_GET['lang']) ? sanitize_input($_GET['lang']) : 'tr';
+    $masterSlugs = array_column($projects, 'slug', 'id');
     if ($lang !== 'tr' && !empty($projects)) {
         try {
             $ids = array_column($projects, 'id');
@@ -174,9 +175,9 @@ try {
         
         $pid = $project['id'];
         $project['slugs'] = [
-            'tr' => $project['slug'],
-            'en' => !empty($slugsDict[$pid]['en']) ? $slugsDict[$pid]['en'] : $project['slug'],
-            'ar' => !empty($slugsDict[$pid]['ar']) ? $slugsDict[$pid]['ar'] : $project['slug'],
+            'tr' => ($masterSlugs[$pid] ?? $project['slug']),
+            'en' => !empty($slugsDict[$pid]['en']) ? $slugsDict[$pid]['en'] : ($masterSlugs[$pid] ?? $project['slug']),
+            'ar' => !empty($slugsDict[$pid]['ar']) ? $slugsDict[$pid]['ar'] : ($masterSlugs[$pid] ?? $project['slug']),
         ];
     }
     
