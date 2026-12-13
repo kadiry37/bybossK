@@ -157,8 +157,30 @@ export async function getBlogPost(slug: string, lang: string = 'tr') {
 /**
  * Site Settings
  */
+// Reuse the public, language-specific homepage data during the static build.
+const homepageByLanguage = new Map<string, Promise<HeroData['homepage']>>();
+function getLocalizedHomepage(lang: string) {
+  if (typeof window !== 'undefined') return getHero(lang).then(hero => hero.homepage);
+  let pending = homepageByLanguage.get(lang);
+  if (!pending) {
+    pending = getHero(lang).then(hero => hero.homepage).catch(error => {
+      homepageByLanguage.delete(lang);
+      throw error;
+    });
+    homepageByLanguage.set(lang, pending);
+  }
+  return pending;
+}
 export async function getSettings(lang: string = 'tr') {
-  return apiFetch<SiteSettings>(`/settings.php?lang=${lang}&_cb=${Date.now()}`);
+  const settings = await apiFetch<SiteSettings>(`/settings.php?lang=${lang}&_cb=${Date.now()}`);
+  if (lang !== 'en' && lang !== 'ar') return settings;
+  try {
+    const homepageText = await getLocalizedHomepage(lang);
+    return homepageText ? { ...settings, homepageText } : settings;
+  } catch {
+    // Other site settings still work if the homepage endpoint is unavailable.
+    return settings;
+  }
 }
 
 /**
@@ -219,6 +241,7 @@ export async function submitContact(data: ContactFormData) {
 // ============================================
 
 export interface HeroData {
+  homepage?: Partial<typeof import("../../../php-backend/api/homepage-text.json").default>;
   id: string;
   title: string;
   subtitle: string;

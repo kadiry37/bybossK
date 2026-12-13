@@ -2,6 +2,7 @@
 $db = Database::getInstance()->getConnection();
 $languages = ['tr' => 'Türkçe', 'en' => 'English', 'ar' => 'العربية'];
 
+require_once __DIR__ . '/../../api/homepage-localization.php';
 $homepageDefaults = json_decode(file_get_contents(__DIR__ . '/../../api/homepage-text.json'), true, 512, JSON_THROW_ON_ERROR);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_hero'])) {
@@ -9,6 +10,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_hero'])) {
         $field = 'homepage_' . $key;
         if (isset($_POST[$field]) && is_string($_POST[$field])) {
             setSetting($field, trim($_POST[$field]), 'homepage');
+        }
+    }
+    // The Turkish values remain authoritative for all four statistics.
+    foreach (['en', 'ar'] as $code) {
+        foreach ($homepageDefaults as $key => $default) {
+            if (preg_match('/^stat[1-4]Value$/', $key)) continue;
+            $field = 'homepage_' . $key . '_' . $code;
+            if (isset($_POST[$field]) && is_string($_POST[$field])) {
+                setSetting($field, trim($_POST[$field]), 'homepage');
+            }
         }
     }
     // Kaydedilecek alanlar (Dil bazlı olanlar)
@@ -99,9 +110,30 @@ $s = getSettings();
                 <?php endforeach; ?>
             </div>
 
+            <div class="card mb-6">
+                <div class="card-header">İngilizce ve Arapça Ana Sayfa</div>
+                <p class="text-gray-400 mb-4">Türkçe ana sayfanın düzeni her dilde aynıdır. Dört istatistik değeri Türkçe ana sayfadan alınır; açıklamaları ve diğer metinleri her dilde ayrı düzenleyebilirsiniz. Boş bıraktığınız alanlarda varsayılan çeviri kullanılır.</p>
+                <?php foreach (['en' => 'English', 'ar' => 'العربية'] as $code => $name):
+                    $translated = localizedHomepageText($s, $code);
+                ?>
+                    <details dir="<?= $code === 'ar' ? 'rtl' : 'ltr' ?>">
+                        <summary><?= htmlspecialchars($name) ?></summary>
+                        <?php foreach ($homepageLabels as $key => $label):
+                            $field = 'homepage_' . $key . '_' . $code;
+                            $shared = preg_match('/^stat[1-4]Value$/', $key);
+                        ?>
+                            <div class="form-group">
+                                <label class="form-label" for="<?= $field ?>"><?= htmlspecialchars($label) ?><?= $shared ? ' (Türkçe ile ortak)' : '' ?></label>
+                                <textarea id="<?= $field ?>" <?= $shared ? 'readonly' : 'name="' . $field . '"' ?> class="form-textarea" rows="<?= $key === 'subtitle' || substr($key, -11) === 'Description' || $key === 'whatsappMessage' ? 3 : 1 ?>"><?= htmlspecialchars($translated[$key] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+                            </div>
+                        <?php endforeach; ?>
+                    </details>
+                <?php endforeach; ?>
+            </div>
+
             <!-- Hero Content Card -->
             <div class="card mb-6">
-                <div class="card-header border-b border-gray-800 mb-4 pb-2">Hero İçeriği</div>
+                <div class="card-header border-b border-gray-800 mb-4 pb-2">Eski Hero İçeriği (arşiv ayarları)</div>
                 
                 <?php foreach ($languages as $code => $name): 
                     $suffix = ($code === 'tr') ? '' : '_' . $code;
@@ -135,7 +167,7 @@ $s = getSettings();
 
             <!-- Stats Card -->
             <div class="card">
-                <div class="card-header border-b border-gray-800 mb-4 pb-2">📊 İstatistikler</div>
+                <div class="card-header border-b border-gray-800 mb-4 pb-2">📊 Eski İstatistikler (arşiv ayarları)</div>
                 <?php for ($i = 1; $i <= 3; $i++): ?>
                     <div style="display:grid; grid-template-columns: 1fr 2fr; gap:1rem; margin-bottom:1.5rem;">
                         <div class="form-group">
