@@ -174,6 +174,7 @@ try {
     $products = $stmt->fetchAll();
     
     $lang = isset($_GET['lang']) ? sanitize_input($_GET['lang']) : 'tr';
+    $masterSlugs = array_column($products, 'slug', 'id');
     if ($lang !== 'tr' && !empty($products)) {
         try {
             $ids = array_column($products, 'id');
@@ -318,9 +319,9 @@ try {
         // Populate slugs dictionary for sitemap
         $pid = $product['id'];
         $product['slugs'] = [
-            'tr' => $product['slug'], // Default is TR slug, though translation might override it above if lang=tr
-            'en' => !empty($slugsDict[$pid]['en']) ? $slugsDict[$pid]['en'] : $product['slug'],
-            'ar' => !empty($slugsDict[$pid]['ar']) ? $slugsDict[$pid]['ar'] : $product['slug'],
+            'tr' => ($masterSlugs[$pid] ?? $product['slug']), // Default is TR slug, though translation might override it above if lang=tr
+            'en' => !empty($slugsDict[$pid]['en']) ? $slugsDict[$pid]['en'] : ($masterSlugs[$pid] ?? $product['slug']),
+            'ar' => !empty($slugsDict[$pid]['ar']) ? $slugsDict[$pid]['ar'] : ($masterSlugs[$pid] ?? $product['slug']),
         ];
     }
     
