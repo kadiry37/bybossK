@@ -7,10 +7,10 @@ on:
   repository_dispatch:
     types: [content-update]
 
-# IMPORTANT: Only one deploy at a time. If a new one starts, cancel the previous.
+# Serialize production deployments; let an active deployment finish before the latest queued deployment starts.
 concurrency:
   group: deploy-production
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
