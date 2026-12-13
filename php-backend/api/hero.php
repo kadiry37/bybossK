@@ -1,5 +1,6 @@
 <?php
 require_once 'config.php';
+require_once __DIR__ . '/homepage-localization.php';
 set_cors_headers();
 
 try {
@@ -44,12 +45,7 @@ try {
     }
     
     
-    if ($lang === 'tr') {
-        $defaults = json_decode(file_get_contents(__DIR__ . '/homepage-text.json'), true, 512, JSON_THROW_ON_ERROR);
-        foreach ($defaults as $key => $value) {
-            $response['homepage'][$key] = $settings['homepage_' . $key] ?? $value;
-        }
-    }
+    $response['homepage'] = localizedHomepageText($settings, $lang);
     json_response($response);
 } catch (Exception $e) {
     json_error($e->getMessage(), 500);
