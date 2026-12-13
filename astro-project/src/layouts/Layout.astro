@@ -267,7 +267,7 @@ const websiteSchema = {
     --brd: rgba(255, 255, 255, 0.12); /* Subtle but clean borders */
     --brd-a: rgba(195, 150, 60, 0.3);
     --top-h: 40px;
-    --nav-h: 86px;
+    --nav-h: 94px;
     --tf: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --ts: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -365,7 +365,7 @@ const websiteSchema = {
     body:has(#hd) { padding-top: var(--top-h); }
   }
   @media (max-width: 1100px) {
-    :root { --top-h: 56px; --nav-h: 72px; }
+    :root { --top-h: 56px; --nav-h: 76px; }
     .tb .cx {
       display: grid !important;
       grid-template-columns: auto minmax(0, 1fr) auto;
@@ -483,7 +483,7 @@ const websiteSchema = {
   }
 
   .logo-w {
-    width: clamp(132px, 13.5vw, 190px);
+    width: clamp(148px, 14.8vw, 208px);
     height: calc(var(--nav-h) - 12px);
     display: flex;
     align-items: center;
@@ -492,9 +492,9 @@ const websiteSchema = {
     border-radius: 8px;
   }
 
-  /* Slightly enlarge the header logo without changing the navigation footprint. */
+  /* Keep the high-resolution brand mark proportional with a little more breathing room. */
   .nv .logo-w {
-    height: calc(var(--nav-h) - 6px);
+    height: calc(var(--nav-h) - 4px);
   }
 
   .logo-w img {
@@ -1129,7 +1129,7 @@ const websiteSchema = {
         left: -140px;
         clip-path: polygon(0 0, 96% 0, 84% 100%, 0 100%);
     }
-    .logo-w { width: clamp(120px, 24vw, 162px); }
+    .logo-w { width: clamp(130px, 26vw, 178px); }
     .logo-ph {
         font-size: 16px !important;
     }
@@ -1147,7 +1147,7 @@ const websiteSchema = {
     .nv .cx { padding-inline: 10px; column-gap: 5px; }
     .logo { gap: 5px; }
     .logo-w {
-      width: clamp(96px, 31vw, 138px);
+      width: clamp(104px, 34vw, 150px);
       height: calc(var(--nav-h) - 12px);
     }
     .logo-year { padding-inline: 4px; font-size: 9px; }
