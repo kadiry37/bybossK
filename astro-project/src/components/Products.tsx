@@ -96,7 +96,7 @@ export default function Products({ data, lang = 'tr', isHomePage = false, settin
             ) : settingsData?.general?.productsPageTitle ? (
               settingsData.general.productsPageTitle
             ) : (
-              <><span>MOBİLYA</span><span className="gradient-text ml-4">{lang === 'en' ? 'Models' : (lang === 'ar' ? 'عارضات ازياء' : 'Modelleri')}</span></>
+              <><span>{lang === 'en' ? 'FURNITURE' : lang === 'ar' ? 'الأثاث' : 'MOBİLYA'}</span><span className="gradient-text ms-4">{lang === 'en' ? 'Models' : (lang === 'ar' ? 'موديلات' : 'Modelleri')}</span></>
             )}
           </h2>
           <p className="text-noir-700 text-lg max-w-2xl mx-auto">
