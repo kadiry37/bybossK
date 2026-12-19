@@ -77,7 +77,8 @@ export default function Contact({ data: serverData, lang = 'tr' }: { data?: any,
             body: JSON.stringify(payload)
         });
 
-        if (res.ok) {
+        const result = await res.json();
+        if (res.ok && result.success === true) {
             setStatus('success');
             setTurnstileToken(null);
             (e.target as HTMLFormElement).reset();

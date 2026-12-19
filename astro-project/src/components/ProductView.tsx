@@ -3,11 +3,12 @@
 import homepageDefaults from '../../../php-backend/api/homepage-text.json';
 import homepageLocales from '../../../php-backend/api/homepage-text-locales.json';
 import { useState, useEffect } from 'react';
-import { BadgeCheck, Info, Package, ArrowRight, Share2, ClipboardCheck, ZoomIn, HelpCircle, Wrench } from 'lucide-react';
+import { MessageCircle, BadgeCheck, Info, Package, ArrowRight, Share2, ClipboardCheck, ZoomIn, HelpCircle, Wrench } from 'lucide-react';
 import ImageLightbox from './ImageLightbox';
 import QuoteModal from './QuoteModal';
 import { getProduct } from '../lib/api';
 import { parseMarkdown } from '../lib/utils';
+import { buildQuoteLink, quoteCopy } from '../lib/quote-link';
 
 export default function ProductView({ product, lang = 'tr', homepageText }: { product?: any, lang?: string, homepageText?: Partial<typeof homepageDefaults> }) {
   const homepage = { ...homepageDefaults, ...(lang === 'en' || lang === 'ar' ? homepageLocales[lang] : {}), ...homepageText };
@@ -201,10 +202,15 @@ export default function ProductView({ product, lang = 'tr', homepageText }: { pr
           {(() => {
             const isClip = ['metal-deck-klips', 'plastik-deck-klips'].includes(product.category);
             const customCategories = ['ic-mekan-mobilyalari', 'ofis-ticari-mobilyalar', 'dis-mekan-mobilyalari', 'ahsap-yapilar-kaplamalar', 'kompozit-zemin-kaplamalari', 'piknik-masalari', 'kitaplik-ve-raflar', 'tv-uniteleri', 'servis-koseleri', 'koltuk-ve-oturma-gruplari', 'konsol-ve-dresuarlar', 'sehpalar'];
-            if (!isClip && !customCategories.includes(product.category)) return null;
-            const message = lang === 'en' ? (isClip ? `Hello By Boss Mimarlık, I need a clip quantity calculation and quote for ${product.name}. Area: … m².` : `Hello By Boss Mimarlık, I would like a quote for ${product.name} and can share photos and dimensions.`) : lang === 'ar' ? (isClip ? `مرحبًا، أريد حساب عدد المشابك وعرض سعر للمنتج ${product.name}. المساحة: … م².` : `مرحبًا، أود عرض سعر للمنتج ${product.name} وسأشارك الصور والقياسات.`) : isClip
-              ? `Merhaba By Boss Mimarlık, ${product.name} için klips adedi ve fiyat hesaplatmak istiyorum. Alanım: … m².`
-              : `Merhaba By Boss Mimarlık, ${product.name} için fotoğraf ve ölçü paylaşarak fiyat almak istiyorum.`;
+            const whatsappUrl = buildQuoteLink({ kind: 'product', name: productName, slug: product.slug, lang, isClip });
+            if (!isClip && !customCategories.includes(product.category)) return (
+              <div className="mb-6">
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="w-full py-4 px-5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl flex items-center justify-center gap-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                  <MessageCircle size={22} aria-hidden="true" /> {quoteCopy(lang).button}
+                </a>
+                <p className="mt-2 text-sm text-noir-700">{quoteCopy(lang).hint}</p>
+              </div>
+            );
             return <aside className="mb-6 rounded-2xl border border-gold-500/40 bg-gold-50 p-5 text-noir-950">
               <p><strong>{isClip ? homepage.clipTitle : homepage.customTitle}</strong>{' '}
                 {isClip
@@ -212,7 +218,8 @@ export default function ProductView({ product, lang = 'tr', homepageText }: { pr
                   : homepage.customDescription}
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
-                <a className="rounded-lg bg-gold-500 px-4 py-3 font-semibold text-noir-950" href={`https://wa.me/905325674537?text=${encodeURIComponent(message)}`}>
+                <a className="rounded-lg bg-emerald-700 hover:bg-emerald-800 px-4 py-3 font-semibold text-white inline-flex items-center gap-2" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle size={20} aria-hidden="true" />
                   {isClip ? homepage.clipButton : homepage.customButton}
                 </a>
                 {!isClip && <button type="button" className="rounded-lg border border-noir-950/30 px-4 py-3 font-semibold" onClick={() => setIsQuoteModalOpen(true)}>{homepage.customAppointment}</button>}
