@@ -217,7 +217,7 @@ export default function QuoteModal({
       
       const result = await res.json();
       
-      if (result.success || res.ok) {
+      if (res.ok && result.success === true) {
         setIsSubmitted(true);
         form.reset();
       } else {

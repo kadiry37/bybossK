@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { ArrowLeft, ZoomIn, Phone, ClipboardCheck } from 'lucide-react';
 import ImageLightbox from './ImageLightbox';
 import { parseMarkdown } from '../lib/utils';
+import { buildQuoteLink, quoteCopy } from '../lib/quote-link';
 import QuoteModal from './QuoteModal';
 import { getSettings } from '../lib/api';
 
@@ -72,15 +73,8 @@ export default function ServiceView({ service, lang = 'tr' }: { service?: any, l
     setLightbox({ isOpen: true, index });
   };
 
-  const whatsappPhone = settings?.contact?.whatsapp || '+90 532 567 45 37';
-  const cleanWhatsappPhone = whatsappPhone.replace(/\D/g, '');
   const directPhone = settings?.contact?.phone || '+90 532 567 45 37';
-
-  const whatsappText = lang === 'en' 
-    ? `Hello, I would like to get information about the "${serviceName}" service.` 
-    : (lang === 'ar' ? `مرحبًا، أود الحصول على معلومات حول خدمة "${serviceName}".` : `Merhaba, "${serviceName}" hizmetiniz hakkında bilgi almak istiyorum.`);
-  
-  const whatsappUrl = `https://wa.me/${cleanWhatsappPhone}?text=${encodeURIComponent(whatsappText)}`;
+  const whatsappUrl = buildQuoteLink({ kind: 'service', name: serviceName, slug: service.slug, lang });
 
   return (
     <>
@@ -212,11 +206,13 @@ export default function ServiceView({ service, lang = 'tr' }: { service?: any, l
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3.5 px-6 bg-emerald-600 hover:bg-emerald-500 text-noir-950 font-bold rounded-xl flex items-center justify-center gap-3 transition-all duration-300 active:scale-[0.98] text-sm shadow-lg shadow-emerald-600/10"
+                    className="w-full py-3.5 px-6 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl flex items-center justify-center gap-3 transition-all duration-300 active:scale-[0.98] text-sm shadow-lg shadow-emerald-600/10"
                   >
                     <WhatsAppIcon size={20} />
-                    <span>{lang === 'en' ? 'Order via WhatsApp' : (lang === 'ar' ? 'طلب عبر الواتساب' : 'WhatsApp ile Sipariş')}</span>
+                    <span>{quoteCopy(lang).button}</span>
                   </a>
+
+                  <p className="text-sm text-noir-700">{quoteCopy(lang).hint}</p>
 
                   {/* Call Button */}
                   <a 
