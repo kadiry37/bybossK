@@ -34,12 +34,12 @@ const catalogs = [{
   title: lang === 'en' ? 'Benches & Picnic Tables' : lang === 'ar' ? 'مقاعد الحدائق وطاولات النزهة' : 'Banklar ve Piknik Masaları',
   file: '/kataloglar/bank-piknik-masalari-2026.pdf',
   cover: '/kataloglar/bank-piknik-kapak.jpg',
-  year: 2026, models: 28, pages: 17, size: '2 MB',
+  year: 2026, models: 28, pages: 30, size: '12,2 MB',
   groups: [
     { name: lang === 'en' ? 'Classic benches' : lang === 'ar' ? 'مقاعد كلاسيكية' : 'Klasik Banklar', page: 2, count: 13 },
-    { name: lang === 'en' ? 'Modern benches' : lang === 'ar' ? 'مقاعد عصرية' : 'Modern Banklar', page: 9, count: 10 },
-    { name: lang === 'en' ? 'Special-form benches' : lang === 'ar' ? 'مقاعد بتصاميم خاصة' : 'Özel Form Banklar', page: 14, count: 3 },
-    { name: lang === 'en' ? 'Picnic tables' : lang === 'ar' ? 'طاولات النزهة' : 'Piknik Masaları', page: 16, count: 2 },
+    { name: lang === 'en' ? 'Modern benches' : lang === 'ar' ? 'مقاعد عصرية' : 'Modern Banklar', page: 15, count: 10 },
+    { name: lang === 'en' ? 'Special-form benches' : lang === 'ar' ? 'مقاعد بتصاميم خاصة' : 'Özel Form Banklar', page: 25, count: 3 },
+    { name: lang === 'en' ? 'Picnic tables' : lang === 'ar' ? 'طاولات النزهة' : 'Piknik Masaları', page: 28, count: 2 },
   ],
 }];
 const whatsapp = 'https://wa.me/905325674537?text=' + encodeURIComponent(copy.wa);
@@ -57,7 +57,7 @@ const whatsapp = 'https://wa.me/905325674537?text=' + encodeURIComponent(copy.wa
         {catalogs.map(catalog => (
           <article class="ec-card">
             <a class="ec-cover" href={catalog.file} target="_blank" rel="noopener" aria-label={copy.view + ': ' + catalog.title}>
-              <img src={catalog.cover} alt={catalog.title} width="951" height="1345" loading="eager" />
+              <img src={catalog.cover} alt={catalog.title} width="884" height="1292" loading="eager" />
             </a>
             <div class="ec-content">
               <p class="ec-meta">{catalog.year} · {catalog.models} {copy.models} · {catalog.pages} {copy.pages} · {copy.turkish} · {catalog.size}</p>
