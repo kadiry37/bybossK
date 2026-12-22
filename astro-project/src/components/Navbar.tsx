@@ -238,7 +238,7 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
     }
     
     if (isProducts) {
-      return getCatalogGroups(currentLang).map((group) => {
+      const groups = getCatalogGroups(currentLang).map((group) => {
         const { slug, label } = group;
         const candidates = productsData.filter(
           (product) => matchesCatalogGroup(group, product) && product.mainImage
@@ -256,6 +256,8 @@ export default function Navbar({ data, navData: initialNavData, lang = 'tr', lan
           image: ensureFullUrl(featured?.mainImage || ''),
         };
       });
+      const catalogLabel = currentLang === 'en' ? 'E-Catalogs' : currentLang === 'ar' ? 'الكتالوجات الإلكترونية' : 'E-Kataloglar';
+      return [{ name: catalogLabel, label: catalogLabel, href: `${lp}/e-kataloglar/`, url: `${lp}/e-kataloglar/`, description: currentLang === 'en' ? 'Download PDF catalogs' : currentLang === 'ar' ? 'تحميل كتالوجات PDF' : 'PDF katalogları inceleyin', image: '/kataloglar/bank-piknik-kapak.jpg' }, ...groups];
     }
 
     if (isProjects) {

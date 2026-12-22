@@ -215,6 +215,7 @@ export default function Footer({ navData: initialNavData, data: initialData, lan
     ...getCatalogGroups(lang).map(({ label, slug }) => ({ label, href: `${catalogPath}?kategori=${slug}` })),
     { label: copy.decking, href: `${catalogPath}?kategori=kompozit-zemin-kaplamalari` },
     { label: copy.paint, href: `${catalogPath}?kategori=duvar-boyasi-dekoratif-kaplamalar` },
+    { label: lang === 'en' ? 'E-Catalogs' : lang === 'ar' ? 'الكتالوجات الإلكترونية' : 'E-Kataloglar', href: `${lp}/e-kataloglar/` },
     { label: copy.catalog, href: catalogPath },
   ];
   const knownLinks = new Set([...corporate, ...products].map(({ href }) => href));

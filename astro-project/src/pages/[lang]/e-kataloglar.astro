@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer';
+import { getSettings, getNavigation, getProducts } from '../../lib/api';
+
+export function getStaticPaths() {
+  return ['tr','en','ar'].map(lang => ({ params: { lang } }));
+}
+const lang = Astro.params.lang || 'tr';
+const lp = lang === 'tr' ? '' : `/${lang}`;
+let settingsData = null;
+let navData = null;
+let productsData = null;
+try {
+  settingsData = await getSettings(lang);
+  navData = await getNavigation(lang);
+  productsData = await getProducts(undefined, lang);
+} catch (e) {}
+
+const copy = lang === 'en' ? {
+ title: 'E-Catalogs', intro: 'Browse our collections, choose your model and download the PDF to keep or share. Send us the model code, dimensions and quantity for a quote.',
+ home: 'Home', products: 'Products', view: 'View catalog', download: 'Download PDF', quote: 'Request a quote', details: 'Models in this catalog', turkish: 'PDF in Turkish', models: 'models', pages: 'pages', note: 'Product images are digitally presented. Final dimensions, materials and pricing are confirmed with your quote.', wa: 'Hello, I would like a quote for a model from the benches and picnic tables e-catalog.',
+} : lang === 'ar' ? {
+ title: 'الكتالوجات الإلكترونية', intro: 'تصفح مجموعاتنا واختر الطراز المناسب وحمّل ملف PDF للاحتفاظ به أو مشاركته. أرسل رمز الطراز والأبعاد والكمية للحصول على عرض سعر.',
+ home: 'الرئيسية', products: 'المنتجات', view: 'عرض الكتالوج', download: 'تحميل PDF', quote: 'طلب عرض سعر', details: 'الطرازات في هذا الكتالوج', turkish: 'ملف PDF باللغة التركية', models: 'طرازاً', pages: 'صفحة', note: 'صور المنتجات معدة رقمياً لأغراض العرض. يتم تأكيد الأبعاد والمواد والأسعار النهائية عند تقديم العرض.', wa: 'مرحباً، أود الحصول على عرض سعر لطراز من كتالوج مقاعد الحدائق وطاولات النزهة.',
+} : {
+ title: 'E-Kataloglar', intro: 'Koleksiyonlarımızı keşfedin, beğendiğiniz modeli seçin ve PDF kataloğunu indirin. Ürün kodunu, ölçü ve adet bilgisini ileterek teklif alın.',
+ home: 'Ana Sayfa', products: 'Ürünlerimiz', view: 'Kataloğu İncele', download: 'PDF İndir', quote: 'WhatsApp ile Teklif Al', details: 'Katalogdaki ürün grupları', turkish: 'Türkçe PDF', models: 'model', pages: 'sayfa', note: 'Görseller dijital ürün sunumudur. Kesin ölçü, malzeme ve fiyat teklif aşamasında doğrulanır.', wa: 'Merhaba, Bank ve Piknik Masaları e-kataloğunuzdan bir model için teklif almak istiyorum.',
+};
+
+// Add further published collections to this list. All PDFs and covers live in public/kataloglar.
+const catalogs = [{
+  title: lang === 'en' ? 'Benches & Picnic Tables' : lang === 'ar' ? 'مقاعد الحدائق وطاولات النزهة' : 'Banklar ve Piknik Masaları',
+  file: '/kataloglar/bank-piknik-masalari-2026.pdf',
+  cover: '/kataloglar/bank-piknik-kapak.jpg',
+  year: 2026, models: 28, pages: 17, size: '2 MB',
+  groups: [
+    { name: lang === 'en' ? 'Classic benches' : lang === 'ar' ? 'مقاعد كلاسيكية' : 'Klasik Banklar', page: 2, count: 13 },
+    { name: lang === 'en' ? 'Modern benches' : lang === 'ar' ? 'مقاعد عصرية' : 'Modern Banklar', page: 9, count: 10 },
+    { name: lang === 'en' ? 'Special-form benches' : lang === 'ar' ? 'مقاعد بتصاميم خاصة' : 'Özel Form Banklar', page: 14, count: 3 },
+    { name: lang === 'en' ? 'Picnic tables' : lang === 'ar' ? 'طاولات النزهة' : 'Piknik Masaları', page: 16, count: 2 },
+  ],
+}];
+const whatsapp = 'https://wa.me/905325674537?text=' + encodeURIComponent(copy.wa);
+---
+<Layout title={copy.title} description={copy.intro} image="https://bybossmimarlik.com/kataloglar/bank-piknik-kapak.jpg" keywords="By Boss Mimarlık, e katalog, bank, piknik masası, PDF katalog" logo={settingsData?.general?.logo || ''} favicon={settingsData?.general?.favicon || ''} footerScripts={settingsData?.footer?.scripts || ''} googleAnalytics={settingsData?.seo?.googleAnalytics || ''} lang={lang}>
+  <Navbar client:load data={settingsData} navData={navData?.header} productsData={productsData} servicesData={null} projectsData={null} lang={lang} />
+  <main class="ec-main">
+    <div class="ec-shell">
+      <nav aria-label={copy.title} class="ec-crumb"><a href={lp + '/'}>{copy.home}</a><span aria-hidden="true">/</span><a href={lp + '/urunler/'}>{copy.products}</a><span aria-hidden="true">/</span><span aria-current="page">{copy.title}</span></nav>
+      <header class="ec-header">
+        <h1>{copy.title}</h1>
+        <p>{copy.intro}</p>
+      </header>
+      <div class="ec-catalogs">
+        {catalogs.map(catalog => (
+          <article class="ec-card">
+            <a class="ec-cover" href={catalog.file} target="_blank" rel="noopener" aria-label={copy.view + ': ' + catalog.title}>
+              <img src={catalog.cover} alt={catalog.title} width="951" height="1345" loading="eager" />
+            </a>
+            <div class="ec-content">
+              <p class="ec-meta">{catalog.year} · {catalog.models} {copy.models} · {catalog.pages} {copy.pages} · {copy.turkish} · {catalog.size}</p>
+              <h2>{catalog.title}</h2>
+              <h3>{copy.details}</h3>
+              <ul class="ec-groups">
+                {catalog.groups.map(group => <li><a href={catalog.file + '#page=' + group.page} target="_blank" rel="noopener"><span>{group.name}</span><span>{group.count} {copy.models} <span aria-hidden="true">↗</span></span></a></li>)}
+              </ul>
+              <div class="ec-actions">
+                <a class="ec-primary" href={catalog.file} target="_blank" rel="noopener">{copy.view}</a>
+                <a class="ec-secondary" href={catalog.file} download>{copy.download}</a>
+                <a class="ec-secondary" href={whatsapp} target="_blank" rel="noopener noreferrer">{copy.quote}</a>
+              </div>
+              <p class="ec-note">{copy.note}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+  <Footer client:load data={settingsData} navData={navData?.footer} lang={lang} />
+</Layout>
+<style>
+  .ec-main{padding:clamp(155px,16vw,190px) 0 64px;min-height:70vh;}
+  .ec-shell{max-width:1160px;margin-inline:auto;padding-inline:24px;}
+  .ec-crumb{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--txt-2,#bfb9ac);margin-bottom:25px;}
+  .ec-crumb a:hover{text-decoration:underline;}
+  .ec-header{margin-bottom:32px;}
+  .ec-header h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.12;font-weight:700;color:var(--txt,#fff);letter-spacing:-.035em;margin-bottom:14px;}
+  .ec-header p{max-width:760px;color:var(--txt-2,#bfb9ac);font-size:1.05rem;line-height:1.75;}
+  .ec-catalogs{display:grid;gap:24px;}
+  .ec-card{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:clamp(24px,4vw,48px);padding:clamp(16px,3vw,30px);border:1px solid var(--brd-a,rgba(195,150,60,.3));border-radius:16px;background:#1e1c19;color:#fff;align-items:start;}
+  .ec-cover{display:block;border:1px solid #514330;border-radius:8px;overflow:hidden;box-shadow:0 8px 22px #0004;}
+  .ec-cover img{width:100%;height:auto;display:block;}
+  .ec-content{display:grid;gap:14px;min-width:0;}
+  .ec-meta{font-size:.82rem;color:#e2c67e;font-weight:600;}
+  .ec-content h2{font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.2;font-weight:700;}
+  .ec-content h3{font-size:.94rem;font-weight:600;color:#c5c1b9;margin-top:6px;}
+  .ec-groups{border-top:1px solid #ffffff22;margin:0;padding:0;list-style:none;}
+  .ec-groups a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff22;color:#fff;font-size:.94rem;}
+  .ec-groups a:hover{color:#e2c67e;}
+  .ec-groups a>span:last-child{color:#e2c67e;white-space:nowrap;font-size:.85rem;}
+  .ec-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+  .ec-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 16px;border-radius:8px;font-size:.88rem;font-weight:700;text-align:center;}
+  .ec-primary{background:#e2c67e;color:#171410;border:1px solid #e2c67e;}
+  .ec-secondary{background:transparent;border:1px solid #c3963c;color:#fff;}
+  .ec-primary:hover{background:#f4dfaa;color:#171410;}
+  .ec-secondary:hover{background:#c3963c22;color:#f4dfaa;}
+  .ec-note{font-size:.78rem;line-height:1.65;color:#c5c1b9;margin-top:5px;}
+  .ec-main a:focus-visible{outline:2px solid #e2c67e;outline-offset:4px;}
+  @media(max-width:700px){.ec-main{padding-top:142px;}.ec-shell{padding-inline:16px;}.ec-card{grid-template-columns:1fr;gap:22px;}.ec-cover{max-width:290px;margin-inline:auto;}.ec-actions a{flex:1 1 135px;}}
+</style>

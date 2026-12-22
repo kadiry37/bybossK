@@ -6,6 +6,7 @@ export const GET = async () => {
   const staticPages = [
     { url: '/', priority: 1.0, changefreq: 'weekly' },
     { url: '/urunler/', priority: 0.9, changefreq: 'daily' },
+    { url: '/e-kataloglar/', priority: 0.8, changefreq: 'monthly' },
     { url: '/tarihce/', priority: 0.7, changefreq: 'monthly' },
     { url: '/blog/', priority: 0.8, changefreq: 'weekly' },
     { url: '/gizlilik-politikasi/', priority: 0.3, changefreq: 'yearly' },

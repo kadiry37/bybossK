@@ -80,6 +80,11 @@ try {
       </div>
     </div>
 
+    <div class="container mx-auto px-6 pb-5 text-center">
+      <a href={`${langPrefix}/e-kataloglar/`} class="inline-flex items-center justify-center min-h-12 px-6 py-3 rounded-lg border border-gold-500/50 text-noir-950 font-semibold hover:bg-gold-500/10 transition-colors">
+        {lang === 'en' ? 'Browse & download PDF catalogs' : lang === 'ar' ? 'تصفح وتحميل كتالوجات PDF' : 'E-Katalogları İncele ve İndir'}
+      </a>
+    </div>
     {/* Using the React Component for filtering and grid */}
     <ProductsSection client:visible data={productsData} lang={lang} isHomePage={false} settingsData={settingsData} />
 

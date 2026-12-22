@@ -5,7 +5,7 @@ require_once __DIR__ . '/config.php';
 $site = 'https://bybossmimarlik.com';
 $prefixes = ['tr' => '', 'en' => '/en', 'ar' => '/ar'];
 $staticPaths = [
-    '/', '/urunler/', '/projeler/', '/hizmetler/', '/referanslar/',
+    '/', '/urunler/', '/e-kataloglar/', '/projeler/', '/hizmetler/', '/referanslar/',
     '/tarihce/', '/blog/', '/gizlilik-politikasi/', '/kullanim-sartlari/',
 ];
 
