@@ -1,0 +1,266 @@
+[
+  {
+    "category": "ahsap-yapilar-kaplamalar",
+    "title": {
+      "tr": "Ahşap Yapılar ve Kaplamalar",
+      "en": "Timber Structures & Cladding",
+      "ar": "منشآت وكسوات خشبية"
+    },
+    "count": 67,
+    "pages": 73,
+    "index": 2,
+    "bytes": 9205414
+  },
+  {
+    "category": "banyo-ve-dus-sistemleri",
+    "title": {
+      "tr": "Banyo ve Duş Sistemleri",
+      "en": "Bathroom and Shower Systems",
+      "ar": "أنظمة الحمامات والدش"
+    },
+    "count": 4,
+    "pages": 7,
+    "index": 2,
+    "bytes": 838781
+  },
+  {
+    "category": "branda-kapatma-sistemleri",
+    "title": {
+      "tr": "Branda ve Kapatma Sistemleri",
+      "en": "Tarpaulin and Enclosure Systems",
+      "ar": "أنظمة الأغطية والإغلاق"
+    },
+    "count": 2,
+    "pages": 5,
+    "index": 2,
+    "bytes": 554637
+  },
+  {
+    "category": "dis-mekan-mobilyalari",
+    "title": {
+      "tr": "Dış Mekân Mobilyaları",
+      "en": "Outdoor Furniture",
+      "ar": "أثاث خارجي"
+    },
+    "count": 65,
+    "pages": 71,
+    "index": 2,
+    "bytes": 9036108
+  },
+  {
+    "category": "duvar-aksesuarlari",
+    "title": {
+      "tr": "Duvar Aksesuarları",
+      "en": "Wall Accessories",
+      "ar": "إكسسوارات الحائط"
+    },
+    "count": 14,
+    "pages": 17,
+    "index": 2,
+    "bytes": 2301170
+  },
+  {
+    "category": "duvar-boyasi-dekoratif-kaplamalar",
+    "title": {
+      "tr": "Duvar Boyası ve Dekoratif Kaplamalar",
+      "en": "Wall Paint and Decorative Finishes",
+      "ar": "دهانات الجدران والتشطيبات الزخرفية"
+    },
+    "count": 2,
+    "pages": 5,
+    "index": 2,
+    "bytes": 503633
+  },
+  {
+    "category": "ic-mekan-mobilyalari",
+    "title": {
+      "tr": "İç Mekân Mobilyaları",
+      "en": "Indoor Furniture",
+      "ar": "أثاث داخلي"
+    },
+    "count": 47,
+    "pages": 52,
+    "index": 2,
+    "bytes": 6785524
+  },
+  {
+    "category": "jaluzi-zebra-perdeler",
+    "title": {
+      "tr": "Jaluzi ve Zebra Perdeler",
+      "en": "Venetian and Zebra Blinds",
+      "ar": "الستائر الشرائحية وستائر زيبرا"
+    },
+    "count": 1,
+    "pages": 4,
+    "index": 2,
+    "bytes": 359371
+  },
+  {
+    "category": "kepenk-panjur-sistemleri",
+    "title": {
+      "tr": "Kepenk ve Panjur Sistemleri",
+      "en": "Roller Shutters and Doors",
+      "ar": "أنظمة المصاريع والأبواب"
+    },
+    "count": 1,
+    "pages": 4,
+    "index": 2,
+    "bytes": 383406
+  },
+  {
+    "category": "kitaplik-ve-raflar",
+    "title": {
+      "tr": "Kitaplık ve Raflar",
+      "en": "Bookcases and Shelving",
+      "ar": "المكتبات والرفوف"
+    },
+    "count": 11,
+    "pages": 14,
+    "index": 2,
+    "bytes": 1801876
+  },
+  {
+    "category": "koltuk-ve-oturma-gruplari",
+    "title": {
+      "tr": "Koltuk ve Oturma Grupları",
+      "en": "Seating & Sofa Sets",
+      "ar": "الأرائك ومجموعات الجلوس"
+    },
+    "count": 25,
+    "pages": 29,
+    "index": 2,
+    "bytes": 3650120
+  },
+  {
+    "category": "kompozit-zemin-kaplamalari",
+    "title": {
+      "tr": "Kompozit Zemin Kaplamaları",
+      "en": "Composite Flooring",
+      "ar": "أرضيات مركبة"
+    },
+    "count": 4,
+    "pages": 7,
+    "index": 2,
+    "bytes": 903540
+  },
+  {
+    "category": "konsol-ve-dresuarlar",
+    "title": {
+      "tr": "Konsol ve Dresuarlar",
+      "en": "Sideboards & Console Tables",
+      "ar": "بوفيهات وطاولات كونسول"
+    },
+    "count": 17,
+    "pages": 20,
+    "index": 2,
+    "bytes": 2801787
+  },
+  {
+    "category": "metal-deck-klips",
+    "title": {
+      "tr": "Metal Deck Klips",
+      "en": "Metal Deck Clips",
+      "ar": "مشابك ديسك معدنية"
+    },
+    "count": 4,
+    "pages": 7,
+    "index": 2,
+    "bytes": 490260
+  },
+  {
+    "category": "montaj-aksesuarlar",
+    "title": {
+      "tr": "Montaj ve Sistem Aksesuarları",
+      "en": "Fittings & System Accessories",
+      "ar": "ملحقات التركيب والأنظمة"
+    },
+    "count": 4,
+    "pages": 7,
+    "index": 2,
+    "bytes": 717711
+  },
+  {
+    "category": "ofis-ticari-mobilyalar",
+    "title": {
+      "tr": "Ofis ve Ticari Mobilyalar",
+      "en": "Office & Commercial Furniture",
+      "ar": "أثاث المكاتب والمنشآت التجارية"
+    },
+    "count": 89,
+    "pages": 96,
+    "index": 2,
+    "bytes": 8816253
+  },
+  {
+    "category": "piknik-masalari",
+    "title": {
+      "tr": "Piknik Masaları",
+      "en": "Picnic Tables",
+      "ar": "طاولات النزهة"
+    },
+    "count": 5,
+    "pages": 8,
+    "index": 2,
+    "bytes": 1454333
+  },
+  {
+    "category": "plastik-deck-klips",
+    "title": {
+      "tr": "Plastik Deck Klips",
+      "en": "Plastic Deck Clips",
+      "ar": "مشابك ديسك بلاستيكية"
+    },
+    "count": 1,
+    "pages": 4,
+    "index": 2,
+    "bytes": 202854
+  },
+  {
+    "category": "sehpalar",
+    "title": {
+      "tr": "Sehpalar",
+      "en": "Coffee & Side Tables",
+      "ar": "طاولات القهوة والطاولات الجانبية"
+    },
+    "count": 10,
+    "pages": 13,
+    "index": 2,
+    "bytes": 1399163
+  },
+  {
+    "category": "servis-koseleri",
+    "title": {
+      "tr": "Servis Köşeleri",
+      "en": "Serving Stations",
+      "ar": "وحدات التقديم"
+    },
+    "count": 4,
+    "pages": 7,
+    "index": 2,
+    "bytes": 937128
+  },
+  {
+    "category": "tabela-ve-yonlendirme-sistemleri",
+    "title": {
+      "tr": "Tabela ve Yönlendirme Sistemleri",
+      "en": "Signage and Wayfinding Systems",
+      "ar": "أنظمة اللافتات والتوجيه"
+    },
+    "count": 1,
+    "pages": 4,
+    "index": 2,
+    "bytes": 372504
+  },
+  {
+    "category": "tv-uniteleri",
+    "title": {
+      "tr": "TV Üniteleri",
+      "en": "TV Units",
+      "ar": "وحدات التلفزيون"
+    },
+    "count": 14,
+    "pages": 17,
+    "index": 2,
+    "bytes": 2359688
+  }
+]
