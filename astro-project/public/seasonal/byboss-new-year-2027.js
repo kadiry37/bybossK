@@ -163,7 +163,7 @@
     try {
       if (sessionStorage.getItem(STORAGE) === day) return false;
       sessionStorage.setItem(STORAGE, day);
-    } catch (_) { /* Storage can be disabled; the five-second greeting still works. */ }
+    } catch (_) { /* Storage can be disabled; the ten-second greeting still works. */ }
     return true;
   }
   function activate(now) {
@@ -220,7 +220,7 @@
       close.setAttribute('aria-label', copy.close);
       close.addEventListener('click', closeGreeting);
       document.addEventListener('keydown', handleEscape);
-      greetingTimer = setTimeout(closeGreeting, 5000);
+      greetingTimer = setTimeout(closeGreeting, 10000);
     }
     document.body.appendChild(host);
   }
