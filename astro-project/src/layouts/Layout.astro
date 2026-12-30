@@ -243,6 +243,8 @@ const websiteSchema = {
   </head>
   <body class="bg-transparent text-noir-950 font-sans antialiased relative min-h-screen">
     <slot />
+    <!-- New Year 2027: inactive except Dec 31 and Jan 1 (Istanbul time). -->
+    <script is:inline defer src="/seasonal/byboss-new-year-2027.js"></script>
     {footerScripts && <Fragment set:html={footerScripts.replace(/crossorigin=['"]?[^'"]*['"]?/gi, '')} />}
   </body>
 </html>
