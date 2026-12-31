@@ -28,7 +28,7 @@
       position: absolute; left: var(--left); top: -2rem;
       color: #fbfdff; font-size: var(--size); line-height: 1;
       font-family: system-ui, sans-serif;
-      opacity: var(--opacity); text-shadow: 0 1px 3px #38445288, 0 0 8px #fff9;
+      opacity: var(--opacity); text-shadow: 0 1px 2px #243444b3, 0 0 5px #fff8;
       animation: bbny-fall var(--duration) var(--delay) linear infinite;
       will-change: transform;
     }
@@ -131,7 +131,7 @@
       .star { display: none; }
       .greeting { top: 43%; padding-inline: 32px; }
       .dismiss { right: 0; top: -9px; }
-      .flake:nth-child(n + 15) { display: none; }
+      .flake:nth-child(n + 31) { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .flake { animation: none; top: var(--still-top); will-change: auto; }
@@ -175,12 +175,16 @@
     make('style', '', shadow, styles);
     const snow = make('div', 'snow', shadow);
     snow.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 26; i++) {
-      const flake = make('span', 'flake', snow, i % 4 === 0 ? '❄' : '•');
-      const duration = 13 + Math.random() * 17;
-      flake.style.setProperty('--left', ((i + Math.random()) / 26 * 100).toFixed(2) + '%');
-      flake.style.setProperty('--size', (7 + Math.random() * 8).toFixed(1) + 'px');
-      flake.style.setProperty('--opacity', (.3 + Math.random() * .4).toFixed(2));
+    const flakeCount = 48;
+    for (let i = 0; i < flakeCount; i++) {
+      const crystal = i % 3 !== 2;
+      const flake = make('span', 'flake', snow, crystal ? '❄\uFE0E' : '•');
+      const duration = 13 + Math.random() * 12;
+      // Interleave horizontal positions so mobile and reduced-motion subsets span the whole screen.
+      const slot = (i * 17) % flakeCount;
+      flake.style.setProperty('--left', ((slot + Math.random()) / flakeCount * 100).toFixed(2) + '%');
+      flake.style.setProperty('--size', (crystal ? 12 + Math.random() * 9 : 8 + Math.random() * 6).toFixed(1) + 'px');
+      flake.style.setProperty('--opacity', (.52 + Math.random() * .32).toFixed(2));
       flake.style.setProperty('--duration', duration.toFixed(2) + 's');
       flake.style.setProperty('--delay', (-Math.random() * duration).toFixed(2) + 's');
       flake.style.setProperty('--drift', (-34 + Math.random() * 68).toFixed(1) + 'px');
